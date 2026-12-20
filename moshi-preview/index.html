@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-suCINInZo8aDrc051edpIfFJlVnRyoOVUV0oJDRbjAE=' 'sha256-dFxERePM++8Zdz+Q5vf/OGpU/THFohraQKhhumLa+BY=' 'sha256-0qsOyv7f8OHPvIxHpD0g8KsTs65lEPW8QfYb7bAs5ag=' 'sha256-/GLvbxGEL43h1OOUeetEO+LeATEHFSMmcoPkVmFTRVU=' 'sha256-x+sJj6ysvoRr7bcfjplETScc7UGbVKQCZ09zQ6bAFvQ=' 'sha256-Ld3zgan07hvpx390eN5GeNHTX9Q0crbr0nKTTZL39Ww=' 'sha256-ocZTGArCO6U0vBDhcmOGcVVp9QQjm27OsI7B/5Ofueo=' 'sha256-2pCFnNMS/r+ChBc7VwhA6SPKKFyq81jMa+JQ/eM4hvY=' 'sha256-jSh3W5IRC4O5lLrCPlF7fGFVIn4COAwEnCyj4U5bdpA=' 'sha256-MiEQrAp994S7FkCjKghGNfywWM4/bur0TqQtpuHo0R0='; style-src 'unsafe-inline'; media-src data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'; frame-src about:">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-/FBZrkblcvCZ02ZNPm5ZNPdHDcvwxPo+oLCD7Fu8D5U=' 'sha256-dFxERePM++8Zdz+Q5vf/OGpU/THFohraQKhhumLa+BY=' 'sha256-rCY8FpYrdUMcOvdAT5+ffdPk3WG2aeZofzZIok7xHeM=' 'sha256-/GLvbxGEL43h1OOUeetEO+LeATEHFSMmcoPkVmFTRVU=' 'sha256-x+sJj6ysvoRr7bcfjplETScc7UGbVKQCZ09zQ6bAFvQ=' 'sha256-eVQa7MRZ67tOBYbR3VFdoEBaPGUD7jxRY8HrxhJeOxk=' 'sha256-ocZTGArCO6U0vBDhcmOGcVVp9QQjm27OsI7B/5Ofueo=' 'sha256-pOwVKh5ZliD3K8hy+SBTI6kY+I89+PRJakA9f8MnmMs=' 'sha256-jSh3W5IRC4O5lLrCPlF7fGFVIn4COAwEnCyj4U5bdpA=' 'sha256-MiEQrAp994S7FkCjKghGNfywWM4/bur0TqQtpuHo0R0='; style-src 'unsafe-inline'; media-src data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'; frame-src about:">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="format-detection" content="telephone=no">
@@ -1789,6 +1789,8 @@ body[data-ready23] :is(#read23,#menu23,#settings23){padding:20px 24px;font:14px/
 #read23 #then23{border-top:1px solid #ddd;padding:14px 0;margin-top:14px;color:#222}
 #then23 strong{margin-right:10px}
 #read23 details{border-top:1px solid #ddd;padding:8px 0}
+.m27-app .ticket-notice23{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.m27-app .ticket-notice23 button{flex:none}
 #read23 summary{list-style:revert}
 .choices23{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
 .choices23 button{min-height:46px;border-bottom:1px solid #ddd;text-align:left}
@@ -1911,6 +1913,7 @@ const Visit23 = (() => {
     for(const node of byId('mapStage').children){
       node.inert = !isMap && !(auth && node.id==='overlayRoot') && !(resumeGate && node.id==='sheetRoot');
     }
+    api.phone.checkPress();
     if(auth !== locked){
       locked = auth;
       if(auth) leavePreview();
@@ -1999,6 +2002,7 @@ const Visit23 = (() => {
     el.dataset.plan=JSON.stringify(target);
     el.srcdoc=source;
     document.body.setAttribute('data-covered23','');
+    api.phone.checkPress();
     document.body.append(el);
     el.focus();
   }
@@ -4374,6 +4378,7 @@ function activateAccount(id){
   ui().login = {phone:'', error:'', pending:null, kind:'entry'};
   resetTransientUiForLogin();
 }
+var routeResumes23 = new WeakMap();
 function attemptLogin(rawPhone){
   var digits = String(rawPhone || '').replace(/\D/g, '');
   var errEl = document.querySelector('.login-error');
@@ -4384,6 +4389,8 @@ function attemptLogin(rawPhone){
   }
   var targetId = accountIdForPhone(digits);
   var pending = ui().login.pending;
+  var resumeRoute = routeResumes23.get(pending);
+  routeResumes23.delete(pending);
   var share = pending && pending.type === 'share';
   var restore = pending && pending.sameAccount && pending.previousAccountId === targetId && pending.previousPhone === digits;
   if(targetId !== state.accountId || (pending && !share && !restore)) stopAllAudio(true);
@@ -4424,6 +4431,7 @@ function attemptLogin(rawPhone){
     if(pending.resumeNarration && !audio.kind) restoreNarration(pending.resumeNarration, false);
     logMessage(pending.deviceChange ? '换机同号重登成功：按原号有效期核验并回到刚才页面' : '原号重登成功：回到刚才页面');
     emit('login-success', {account:targetId, pending:'same-account', deviceChange:!!pending.deviceChange});
+    if(resumeRoute) resumeRoute();
     if(!ui().sheet && !ui().overlay) maybeAutoDownload('enter');
     renderPhone(); notify();
     return;
@@ -4723,9 +4731,9 @@ function arrivalQuietMode(){
   window.dispatchEvent(new CustomEvent('moshi:arrival-context', {detail:detail}));
   function quiet(mode){ return mode === 'photo' || mode === 'record' || mode === 'audiowork'; }
   if(quiet(detail.mode)) return detail.mode;
+  if(qaPressInFront() && qaPress.started) return 'record';
   if(hasModuleLayer()) return '';
   if(ui().overlay === 'other' && quiet(dev().pageMode)) return dev().pageMode;
-  if(qaPressInFront() && qaPress.started) return 'record';
   var m = ui().media;
   
   if(ui().overlay === 'media' && m && m.playing && m.progress < m.duration &&
@@ -8131,7 +8139,7 @@ function bindPhoneEvents(){
     }
     
     var row = t.closest('#qaInputRow');
-    if(row && !t.closest('#qaSendBtn')){
+    if(row && !t.closest('#qaSendBtn') && qaRowInFront(row)){
       clearQaPress();
       var press = qaPress = {row:row, pointerId:e.pointerId, started:false};
       press.timer = setTimeout(function(){
@@ -8262,9 +8270,20 @@ function bindPhoneEvents(){
     if(msEl) ro.observe(msEl);
   }
 }
+function qaRowInFront(row){
+  if(!ui().loggedIn || ui().overlay || ui().sheet !== 'qa' || !dev().qaOpen ||
+     document.body.hasAttribute('data-covered23') || row !== document.getElementById('qaInputRow') ||
+     row.closest('[inert]')) return false;
+  var layer = Visit23.bridge.top();
+  if(layer && layer.id !== '25') return false;
+  var field = row.querySelector(row.classList.contains('is-mic') ? '#qaMicView' : '#qaInput');
+  if(!field || field.disabled || field.readOnly) return false;
+  var box = field.getBoundingClientRect();
+  return box.width > 0 && box.height > 0 &&
+    row.contains(document.elementFromPoint(box.left + box.width / 2, box.top + box.height / 2));
+}
 function qaPressInFront(){
-  return qaPress && qaPress.row === document.getElementById('qaInputRow') &&
-    !ui().overlay && ui().sheet === 'qa' && !hasModuleLayer();
+  return qaPress && qaRowInFront(qaPress.row);
 }
 function finishQaPress(e){
   if(!qaPress || e.pointerId !== qaPress.pointerId) return false;
@@ -8889,6 +8908,8 @@ function reviewExpireLogin(deviceChange){
   };
   
   if(!deviceChange){
+    var resumeRoute = Visit23.takeRouteReturn(pending.view);
+    if(resumeRoute) routeResumes23.set(pending, resumeRoute);
     pending.resumeNarration = captureNarration();
     if(audio.kind === 'answer' && audio.readPausedNarration && audio.readPausedNarration.userPaused){
       pending.resumeNarration = audio.readPausedNarration;
@@ -9051,10 +9072,15 @@ function initPhone(){
 }
 
 Visit23.phone={
+  checkPress:function(){ if(qaPress && !qaPressInFront()) clearQaPress(); },
   login:openLogin,
   number:function(id){ ui().login.phone=state.accounts[id].phone; overlayKey=''; renderOverlay(); },
-  cancel:function(){ ui().login={phone:'',error:'',pending:null,kind:'entry'}; resetTransientUiForLogin(); },
-  quiet:function(){ if(audio.kind) stopAllAudio(true); },
+  cancel:function(){ routeResumes23.delete(ui().login.pending); ui().login={phone:'',error:'',pending:null,kind:'entry'}; resetTransientUiForLogin(); },
+  quiet:function(){
+    if(audio.kind === 'narration'){
+      if(audio.status === 'playing') pauseNarrationByUser();
+    }else if(audio.kind) stopAllAudio(true);
+  },
   yieldNarration:function(){
     if(audio.kind === 'narration' && audio.status === 'playing' && arrivalQuietMode()) pauseNarrationByUser();
   },
@@ -15923,6 +15949,23 @@ if(document.readyState === 'loading'){
       if (S.syncAgain) { S.syncAgain = false; scheduleSync(); }
     }
   }
+  Visit23.takeRouteReturn = function (view) {
+    var rp = S.detailReturn;
+    if (!rp || view.sheet !== 'detail' || !view.detailPoiId) return;
+    var target = view.detailPoiId, seq = S.openSeq, layer = Visit23.bridge.top();
+    function valid() {
+      var st = getState(), a = acctObj();
+      return S.active && S.openSeq === seq && layer && layer.id === '25' && Visit23.bridge.top() === layer &&
+        st.ui.loggedIn && st.ui.sheet === 'detail' && st.ui.detailPoiId === target &&
+        a === rp.account && sessionPhone(a) === rp.phone && isListableRoute(rp.routeId) &&
+        effectiveStops(rp.routeId).includes(target) && (!rp.poiId || !isRemovedPoint(rp.poiId));
+    }
+    if (!valid()) return;
+    S.detailReturn = null;
+    return function () {
+      if (valid()) S.detailReturn = rp;
+    };
+  };
   function reopenPreview(rp) {
     var st = getState(), a = acctObj();
     if (!S.active || st.ui.sheet || st.ui.overlay || a !== rp.account || sessionPhone(a) !== rp.phone ||
@@ -29383,7 +29426,7 @@ const sound27={t1:'data:audio/mpeg;base64,SUQzBAAAAAAAIlRTU0UAAAAOAAADTGF2ZjYzLj
       var cr2 = creditsOf(inst);
       parts.push(c.templateId, c.retry ? 1 : 0, c.workId || '', c.blocked || '', c.invalidImagePrompt ? 1 : 0, c.versionUpdate ? 1 : 0, c.usageUpdate ? 1 : 0, c.offlineNotice ? 1 : 0, c.claimResult && c.claimResult.state, c.claimResult && c.claimResult.amount, c.draft ? (c.draft.opId + ':' + c.draft.submitting + ':' + c.draft.imageId + ':' + c.draft.cost) : 'nodraft', c.previewImageId || '');
       parts.push(t2 ? (t2.onShelf ? 1 : 0) + 'v' + t2.version + 'c' + t2.cost : 'missing');
-      parts.push(cr2 ? cr2.available + '/' + cr2.totalGranted : 'x');
+      parts.push(cr2 ? cr2.available + '/' + cr2.totalGranted + '/' + cr2.autoResult : 'x');
       parts.push(onlineOf(inst) ? 1 : 0, pausedOf(inst) ? 1 : 0, consentValid(inst) ? 1 : 0, faceVersionOf(inst));
       parts.push(JSON.stringify(validImages(inst).map(function (i) { return i.id + ':' + i.name + ':' + (i.expiresAt || 0); })));
       photoTasksFor(inst, c).forEach(function (task) { parts.push(task.id, task.status, taskProgress(task)); });
@@ -29481,6 +29524,14 @@ const sound27={t1:'data:audio/mpeg;base64,SUQzBAAAAAAAIlRTU0UAAAAOAAADTGF2ZjYzLj
     if (!inst.state.flash) return '';
     return '<div class="m27-flash" role="status"><span>' + esc(inst.state.flash) + '</span><button type="button" data-m27="dismiss-flash">' + esc(T(inst, '知道了', 'Got it')) + '</button></div>';
   }
+  function ticketNotice23(inst) {
+    var cr = creditsOf(inst);
+    if (!cr || cr.autoResult !== 'error') return '';
+    return '<div class="m27-banner ticket-notice23"><span role="status">' +
+      esc(T(inst, '查票暂时不可用，请稍后再试。', 'Ticket check unavailable. Try again later.')) +
+      '</span><button type="button" class="m27-btn secondary" data-m27="retry-credits">' +
+      esc(T(inst, '重新查询', 'Check again')) + '</button></div>';
+  }
   function viewTemplatesHtml(inst, key) {
     var lang = langOf(inst), isEn = lang === 'en';
     var cr = creditsOf(inst);
@@ -29507,9 +29558,7 @@ const sound27={t1:'data:audio/mpeg;base64,SUQzBAAAAAAAIlRTU0UAAAAOAAADTGF2ZjYzLj
         '<span class="m27-util-val small">' + esc(T(inst, '进度与成片', 'Progress & clips')) + '</span>' +
       '</button>' +
     '</div>';
-    if (cr && cr.autoResult === 'error') {
-      html += '<div class="m27-banner" role="status">' + esc(T(inst, '查票暂时不可用，请稍后再试；可点「可用次数」重新查询。', 'Ticket check is unavailable. Please try again later; tap Credits to retry.')) + '</div>';
-    }
+    html += ticketNotice23(inst);
     if (!onlineOf(inst)) {
       html += '<div class="m27-banner" role="status">' + esc(T(inst, '当前网络不可用，可以先看样片；提交生成需要联网。', 'You are offline. You can still watch previews; submitting needs a connection.')) + '</div>';
     }
@@ -29830,6 +29879,7 @@ const sound27={t1:'data:audio/mpeg;base64,SUQzBAAAAAAAIlRTU0UAAAAOAAADTGF2ZjYzLj
       return html;
     }
     if (!snap) snap = { title: '', kind: 'story', role: '', intro: '', version: 1, cost: 0, style: '', roleDesc: '', sceneDesc: '', req: '', specs: '', duration: '00:09', orientation: '竖屏 9:16', categoryId: '', scene: 'ridge' };
+    html += ticketNotice23(inst);
     var avail = creditNum(inst);
     var cost = snap.cost;
     var totalGranted = totalGrantedNum(inst);
@@ -31885,7 +31935,7 @@ const sound27={t1:'data:audio/mpeg;base64,SUQzBAAAAAAAIlRTU0UAAAAOAAADTGF2ZjYzLj
       render(inst); return;
     }
     if (act === 'dismiss-flash') { inst.state.flash = null; render(inst); return; }
-    if (act === 'open-credits') {
+    if (act === 'open-credits' || act === 'retry-credits') {
       var credits = creditsOf(inst);
       open28(inst, { view: 'credits', mode: 'open', source: (inst.state.view === 'templates' ? 'templates' : 'outside') },
         { kind: 'credits', page: inst.state.create, queryId: credits && credits.lastQuery && credits.lastQuery.queryId });
