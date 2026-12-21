@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-t3rX2a6y0fessy7MSX1P1iJPDXumQdQ5/YExaY74vL4=' 'sha256-dFxERePM++8Zdz+Q5vf/OGpU/THFohraQKhhumLa+BY=' 'sha256-ilHoPdL1gcGfKpGbGComaU7Ron/ssEfzMUIXKhxS/wM=' 'sha256-MNwCzMKlFIzE9pzJuZ/BAfLuc+Kh/TWg9IszqiRxCyM=' 'sha256-x+sJj6ysvoRr7bcfjplETScc7UGbVKQCZ09zQ6bAFvQ=' 'sha256-10w8HfC2+4A6C1Z921mKDf06jdT45X4yOEwHSJ0JWWc=' 'sha256-xAYHL+VeANKcHQyGP/9jDq150a4PifRm18vOThbnOqk=' 'sha256-JMEJjRQwW/tjHBb3ik6IFPAQh5hWouuoT0appekC4FI=' 'sha256-E6rXdOiYNNKv+nY8XuHaUsZWWR7ooJvbIt5nMQGRkoQ=' 'sha256-MiEQrAp994S7FkCjKghGNfywWM4/bur0TqQtpuHo0R0='; style-src 'unsafe-inline'; media-src data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'; frame-src about:">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-t3rX2a6y0fessy7MSX1P1iJPDXumQdQ5/YExaY74vL4=' 'sha256-dFxERePM++8Zdz+Q5vf/OGpU/THFohraQKhhumLa+BY=' 'sha256-aj1Ldo/dCBn9QZ0jWm9lMMet9SNIaoT9QxktkXZjl/U=' 'sha256-DoXxToBuaKBJBBKi6DhHzxxG2I5jLOfMH1NQg/wo4aY=' 'sha256-x+sJj6ysvoRr7bcfjplETScc7UGbVKQCZ09zQ6bAFvQ=' 'sha256-yHl+nmksH+xcghbbeCgzyTlhgyedjW4PckYVXuWWrQA=' 'sha256-eBhzZF0zZTLMWyAGGsxctf27cyxO68VhWBRjMTSQl+o=' 'sha256-Cgo8vRrRcNUiQEqpPK+3d3w7hLyw+ChchtKUiiFUVTc=' 'sha256-e7WBGAVUlyGrDlkqoZDtNxPrdCPloklTVJ+kS09Ql+w=' 'sha256-MiEQrAp994S7FkCjKghGNfywWM4/bur0TqQtpuHo0R0='; style-src 'unsafe-inline'; media-src data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'; frame-src about:">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="format-detection" content="telephone=no">
@@ -429,10 +429,17 @@ img,svg{display:block;}
   padding:2px 5px;border-radius:4px;
   background:#fff;color:#1b1b1b;line-height:1.2;
 }
-.floating-bar .bar-rec{
+.floating-bar .bar-rec,.floating-bar .bar-demo{
   flex:0 0 auto;height:16px;padding:0 5px;font-size:9px;
   background:rgba(255,255,255,.16);color:#fff;
 }
+.story-demo{display:inline-block;padding:0 4px;border-radius:4px;background:var(--mist);font-size:10px;color:var(--ink);}
+.story-demo-box{margin:8px 0 0;padding:8px 10px;border-radius:10px;background:var(--mist);font-size:11.5px;line-height:1.55;color:var(--wet);}
+.story-demo-head{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:baseline;margin-bottom:4px;}
+.story-demo-head b{font-size:12px;color:var(--ink);}
+.story-demo-track{display:block;height:4px;border-radius:2px;background:rgba(34,34,34,.1);overflow:hidden;margin:4px 0 6px;}
+.story-demo-track i{display:block;height:100%;background:var(--ink);}
+.story-demo-text{margin:0;color:var(--wet);}
 .bottom-row{display:flex;gap:8px;}
 .pill-btn{
   flex:1;height:44px;border-radius:22px;
@@ -3237,8 +3244,7 @@ body[data-ready23] #phoneFrame #phoneScreen .media-topbar h2{position:absolute!i
 (function(){
 'use strict';
 
-var TODAY = {zh:'12月20日', en:'Dec 20'};
-var TODAY_FULL = {zh:'2026年12月20日', en:'December 20, 2026'};
+
 var SERVICE_PHONE = '0836-000-0000';
 var GUIDE_PRICE = 29;
 var DAY_MINUTES = 24 * 60;
@@ -3397,18 +3403,18 @@ var TEMPLATES = {
 };
 
 var VISIT_PRESET = [
-  {poiId:'moshiLake', time:'09:40', day:'today'},
-  {poiId:'restroom', time:'10:05', day:'today'},
-  {poiId:'guanjingtai', time:'10:20', day:'today'},
-  {poiId:'moshiLake', time:'11:05', day:'today'}
+  {poiId:'moshiLake', time:'09:40', day:guideDayKey(0)},
+  {poiId:'restroom', time:'10:05', day:guideDayKey(0)},
+  {poiId:'guanjingtai', time:'10:20', day:guideDayKey(0)},
+  {poiId:'moshiLake', time:'11:05', day:guideDayKey(0)}
 ];
 var WORKS_PRESET = [
-  {id:'w1', day:'today', title:{zh:'石林传说', en:'Legend of the Stone Forest'}, scene:'ridge', status:'playable', category:'经典短剧'},
-  {id:'w2', day:'today', title:{zh:'镜湖奇遇', en:'Adventure at Mirror Lake'}, scene:'mirror', status:'playable', category:'亲子奇遇'},
-  {id:'w3', day:'today', title:{zh:'墨石旧梦', en:'Old Dreams of Moshi'}, scene:'lake', status:'expired'},
-  {id:'w4', day:'today', title:{zh:'山风来信', en:'Letter on the Mountain Wind'}, scene:'ridge', status:'removed'},
-  {id:'w5', day:'yesterday', title:{zh:'昨日的光', en:'Yesterday’s Light'}, scene:'view', status:'playable', category:'亲子奇遇'},
-  {id:'w6', day:'yesterday', title:{zh:'夜灯', en:'Night Lantern'}, scene:'mirror', status:'playable', category:'亲子奇遇', acceptedNote:{zh:'12月19日提交 · 12月20日完成', en:'Submitted Dec 19 · Completed Dec 20'}}
+  {id:'w1', title:{zh:'石林传说', en:'Legend of the Stone Forest'}, scene:'ridge', status:'playable', category:'经典短剧'},
+  {id:'w2', title:{zh:'镜湖奇遇', en:'Adventure at Mirror Lake'}, scene:'mirror', status:'playable', category:'亲子奇遇'},
+  {id:'w3', title:{zh:'墨石旧梦', en:'Old Dreams of Moshi'}, scene:'lake', status:'expired'},
+  {id:'w4', title:{zh:'山风来信', en:'Letter on the Mountain Wind'}, scene:'ridge', status:'removed'},
+  {id:'w5', title:{zh:'昨日的光', en:'Yesterday’s Light'}, scene:'view', status:'playable', category:'亲子奇遇'},
+  {id:'w6', title:{zh:'夜灯', en:'Night Lantern'}, scene:'mirror', status:'playable', category:'亲子奇遇'}
 ];
 var QA_PRESET = [
   {id:'h1', ageDays:1, timeLabel:{zh:'12月19日 15:20', en:'Dec 19, 15:20'}, question:'观景台几点关门？', answer:'观景台开放时间为 08:00–18:00。', lang:'zh'},
@@ -3417,6 +3423,74 @@ var QA_PRESET = [
 ];
 
 function clone(o){ return JSON.parse(JSON.stringify(o)); }
+function presetWorkTimes(w, now){
+  if(!w || !w.id) return false;
+  var DAY_MS = 86400000, HOUR_MS = 3600000, MIN_MS = 60000;
+  var today0 = new Date(now); today0.setHours(0, 0, 0, 0); today0 = today0.getTime();
+  var yest0 = today0 - DAY_MS;
+  var acceptedAt, playableAt, expiresAt, expiredAt, removedAt, clearDeadline;
+  if(w.id === 'w1'){
+    acceptedAt = Math.min(now, Math.max(today0, now - 3 * HOUR_MS));
+    playableAt = Math.max(acceptedAt, now - 2 * HOUR_MS);
+    expiresAt = playableAt + 7 * DAY_MS;
+  } else if(w.id === 'w2'){
+    acceptedAt = Math.max(today0, now - 2 * HOUR_MS);
+    playableAt = Math.max(acceptedAt, now - HOUR_MS);
+    expiresAt = playableAt + 7 * DAY_MS;
+  } else if(w.id === 'w3'){
+    playableAt = now - 8 * DAY_MS;
+    acceptedAt = playableAt - 2 * HOUR_MS;
+    expiresAt = playableAt + 7 * DAY_MS;
+    expiredAt = expiresAt;
+    clearDeadline = expiresAt + 7 * DAY_MS;
+  } else if(w.id === 'w4'){
+    acceptedAt = Math.max(today0, now - 4 * HOUR_MS);
+    playableAt = Math.max(acceptedAt, now - 3 * HOUR_MS);
+    expiresAt = playableAt + 7 * DAY_MS;
+    removedAt = Math.min(now, Math.max(playableAt + 10 * MIN_MS, now - HOUR_MS));
+    clearDeadline = removedAt + 7 * DAY_MS;
+  } else if(w.id === 'w5'){
+    acceptedAt = yest0 + 16 * HOUR_MS;
+    playableAt = yest0 + 17 * HOUR_MS;
+    expiresAt = playableAt + 7 * DAY_MS;
+  } else if(w.id === 'w6'){
+    acceptedAt = yest0 + 18 * HOUR_MS;
+    playableAt = Math.max(today0, Math.min(now, today0 + 9 * HOUR_MS));
+    expiresAt = playableAt + 7 * DAY_MS;
+  } else {
+    return false;
+  }
+  var changed = false;
+  function setMissing(k, v){
+    if(typeof w[k] === 'undefined' || w[k] === null){ w[k] = v; changed = true; }
+  }
+  setMissing('acceptedAt', acceptedAt);
+  setMissing('firstAcceptedAt', acceptedAt);
+  if(w.status === 'playable'){
+    setMissing('playableAt', playableAt);
+    setMissing('expiresAt', expiresAt);
+  } else if(w.status === 'expired'){
+    setMissing('playableAt', playableAt);
+    setMissing('expiresAt', expiresAt);
+    setMissing('expiredAt', expiredAt != null ? expiredAt : expiresAt);
+    setMissing('clearDeadline', clearDeadline != null ? clearDeadline : expiresAt + 7 * DAY_MS);
+  } else if(w.status === 'removed'){
+    setMissing('playableAt', playableAt);
+    setMissing('expiresAt', expiresAt);
+    setMissing('removedAt', removedAt != null ? removedAt : now);
+    setMissing('clearDeadline', clearDeadline != null ? clearDeadline : (w.removedAt || now) + 7 * DAY_MS);
+  }
+  if(w.status === 'playable' || w.status === 'expired' || w.status === 'removed'){
+    var dk = workDateKey(w.firstAcceptedAt);
+    if(dk && w.day !== dk){ w.day = dk; changed = true; }
+  }
+  if(w.id === 'w6' && typeof w.firstAcceptedAt === 'number' && typeof w.playableAt === 'number'){
+    var da = dayLabelFor(workDateKey(w.firstAcceptedAt)), db = dayLabelFor(workDateKey(w.playableAt));
+    var note = {zh: da.zh + '提交 · ' + db.zh + '完成', en: 'Submitted ' + da.en + ' · Completed ' + db.en};
+    if(!w.acceptedNote || w.acceptedNote.zh !== note.zh || w.acceptedNote.en !== note.en){ w.acceptedNote = note; changed = true; }
+  }
+  return changed;
+}
 
 function newAccount(id, phone, keepData){
   var a = {
@@ -3449,6 +3523,7 @@ function newAccount(id, phone, keepData){
     a.qaHistory = clone(QA_PRESET);
     a.visits = clone(VISIT_PRESET);
     a.works = clone(WORKS_PRESET);
+    for(var wi = 0; wi < a.works.length; wi++) presetWorkTimes(a.works[wi], travelNowMs());
   }
   return a;
 }
@@ -3503,7 +3578,7 @@ var state = {
     qaDraft:'',
     straightTarget:null,
     login:{phone:'', error:'', pending:null, kind:'entry'},
-    travelDay:'today',
+    travelDay:guideDayKey(11*60+20),
     media:null,
     photoZoom:{index:0},
     gate:null,
@@ -3549,6 +3624,84 @@ function hasQual(a){ a = a || acct(); return !!(a.qualFree || a.qualPaid || a.qu
 
 function guideDate(minutes){
   return new Date(Date.UTC(2026, 11, 20, 0, minutes)).toISOString().slice(0, 16).replace('T', ' ');
+}
+function guideDayKey(minutes){
+  var m = (typeof minutes === 'number' && isFinite(minutes)) ? minutes : ui().clockMinutes;
+  return guideDate(m).slice(0, 10);
+}
+function dayKeyShift(key, delta){
+  var p = String(key || '').split('-');
+  if(p.length !== 3) return '';
+  var d = new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
+  if(isNaN(d.getTime())) return '';
+  d.setDate(d.getDate() + (delta || 0));
+  var pad = function(n){ return (n < 10 ? '0' : '') + n; };
+  return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+}
+function workDateKey(ms){
+  if(typeof ms !== 'number' || !isFinite(ms)) return '';
+  var d = new Date(ms);
+  var pad = function(n){ return (n < 10 ? '0' : '') + n; };
+  return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+}
+function travelNowMs(){
+  var off = 0;
+  try {
+    if(typeof state !== 'undefined' && state && state.moshi28 && typeof state.moshi28.clockOffsetMs === 'number' && isFinite(state.moshi28.clockOffsetMs)) off = state.moshi28.clockOffsetMs;
+  } catch(e){}
+  return Date.now() + off;
+}
+function travelWorkDayKey(w){
+  if(!w) return '';
+  return workDateKey(typeof w.firstAcceptedAt === 'number' ? w.firstAcceptedAt : w.acceptedAt);
+}
+function workClearDeadlineMs(w, eff){
+  if(!w) return null;
+  if(typeof w.clearDeadline === 'number') return w.clearDeadline;
+  if(eff === 'expired'){
+    if(typeof w.expiredAt === 'number') return w.expiredAt + 7 * 86400000;
+    if(typeof w.expiresAt === 'number') return w.expiresAt + 7 * 86400000;
+  }
+  if(eff === 'removed' && typeof w.removedAt === 'number') return w.removedAt + 7 * 86400000;
+  return null;
+}
+function travelWorkState(w, now){
+  if(!w || w.status === 'deleted') return '';
+  var st = w.status;
+  if(st === 'playable'){
+    if(w.consentDeletePending) return '';
+    if(typeof w.expiresAt === 'number' && now >= w.expiresAt) st = 'expired';
+    else return 'playable';
+  }
+  if(st === 'expired' || st === 'removed'){
+    var dl = workClearDeadlineMs(w, st);
+    if(dl != null && now >= dl) return '';
+    return st;
+  }
+  return '';
+}
+function travelDayKeys(){
+  var a = acct(), now = travelNowMs(), seen = {}, out = [];
+  function add(k){ if(k && !seen[k]){ seen[k] = 1; out.push(k); } }
+  add(guideDayKey(ui().clockMinutes));
+  (a.visits || []).forEach(function(v){ if(v && v.day) add(v.day); });
+  (a.works || []).forEach(function(w){ if(travelWorkState(w, now)) add(travelWorkDayKey(w)); });
+  out.sort(function(x, y){ return x < y ? 1 : (x > y ? -1 : 0); });
+  return out;
+}
+function travelDayResolve(day){
+  var todayKey = guideDayKey(ui().clockMinutes);
+  if(day === 'today') return todayKey;
+  if(day === 'yesterday') return dayKeyShift(todayKey, -1);
+  if(typeof day === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(day)) return day;
+  return todayKey;
+}
+function travelOverlayKey(){
+  var a = acct(), now = travelNowMs();
+  return ['travel', lang(), ui().travelDay, dev().noHeroLandscape ? 1 : 0, a.id,
+    a.visits.map(function(v){ return v.day + ':' + v.poiId + ':' + v.time; }).join(','),
+    a.works.map(function(w){ return w.id + ':' + travelWorkDayKey(w) + ':' + travelWorkState(w, now); }).join(','),
+    dev().pointFlags.mirrorRemoved ? 1 : 0].join('|');
 }
 function guideMidnight(minutes){ return minutes - minutes % DAY_MINUTES; }
 function newGuideTerm(){
@@ -3596,6 +3749,7 @@ function tickClock(n){
     if(paid && now >= paid.expiresAt) a.activePaymentId = null;
   });
   if(crossed){
+    ui().travelDay = guideDayKey(now);
     clearPreviousTicketCheck(ui());
     if(ui().login.pending) clearPreviousTicketCheck(ui().login.pending.view);
     emit('guide-date-change', {date:guideDate(now), qualified:hasQual()});
@@ -4016,6 +4170,7 @@ function handleMediaFailure(reason){
 }
 
 function clearAudioTick(){
+  clearSilentDemoClock();
 
   if(audio.arrivalTimer){ clearTimeout(audio.arrivalTimer); audio.arrivalTimer = null; }
   if(audio.answerTimer){ clearTimeout(audio.answerTimer); audio.answerTimer = null; }
@@ -4025,7 +4180,7 @@ function resetAudioFields(){
   audio.kind = null; audio.poiId = null; audio.answerId = null; audio.workId = null;
   audio.status = 'idle'; audio.position = 0; audio.duration = 0; audio.pausedBy = null;
   audio.source = null; audio.arrivalHint = null;
-  audio.engine = null; audio.audioLang = null; audio.mediaSeq = 0;
+  audio.engine = null; audio.audioLang = null; audio.mediaSeq = 0; audio.demoTimer = null;
   audio.metaHandler = null; 
   audio.answerReadMode = null; audio.answerText = ''; audio.answerLang = null;
   audio.answerSegments = null; audio.answerSegIndex = 0;
@@ -4092,10 +4247,11 @@ function recordVisitIfEligible(poi, reason, atTime){
     if(reason !== 'silent') emit('visit-skipped', {poiId:poi.id});
     return false;
   }
-  var exists = a.visits.some(function(v){ return v.day === 'today' && v.poiId === poi.id; });
+  var dayKey = guideDayKey(ui().clockMinutes);
+  var exists = a.visits.some(function(v){ return v.day === dayKey && v.poiId === poi.id; });
   if(exists) return false;
   var t = atTime || nowTime();
-  a.visits.push({poiId:poi.id, time:t, day:'today'});
+  a.visits.push({poiId:poi.id, time:t, day:dayKey});
   emit('visit-add', {poiId:poi.id, time:t});
   return true;
 }
@@ -4356,7 +4512,7 @@ function restoreViewContextAfterLogin(v){
   ui().qaTargetPoiId = v.qaTargetPoiId || null;
   ui().straightTarget = v.straightTarget ? clone(v.straightTarget) : null;
   ui().search = v.search ? clone(v.search) : {keyword:'', area:'all'};
-  ui().travelDay = v.travelDay || 'today';
+  ui().travelDay = travelDayResolve(v.travelDay || 'today');
   ui().photoZoom = v.photoZoom ? clone(v.photoZoom) : {index:0};
   ui().afterSaleReturn = v.afterSaleReturn ? clone(v.afterSaleReturn) : null;
   ui().sheet = null; ui().sheetCtx = {};
@@ -4559,7 +4715,7 @@ function resetTransientUiForLogin(){
   ui().qaTargetPoiId = null; ui().straightTarget = null;
   ui().selectedPoiId = null; ui().detailPoiId = null;
   ui().search = {keyword:'', area:'all'};
-  ui().travelDay = 'today';
+  ui().travelDay = guideDayKey(ui().clockMinutes);
   ui().filter = 'all';
   sheetKey = ''; overlayKey = '';
 }
@@ -4709,7 +4865,7 @@ function updateBars(){
   var isSynth = poi.narration.type === 'synth';
   var tag = isSynth
     ? '<span class="ai-tag">' + tr('AI 生成', 'AI-generated') + '</span>'
-    : '<span class="badge bar-rec">' + tr('真人录音', 'Recorded') + '</span>';
+    : '<span class="badge bar-demo">' + tr('示意', 'Demo') + '</span>';
   var actionName = playing ? tr('暂停', 'Pause') : tr('继续', 'Continue');
   var label = text + tr('，', ', ') + actionName;
   if(narrationControl.getAttribute('aria-label') === label) return;
@@ -4731,6 +4887,7 @@ function pauseNarrationByUser(){
     }
   }
 
+  clearSilentDemoClock();
   audio.status = 'paused';
   audio.pausedBy = 'user';
   emit('narration-pause', {poiId:audio.poiId, position:Math.round(audio.position * 10) / 10, engine:audio.engine});
@@ -4764,6 +4921,8 @@ function resumeNarration(){
         startEmbeddedPlay(audio.seq, el);
       }
     }
+  }else if(audio.engine === 'silent-ui-demo'){
+    startSilentDemoClock(audio.seq);
   }
   emit('narration-resume', {poiId:audio.poiId, position:Math.round(audio.position * 10) / 10, engine:audio.engine});
   renderLiveAudio(); notify();
@@ -4807,6 +4966,38 @@ function restoreNarration(saved, pendingArrival){
   }
   return result.ok;
 }
+function clearSilentDemoClock(){
+  if(audio.demoTimer){ clearInterval(audio.demoTimer); audio.demoTimer = null; }
+}
+function isSilentDemoPoi(poi){
+  return !!(poi && poi.id === 'moshiLake' && poi.narration && poi.narration.type === 'human' && !mediaSrcForNarration(poi.id, audioLangFor(poi)));
+}
+function startSilentDemoClock(seq){
+  clearSilentDemoClock();
+  var last = Date.now();
+  audio.demoTimer = setInterval(function(){
+    if(audio.seq !== seq || audio.kind !== 'narration' || audio.engine !== 'silent-ui-demo') return;
+    var t = Date.now();
+    var dt = (t - last) / 1000;
+    last = t;
+    if(audio.status !== 'playing') return;
+    var dur = audio.duration || 12;
+    audio.position = Math.min(dur, audio.position + dt);
+    var fill = document.querySelector('#storyCardSlot .story-demo-track i');
+    if(fill) fill.style.width = Math.round(audio.position / dur * 100) + '%';
+    if(audio.position >= dur) finishAudio(seq);
+  }, 200);
+}
+function demoStoryExtraHtml(poi){
+  var isCur = audio.kind === 'narration' && audio.poiId === poi.id && audio.engine === 'silent-ui-demo';
+  var pct = isCur && audio.duration > 0 ? Math.max(0, Math.min(100, Math.round(audio.position / audio.duration * 100))) : 0;
+  var text = poi.narration && poi.narration.audio && poi.narration.audio.zh ? poi.narration.audio.zh.text : '';
+  var note = lang() === 'en' ? 'Demo · Chinese text (no audio)' : '示意 · 无音频源，以下为中文文字';
+  var bar = isCur ? '<span class="story-demo-track" role="presentation"><i style="width:' + pct + '%"></i></span>' : '';
+  return '<div class="story-demo-box" data-story-demo="moshiLake">' +
+    '<div class="story-demo-head"><b>' + esc(tr('示意播放', 'Demo playback')) + '</b><span>' + esc(note) + '</span></div>' + bar +
+    '<p class="story-demo-text">' + esc(text) + '</p></div>';
+}
 function beginNarrationPlayback(poi, opts){
   opts = opts || {};
   var poiId = poi.id;
@@ -4843,6 +5034,11 @@ function beginNarrationPlayback(poi, opts){
       return {ok:false, seq:seq, engine:'embedded', error:'media-load', audioLang:al};
     }
     audio.engine = 'embedded';
+  }else if(poiId === 'moshiLake' && poi.narration.type === 'human' && !src){
+    audio.engine = 'silent-ui-demo';
+    audio.duration = 12;
+    audio.started = false;
+    if(!paused) startSilentDemoClock(seq);
   }else{
     audio.seq++;
     resetAudioFields();
@@ -6040,21 +6236,52 @@ function applyMapTransform(){
   layer.style.transform = 'translate(' + mv.tx + 'px,' + mv.ty + 'px) scale(' + mv.scale + ')';
   layer.style.setProperty('--inv', String(1 / mv.scale));
 }
+function mapSafeFitKey(){
+  var box = document.getElementById('mapStatusArea');
+  var bottomEl = document.querySelector('#mapStage .map-bottom');
+  var bottomRect = bottomEl ? mapLocalRect(bottomEl) : null;
+  return [getMapTopChromeBottom(), bottomRect ? Math.round(bottomRect.top) : 0,
+    box ? (box.textContent || '').trim() : '', lang(), dev().online ? 1 : 0,
+    dev().location.available ? 1 : 0, ui().sheet || '', ui().overlay || '',
+    ui().nav && ui().nav.active ? 1 : 0, ui().nav && ui().nav.stopped ? 1 : 0,
+    ui().straightTarget ? 1 : 0].join('|');
+}
+function autoRefitMapSafe(){
+  if(!ui().loggedIn || dev().pageMode !== 'guide' || ui().overlay === 'login') return;
+  if(ui().sheet || ui().overlay || (ui().nav && (ui().nav.active || ui().nav.stopped)) || ui().straightTarget) return;
+  if(window.Route25 && typeof window.Route25.active === 'function' && window.Route25.active()) return;
+  var mv = ui().mapView;
+  if(!mv) return;
+  if(mv.fitView && (Math.abs(mv.scale - mv.fitView.scale) > 0.0005 ||
+      Math.abs(mv.tx - mv.fitView.tx) > 0.5 || Math.abs(mv.ty - mv.fitView.ty) > 0.5)) return;
+  var s = getMapSize();
+  if(!s.w || !s.h) return;
+  var key = mapSafeFitKey();
+  if(mv.safeKey === key) return;
+  mv.safeKey = key;
+  fitInitialView();
+}
 function fitInitialView(){
   var s = getMapSize();
   if(!s.w || !s.h) return;
   var mv = ui().mapView;
   var ms = minMapScale();
-  var availTop = 94, availBottom = 146;
-  var availH = Math.max(140, s.h - availTop - availBottom);
-  var scale = Math.min((s.w - 26) / 306, availH / 398, 1.36);
+  var bottomEl = document.querySelector('#mapStage .map-bottom');
+  var bottomRect = bottomEl ? mapLocalRect(bottomEl) : null;
+  var safeTop = Math.max(0, getMapTopChromeBottom() + 1);
+  var safeBottom = bottomRect && bottomRect.height > 0 ? Math.min(s.h, bottomRect.top - 1) : Math.max(safeTop + 140, s.h - 146);
+  if(safeBottom - safeTop < 140) safeBottom = Math.min(s.h, safeTop + 140);
+  var safeH = safeBottom - safeTop;
+  var scale = Math.min((s.w - 26) / 306, (safeH - 44) / 315, 1.36);
   scale = Math.max(scale, ms);
   mv.scale = scale;
   mv.tx = s.w / 2 - 195 * scale;
-  mv.ty = availTop + availH / 2 - 405 * scale;
+  mv.ty = (safeTop + safeBottom) / 2 - 402.5 * scale;
   mv.fitted = true;
   clampView();
   applyMapTransform();
+  mv.fitView = {scale:mv.scale, tx:mv.tx, ty:mv.ty};
+  mv.safeKey = mapSafeFitKey();
   document.querySelectorAll('.guide-focus').forEach(function(el){});
 }
 function zoomMap(factor, cx, cy){
@@ -6418,9 +6645,10 @@ function storyCardHtml(poi){
   var isCur = audio.kind === 'narration' && audio.poiId === poi.id;
   var playing = isCur && audio.status === 'playing';
   var wasPlayed = playedBefore(poi.id);
+  var silentDemo = isSilentDemoPoi(poi);
   var typeTag = poi.narration.type === 'synth'
     ? (poi.id === 'jinghu' ? '' : '<span class="story-ai">' + tr('AI 生成', 'AI-generated') + '</span>')
-    : '<span>' + tr('真人录音', 'Recorded') + '</span>';
+    : '<span class="story-demo">' + tr('示意 · 无音频', 'Demo · no audio') + '</span>';
   var stateTag = wasPlayed ? '<span class="story-state">' + tr('从头听', 'Play from start') + '</span>' : '';
   var corner = '';
   if(poi.id === 'jinghu' && poi.narration.type === 'synth'){
@@ -6440,7 +6668,7 @@ function storyCardHtml(poi){
     '<span class="story-main"><span class="story-title">' + action + '</span>' +
     '<span class="story-sub">' + typeTag + '<span>' + esc(storyTitle) + '</span>' + stateTag + '</span></span>' +
     '<span class="story-wave" aria-hidden="true"><i style="height:6px"></i><i style="height:11px"></i><i style="height:16px"></i><i style="height:9px"></i><i style="height:13px"></i><i style="height:7px"></i></span>' +
-  '</button>';
+  '</button>' + (silentDemo ? demoStoryExtraHtml(poi) : '');
 }
 function refImgHtml(poi, idx, cls){
   var ref = poi.references[idx] || poi.references[0];
@@ -7074,8 +7302,11 @@ function loginOverlayHtml(){
   '</div>';
 }
 function dayLabelFor(day){
-  if(day === 'yesterday') return {zh:'12月19日', en:'Dec 19'};
-  return TODAY;
+  var p = String(day || '').split('-');
+  if(p.length !== 3) return {zh: day || '', en: day || ''};
+  var y = Number(p[0]), m = Number(p[1]), d = Number(p[2]);
+  var mons = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  return {zh: m + '月' + d + '日', en: mons[m - 1] + ' ' + d};
 }
 function getDayVisits(day){
   var a = acct();
@@ -7093,12 +7324,17 @@ function getDayVisits(day){
 }
 function travelOverlayHtml(){
   var a = acct();
-  var day = ui().travelDay || 'today';
+  var keys = travelDayKeys();
+  var day = ui().travelDay;
+  if(!day || keys.indexOf(day) < 0) day = guideDayKey(ui().clockMinutes);
+  if(keys.indexOf(day) < 0){ keys.push(day); keys.sort(function(x, y){ return x < y ? 1 : (x > y ? -1 : 0); }); }
+  var nowMs = travelNowMs();
+  var isToday = day === guideDayKey(ui().clockMinutes);
   var visits = getDayVisits(day);
-  var works = a.works.filter(function(w){ return w.day === day && w.status !== 'deleted'; });
+  var works = (a.works || []).map(function(w){ return {w:w, st:travelWorkState(w, nowMs)}; }).filter(function(x){ return x.st && travelWorkDayKey(x.w) === day; });
   var dl = dayLabelFor(day);
   var heroHtml;
-  if(visits.length && day === 'today' && !dev().noHeroLandscape){
+  if(visits.length && !dev().noHeroLandscape && (isToday || visits[0].p.scene)){
     var firstPoi = visits[0].p;
     heroHtml = '<div class="travel-hero">' + landscape(firstPoi.scene || 'ridge') +
       '<div class="th-caption"><div class="th-date">' + esc(pick(dl)) + '</div><div class="th-place">' + tr('墨石公园', 'Moshi Park') + '</div></div></div>';
@@ -7127,27 +7363,27 @@ function travelOverlayHtml(){
   if(!works.length){
     worksHtml = '<div class="travel-empty">' + tr('这一天没有作品', 'No works on this day') + '</div>';
   }else{
-    worksHtml = '<div class="works-list">' + works.map(function(w){
+    worksHtml = '<div class="works-list">' + works.map(function(item){
+      var w = item.w, wst = item.st;
       var title = esc(pick(w.title));
-      if(w.status === 'playable'){
+      if(wst === 'playable'){
         return '<button type="button" class="work-item is-playable" data-act="play-work" data-work="' + w.id + '">' +
           '<span class="wi-thumb">' + landscape(w.scene || 'ridge') + '<span class="wi-play">' + icon('play') + '</span></span>' +
           '<span class="wi-main"><span class="wi-title">' + title + '<span class="wi-ai">' + tr('AI 生成', 'AI-generated') + '</span></span>' +
           '<span class="wi-meta">' + (w.category ? esc(w.category) : tr('我的作品', 'My work')) + (w.acceptedNote ? ' · ' + esc(pick(w.acceptedNote)) : '') + '</span></span></button>';
       }
-      var msg = w.status === 'expired' ? tr('已到期，无法播放', 'Expired — unavailable') : tr('作品已下架，无法播放', 'Removed — unavailable');
+      var msg = wst === 'expired' ? tr('已到期，无法播放', 'Expired — unavailable') : tr('作品已下架，无法播放', 'Removed — unavailable');
       return '<div class="work-item is-text"><div class="wi-title">' + title + '</div><div class="wi-meta">' + msg + '</div></div>';
     }).join('') + '</div>';
   }
-  var tabs = '<div class="travel-date-tabs">' +
-    '<button type="button" class="' + (day === 'today' ? 'is-active' : '') + '" data-act="travel-day" data-day="today">' + esc(pick(TODAY)) + '</button>' +
-    '<button type="button" class="' + (day === 'yesterday' ? 'is-active' : '') + '" data-act="travel-day" data-day="yesterday">' + esc(pick(dayLabelFor('yesterday'))) + '</button>' +
-  '</div>';
+  var tabs = '<div class="travel-date-tabs">' + keys.map(function(k){
+    return '<button type="button" class="' + (k === day ? 'is-active' : '') + '" data-act="travel-day" data-day="' + esc(k) + '">' + esc(pick(dayLabelFor(k))) + '</button>';
+  }).join('') + '</div>';
   return '<div class="screen-overlay travel-screen" role="dialog" aria-label="' + tr('我的游记', 'My trip') + '">' +
     '<div class="overlay-topbar"><button type="button" class="icon-btn" data-act="close-overlay" aria-label="' + tr('返回导览', 'Back to guide') + '">' + icon('arrowLeft') + '</button><h2>' + tr('我的游记', 'My trip') + '</h2></div>' +
     heroHtml +
     '<div class="travel-body">' + tabs +
-      '<div class="travel-section-title">' + (day === 'today' ? tr('今日足迹', 'Footprints') : tr('当天足迹', 'Footprints')) + '<span>' + esc(pick(dl)) + '</span></div>' + footprintsHtml +
+      '<div class="travel-section-title">' + (isToday ? tr('今日足迹', 'Footprints') : tr('当天足迹', 'Footprints')) + '<span>' + esc(pick(dl)) + '</span></div>' + footprintsHtml +
       recallHtml +
       '<div class="travel-section-title">' + tr('当天作品', 'Works from this day') + '<span>' + tr('单列展示', 'Listed separately') + '</span></div>' + worksHtml +
     '</div>' +
@@ -7265,7 +7501,7 @@ function overlaySignature(){
   var o = ui().overlay;
   if(!o) return '';
   if(o === 'login') return 'login';
-  if(o === 'travel') return ['travel', lang(), ui().travelDay, dev().noHeroLandscape ? 1 : 0, acct().id, acct().visits.length, acct().works.map(function(w){ return w.id + ':' + w.status; }).join(','), dev().pointFlags.mirrorRemoved ? 1 : 0].join('|');
+  if(o === 'travel') return travelOverlayKey();
   if(o === 'share') return ['share', lang(), ui().overlayCtx.pointId || '', ui().overlayCtx.pointId ? poiStatus(POI_MAP[ui().overlayCtx.pointId]) : '', dev().pointFlags.mirrorGuideRemoved ? 1 : 0, dev().pointFlags.mirrorRemoved ? 1 : 0, dev().announcementVersion].join('|');
   if(o === 'other') return ['other', dev().pageMode, lang()].join('|');
   if(o === 'media') return ['media', ui().media ? ui().media.kind : '', ui().media ? ui().media.id : '', lang()].join('|');
@@ -7315,8 +7551,9 @@ function renderOverlay(){
 function openTravelOverlay(){
   dismissToast();
   ui().sheet = null; ui().sheetCtx = {}; sheetKey = '';
+  ui().travelDay = guideDayKey(ui().clockMinutes);
   ui().overlay = 'travel'; ui().overlayCtx = {}; overlayKey = '';
-  emit('travel-open', {day:ui().travelDay});
+  emit('travel-open', {day:ui().travelDay, label:pick(dayLabelFor(ui().travelDay))});
   renderPhone(); notify();
 }
 function openShareView(pointId){
@@ -7390,7 +7627,7 @@ function openMedia(kind, payload){
     m.id = payload.id || 'video';
   }else if(kind === 'work'){
     var w = acct().works.filter(function(x){ return x.id === payload.workId; })[0];
-    if(!w || w.status !== 'playable') return;
+    if(!w || travelWorkState(w, travelNowMs()) !== 'playable') return;
     m.id = w.id; m.title = w.title; m.scene = w.scene || 'ridge'; m.category = w.category || '';
     m.viral = Visit23.workMark.generated(w);
   }else if(kind === 'sample'){
@@ -7463,6 +7700,7 @@ function renderPhone(){
   }
   renderToast();
   applyGuideFocus();
+  autoRefitMapSafe();
 }
 function applyGuideFocus(){
   document.querySelectorAll('.guide-focus').forEach(function(el){ el.classList.remove('guide-focus'); });
@@ -8398,9 +8636,9 @@ function handleAction(act, btn, e){
       openMedia('work', {workId:btn.getAttribute('data-work')});
       break;
     case 'travel-day':
-      ui().travelDay = btn.getAttribute('data-day') || 'today';
+      ui().travelDay = travelDayResolve(btn.getAttribute('data-day'));
       overlayKey = '';
-      emit('travel-day', {day:ui().travelDay});
+      emit('travel-day', {day:ui().travelDay, label:pick(dayLabelFor(ui().travelDay))});
       renderPhone(); notify();
       break;
     case 'toggle-auto':
@@ -8764,6 +9002,7 @@ function resetAll(){
   detailDrag = null; qaDrag = null; dragState = null;
   paymentSeq = 0;
   var events = state.ui ? state.ui.events : [];
+  if(state.moshi28 && typeof state.moshi28 === 'object' && typeof state.moshi28.clockOffsetMs === 'number') state.moshi28.clockOffsetMs = 0;
   state.accounts = initialAccounts();
   state.guideTickets.clear();
   state.accountId = 'A';
@@ -8776,7 +9015,7 @@ function resetAll(){
     detailSnap:'half', detailPoiId:null,
     qaSnap:'half', qaContextPoi:null, qaTargetPoiId:null, qaDraft:'', straightTarget:null,
     login:{phone:'', error:'', pending:null, kind:'entry'},
-    travelDay:'today', media:null, photoZoom:{index:0}, gate:null,
+    travelDay:guideDayKey(11*60+20), media:null, photoZoom:{index:0}, gate:null,
     search:{keyword:'', area:'all'},
     mapView:{scale:1, tx:0, ty:0, fitted:false},
     toast:null, afterSaleReturn:null,
@@ -8869,8 +9108,9 @@ function snapshotValue(){
     nav: clone(a.nav),
     straightTarget: ui().straightTarget ? clone(ui().straightTarget) : null,
     passVisited: a.passVisited.slice(),
-    visitsToday: a.visits.filter(function(v){ return v.day === 'today'; }).length,
-    worksToday: a.works.filter(function(w){ return w.day === 'today' && w.status !== 'deleted'; }).map(function(w){ return {id:w.id, status:w.status}; }),
+    visitsToday: a.visits.filter(function(v){ return v.day === guideDayKey(ui().clockMinutes); }).length,
+    visitPoiIdsToday: (function(){ var dk = guideDayKey(ui().clockMinutes), seen = {}, out = []; a.visits.forEach(function(v){ if(v && v.day === dk && !seen[v.poiId]){ seen[v.poiId] = 1; out.push(v.poiId); } }); return out; })(),
+    worksToday: a.works.filter(function(w){ return travelWorkState(w, travelNowMs()) && travelWorkDayKey(w) === guideDayKey(ui().clockMinutes); }).map(function(w){ return {id:w.id, status: travelWorkState(w, travelNowMs())}; }),
     qaMessageCount: a.messages.length,
     qaHistoryCount: a.qaHistory.filter(function(h){ return h.ageDays <= 30; }).length,
     audio: (function(){
@@ -8890,6 +9130,7 @@ function snapshotValue(){
         mediaSrcSet: !!(el && el.getAttribute('src')),
         answerReadMode: audio.answerReadMode || null,
         
+        demo:audio.engine === 'silent-ui-demo',
         lastError:audio.lastError || null, usageRecorded:!!audio.usedPaymentId && audio.usedPaymentId === narrationPaymentId()
       };
     })(),
@@ -8906,6 +9147,8 @@ function snapshotValue(){
     media: ui().media ? clone(ui().media) : null,
     photoZoom: pzSnap,
     travelDay: ui().travelDay,
+    travelDayLabel: pick(dayLabelFor(ui().travelDay)),
+    travelDays: travelDayKeys().map(function(k){ return {key:k, label:pick(dayLabelFor(k))}; }),
     skippedVisits: a.skippedVisits.slice()
   };
 }
@@ -9177,6 +9420,7 @@ function reviewResetPass(){
 function setPageMode(mode){
   if(dev().pageMode === mode){ renderPhone(); notify(); return; }
   if(audio.kind === 'answer'){ finishAnswerReading(audio.answerId); }
+  if(audio.kind === 'narration' && audio.engine === 'silent-ui-demo' && mode !== 'guide'){ stopAllAudio(true); }
   if(mode !== 'guide' && mode !== 'other'){
     stopAllAudio(true);
   }
@@ -9310,9 +9554,9 @@ function reviewRemoveWork(id){
   renderPhone(); notify();
 }
 function reviewSetTravelDay(day){
-  ui().travelDay = day === 'yesterday' ? 'yesterday' : 'today';
+  ui().travelDay = travelDayResolve(day);
   overlayKey = '';
-  emit('travel-day', {day:ui().travelDay});
+  emit('travel-day', {day:ui().travelDay, label:pick(dayLabelFor(ui().travelDay))});
   renderPhone(); notify();
 }
 function reviewExpireLogin(deviceChange){
@@ -9487,12 +9731,16 @@ function initPhone(){
   notify();
 }
 
+window.addEventListener('moshi:change', function(ev){
+  if(audio.kind === 'narration' && audio.engine === 'silent-ui-demo' && ev && ev.detail && ev.detail.active){ stopAllAudio(true); renderLiveAudio(); notify(); }
+});
 Visit23.phone={
   checkPress:function(){ if(qaPress && !qaPressInFront()) clearQaPress(); },
   login:openLogin,
   number:function(id){ ui().login.phone=state.accounts[id].phone; overlayKey=''; renderOverlay(); },
   cancel:function(){ routeResumes23.delete(ui().login.pending); ui().login={phone:'',error:'',pending:null,kind:'entry'}; resetTransientUiForLogin(); },
   quiet:function(){
+    if(audio.kind === 'narration' && audio.engine === 'silent-ui-demo'){ stopAllAudio(true); renderLiveAudio(); notify(); return; }
     if(audio.kind === 'narration'){
       if(audio.status === 'playing') pauseNarrationByUser();
     }else if(audio.kind) stopAllAudio(true);
@@ -9665,7 +9913,7 @@ var SCENARIOS = [
   },
   {
     title:'下载、离线、英文与补下',
-    intro:'主系统开通、已登录、进导览才自动首次下载；断网无资格仍看底图、点位和简介；只有中文录音的点位在英文模式也用中文。',
+    intro:'主系统开通、已登录、进导览才自动首次下载；断网无资格仍看底图、点位和简介；墨石湖没有音频源，只作无声示意，英文界面回退中文文字并标示意。',
     apply:function(){
       R().setAutoChoice('yes'); R().setQual('qualFree', true); R().setQaOpen(false);
       R().setOnline(true); R().setParkOpen(true); R().setWechatLang('zh'); R().setManualLang(null);
@@ -9673,7 +9921,7 @@ var SCENARIOS = [
     steps:[
       '等顶部显示「离线已下好」；试「重置下载检查」后切跨页、退出登录或关掉主系统开通，点「进入导览（触发下载检查）」看各自不下。',
       '在中文界面等中文包下好，取消勾选「联网」，点「中 / EN」切英文。缺译的地名、攻略仍显示中文。',
-      '打开观景台看英文讲解待下载；墨石湖的真人录音暂缺，可看文字。回到英文地图，勾选「联网」看补下进度。原中文录音保留。',
+      '打开观景台看英文讲解待下载；墨石湖没有音频源，点故事卡为无声示意，可暂停、继续、重听；卡片与浮条标示意，不记讲解使用。回到英文地图，勾选「联网」看补下进度。原中文录音保留。',
       '断网从中文切到英文，复联时若仍在导览、仍用英文且资格有效，会自动补下缺的英文录音。未取得资格也能看已存地图、点位和简介。'
     ]
   },
@@ -9688,7 +9936,7 @@ var SCENARIOS = [
       '切「拍摄中」「录音中」「观看有声作品」，每次先「另起一轮经过」再点「观景台」：都不出声（无验票/付款提示）；回到导览后原地等待或再点一次走动，刚才错过的讲解不自动补讲；随后可点开详情故事卡主动听。',
       '回导览，先点「空地」再「另起一轮经过」→「重叠区」：只讲最近的观景台；同轮再进观景台不重播。',
       '点「另起一轮经过」→「观景台」听完；同轮点「观景台另一处」不重播。再点「另起一轮经过」→「观景台另一处」：从另一处也能首次触发自动讲；静音模式下任一处错过，同轮另一处和结束后都不自动补讲。',
-      '「当前页面」切「跨页普通浏览」后点「关掉小程序再打开」，直接点「墨石湖」：当天进过导览且开着自动讲，墨石湖标明真人录音，本次暂缺音频，可看文字。',
+      '「当前页面」切「跨页普通浏览」后点「关掉小程序再打开」，直接点「墨石湖」：当天进过导览且开着自动讲，墨石湖没有音频源，只作无声示意；卡片与浮条标示意，英文界面回退中文文字。',
       '取消「定位可用」后走动不生效；恢复后不自动补播，下一次进入范围才判断。'
     ]
   },
@@ -9710,7 +9958,7 @@ var SCENARIOS = [
   },
   {
     title:'游记与作品',
-    intro:'五类都记到访；同日同点只列一次；作品单列不挂景点；按天分列；12月19日展示一件当天提交、次日完成的作品。',
+    intro:'五类都记到访；同日同点只列一次；作品单列不挂景点；按实际日期分列；跨日完成的作品归首次提交日并显示实际提交与完成日期。',
     apply:function(){
       R().setAutoChoice('no'); R().setQual('qualFree', true); R().setQaOpen(false);
       R().setJinghuClosed(false); R().setMirrorRemoved(false); R().setNoHero(false);
@@ -9718,7 +9966,7 @@ var SCENARIOS = [
     steps:[
       '在「定位与走动」依次点墨石湖、观景台、镜湖、卫生间、南门、乘车点：五类都记到访。',
       '点「我的游记」：顶部风景图和日期；足迹按首次到达合并去重；图文回顾；作品单列、无删除清空入口。',
-      '切「12月19日」：无到访不虚构足迹，有两件作品，其中「夜灯」标明12月19日提交、12月20日完成，仍归19日；回今天勾「无合适大图」：顶部只显示日期和地名。',
+      '切换日期页签：无到访不虚构足迹；作品按首次提交日归属，跨日完成的作品显示实际提交与完成日期；回今天勾「无合适大图」：顶部只显示日期和地名。',
       '点「删除《石林传说》」等：对应项移除不留占位，其他不变；到期/下架只留文字说明。'
     ]
   },
@@ -9969,8 +10217,8 @@ var PAGES = [
   { id:'listen-manual', title:'主动听观景台', theme:'听讲解',
     hint:'打开详情不会自动播；点故事卡「听这里的故事」才开讲，底部浮条可停可续。',
     prepare:function(){ R().setAutoChoice('no'); R().openDetail('guanjingtai','half'); clickPhone('[data-act="play-story"]'); } },
-  { id:'listen-moshi', title:'墨石湖 · 真人录音暂缺', theme:'听讲解',
-    hint:'墨石湖标「真人录音」而不是「AI 生成」；本例没有这段录音，可阅读景点介绍。',
+  { id:'listen-moshi', title:'墨石湖 · 无声示意', theme:'听讲解',
+    hint:'墨石湖没有音频源，只作无声示意；可看中文文字说明，不记讲解使用。',
     prepare:function(){ R().setAutoChoice('no'); R().openDetail('moshiLake','half'); clickPhone('[data-act="play-story"]'); } },
   { id:'listen-auto', title:'到点自动讲', theme:'听讲解',
     hint:'有导览资格、今天进过导览且定位和开关条件满足，走到观景台才自动讲，浮条显示点位与标题。',
@@ -10108,15 +10356,36 @@ var PAGES = [
   { id:'travel', title:'我的游记', theme:'游记与作品',
     hint:'游记上方是到访足迹和图文回顾，下方单列当天作品：可播的可点开，到期或下架只留文字说明。',
     prepare:function(){ R().setAutoChoice('no'); R().openTravel(); } },
-  { id:'travel-yesterday', title:'昨日游记（12月19日）', theme:'游记与作品',
-    hint:'切到 12月19日：没有到访就不虚构足迹；「夜灯」19日提交、20日完成，仍归19日。',
-    prepare:function(){ R().setAutoChoice('no'); R().openTravel(); R().setTravelDay('yesterday'); } },
+  { id:'travel-yesterday', title:'昨日游记（按实际日期）', theme:'游记与作品',
+    hint:'切到作品首次提交日：不虚构到访；跨日完成仍归提交日，并显示实际提交与完成日期。',
+    prepare:function(){ R().setAutoChoice('no'); R().openTravel();
+      var st = window.PhoneApp && window.PhoneApp.state, a = st && st.accounts && st.accounts[st.accountId];
+      var ws = (a && a.works) || [], w6 = ws.filter(function(x){ return x.id === 'w6'; })[0];
+      var key = '';
+      if(w6){
+        var d = new Date(w6.firstAcceptedAt), p = function(n){ return (n < 10 ? '0' : '') + n; };
+        key = d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate());
+      }
+      R().setTravelDay(key || 'yesterday'); } },
   { id:'travel-no-hero', title:'游记没有合适大图', theme:'游记与作品',
     hint:'没有合适大图时，游记顶部只显示日期和地名，不虚构风景图。',
     prepare:function(){ R().setAutoChoice('no'); R().setNoHero(true); R().openTravel(); } },
   { id:'work-play', title:'打开可播作品', theme:'游记与作品',
     hint:'点作品播放，片头提示约 2 秒，画面旁始终标明由人工智能生成。',
-    prepare:function(){ R().setAutoChoice('no'); R().openTravel(); clickPhone('[data-act="play-work"][data-work="w1"]'); },
+    prepare:function(){ R().setAutoChoice('no'); R().openTravel();
+      var st = window.PhoneApp && window.PhoneApp.state, a = st && st.accounts && st.accounts[st.accountId];
+      var off = 0;
+      if(st && st.moshi28 && typeof st.moshi28.clockOffsetMs === 'number' && isFinite(st.moshi28.clockOffsetMs)) off = st.moshi28.clockOffsetMs;
+      var ws = (a && a.works) || [], now = Date.now() + off, pw = null;
+      for(var i = 0; i < ws.length; i++){
+        var x = ws[i];
+        if(x && x.status === 'playable' && !x.consentDeletePending && !(typeof x.expiresAt === 'number' && now >= x.expiresAt)){ pw = x; break; }
+      }
+      if(pw){
+        var d = new Date(typeof pw.firstAcceptedAt === 'number' ? pw.firstAcceptedAt : pw.acceptedAt), p = function(n){ return (n < 10 ? '0' : '') + n; };
+        R().setTravelDay(d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()));
+      }
+      clickPhone(pw ? '[data-act="play-work"][data-work="' + pw.id + '"]' : '[data-act="play-work"]'); },
     ready:function(snap){ return snap.overlay === 'media' && snap.media && snap.media.kind === 'work'; } },
 
    
@@ -10305,7 +10574,7 @@ var PAGES = [
     prepare:function(){ R().setAutoChoice('yes'); presetDownload('done',['zh']); R().setOnline(false); },
     actions:function(){ return [{ label:'恢复网络', strong:true, run:function(){ R().setOnline(true); return '已恢复网络。'; } }]; } },
   { id:'offline-en', title:'断网切英文（原中文包仍可用）', theme:'例外提示',
-    hint:'英文界面能查看原包里的地图和简介。观景台的英文讲解待下载；墨石湖只有中文录音。',
+    hint:'英文界面能查看原包里的地图和简介。观景台的英文讲解待下载；墨石湖没有音频源，只作无声示意并回退中文文字。',
     prepare:function(){ R().setAutoChoice('yes'); presetDownload('done',['zh']); R().setOnline(false); clickPhone('[data-act="toggle-lang"]'); },
     actions:function(){ return [{ label:'恢复网络', strong:true, run:function(){ R().setOnline(true); return downloadSummary(snapNow()) + '。'; } }]; } }
 ];
@@ -10442,7 +10711,7 @@ var DESIGN_STATES = {
     "title": "到点自动讲解：触发与浮条提示状态",
     "purpose": "游客到景点时自动听到该点讲解或按设置保持安静",
     "entry": "首次看地图询问「到景点后自动开始讲吗？」，选「好」且今天进过导览且满足资格、定位和开关条件到点播",
-    "view": "浮条先显示「已到：点位名」再变「正在：点位名 · 讲解名」，合成标「AI 生成」，真人标「真人录音」",
+    "view": "浮条先显示「已到：点位名」再变「正在：点位名 · 讲解名」，合成标「AI 生成」，无音频源的墨石湖标「示意」",
     "action": "重叠时只讲最近一点，同次经过只讲一次，点浮条暂停或继续，主动听不被打断",
     "fallback": "无导览资格或暂停开放静默不自动讲，定位不可用或音频失败说明原因，个人关闭立即停",
     
@@ -10488,7 +10757,7 @@ var DESIGN_STATES = {
     "purpose": "游客用熟悉的语言看导览和听讲解",
     "entry": "首次进导览未手选跟微信语言，其他语言显示英文，点顶部「中/EN」可手选",
     "view": "界面、点位和讲解随语言切换，缺译地名和攻略回中文，模板分类名只显示中文",
-    "action": "点「中 / EN」切换语言。断网时文字仍能切换，缺当前语言的录音才提示联网下载；只有中文录音的点位随包保存中文。",
+    "action": "点「中 / EN」切换语言。断网时文字仍能切换，缺当前语言的录音才提示联网下载；墨石湖没有音频源，不随包保存音频，英文界面回退中文文字并标示意。",
     "fallback": "断网从中文切到英文，复联时仍在导览、仍用英文且导览资格仍有效，系统自动补下缺的英文录音。原中文录音保留至清理。",
     
   },
@@ -10808,28 +11077,30 @@ function designNarration(s){
   var a = s.audio, paused = a.status === 'paused', auto = a.source === 'auto';
   var nm = pointName(s, a.poiId);
   
-  var state = paused ? '已暂停' : (a.started ? '正在播放' : '等待开播');
-  var source = auto ? '到点自动讲' : '讲解';
+  var demo = a.engine === 'silent-ui-demo';
+  var state = paused ? '已暂停' : (demo ? '正在示意' : (a.started ? '正在播放' : '等待开播'));
+  var source = auto ? (demo ? '到点自动示意' : '到点自动讲') : (demo ? '无声示意' : '讲解');
   var text = nm + source + ' · ' + state;
-  var usage = !a.started ? '尚未实际播出。' :
-    (a.usageRecorded ? '本单已记录实际开播。' : '');
+  var usage = demo ? '无音频源，只作无声示意，不记讲解使用。' : (!a.started ? '尚未实际播出。' :
+    (a.usageRecorded ? '本单已记录实际开播。' : ''));
   if(!s.hasQual && !paused && a.started) usage += '这段可自然播完，续听、重听或听下一段要先取得有效资格。';
   return designMake(paused ? 'paused' : (auto ? 'autoArrival' : 'manual'), {
     title:text,
     entry:auto ? '今天进过导览，已开启自动讲解，定位、资格、点位与讲解条件满足时到点触发。' : '主动点故事卡，或在浮条上继续暂停的讲解。',
-    view:(onMap(s) ? '地图上保留讲解浮条。' : '') + text + '。' + (s.lang === 'en' && a.audioLang === 'zh' ? '该点只有中文录音，沿用中文。' : '') + usage,
-    action:narrativeHint(s),
-    fallback:'主动点听、到点自动讲、重新付费后主动续听，实际播出才记在对应付款单上。未播出不算；自然到期可播完当前这段，不凭过期资格续听。',
+    view:(onMap(s) ? '地图上保留讲解浮条。' : '') + text + '。' + (demo ? '墨石湖没有音频源，卡片和浮条均标「示意」；英文界面回退显示中文文字。' : (s.lang === 'en' && a.audioLang === 'zh' ? '该点缺英文录音，沿用中文。' : '')) + usage,
+    action:demo ? (paused ? '点底部示意浮条从暂停处继续；点故事卡从头重听。' : '点底部示意浮条暂停；点故事卡从头重听。') : narrativeHint(s),
+    fallback:demo ? '无声示意不进入真实播放、计费或使用；暂停后可继续，故事卡可从头重听；切页、切模块或切换语言会清理示意状态。' : '主动点听、到点自动讲、重新付费后主动续听，实际播出才记在对应付款单上。未播出不算；自然到期可播完当前这段，不凭过期资格续听。',
     
   });
 }
 function designMoshi(s){
-  return designMake('manual', {
-    title:'墨石湖 · 真人录音暂缺', purpose:'查看墨石湖故事与录音类型',
-    entry:'打开墨石湖详情，故事卡标明「真人录音」。',
-    view:'本次演示没有这段录音，保留景点介绍。',
-    action:'点故事卡会提示音频无法播放，不标记为听过。',
-    fallback:'没有导览资格先核验；可以返回地图或查看文字介绍。'
+  var a = s.audio || {}, demo = a.engine === 'silent-ui-demo', paused = a.status === 'paused';
+  return designMake(demo && paused ? 'paused' : 'manual', {
+    title:'墨石湖 · 无声示意', purpose:'查看墨石湖中文文字与无声示意播放、暂停、继续、重听',
+    entry:'打开墨石湖详情，故事卡和浮条标「示意」；英文界面回退中文文字并标示意。',
+    view: demo ? ('无音频源，' + (paused ? '示意已暂停。' : '正在进行无声示意。') + '卡片显示无秒数进度与中文文字。') : '无音频源，点故事卡开始无声示意；不进入真实播放、计费或使用路径。',
+    action: demo ? (paused ? '点底部示意浮条继续；点故事卡从头重听；点关闭回地图。' : '点底部示意浮条暂停；点故事卡从头重听；点关闭回地图。') : '点故事卡开始无声示意；无资格先核验；点关闭回地图。',
+    fallback:'示意状态在切页、切模块或切换语言时清理；不改付款、退款、使用或资格；有源观景台按原播放与异常处理。'
   });
 }
 
@@ -10927,7 +11198,7 @@ function designOffline(s, pageId){
     view:guide.view + (en ? '缺译的地名和攻略仍显示中文。' : '公告和开放状态可能过时。'),
     action:(pending ? '联网后下载' + language + '讲解。' : '') + guide.answer + '点地图标记看详情；点「中 / EN」切到' + (en ? '中文' : '英文') + '。',
     fallback:'底图、点位和简介仍可看。首次下包不要求导览资格。' +
-      (pending && en ? DESIGN_STATES.language.fallback : '符合播放条件时可听已存录音。只有中文录音的点位，英文模式也用中文。'),
+      (pending && en ? DESIGN_STATES.language.fallback : '符合播放条件时可听已存录音。墨石湖没有音频源，英文界面回退中文文字并标示意。'),
     
   });
 }
@@ -10937,14 +11208,14 @@ function designOfflineStory(s, name){
   var lang = en ? '英文' : '中文';
   var chineseOnly = s.detailPoiId === 'moshiLake';
   var view = pending ? name + '有' + lang + '录音，但本机还没下载。' + (en ? '不能用中文录音代替。' : '') :
-    chineseOnly ? '墨石湖真人录音暂缺，可查看文字。' :
+    chineseOnly ? '墨石湖只有中文文字，没有音频源；界面只作无声示意，英文界面显示中文文字并标示意。' :
     name + '的' + lang + '录音已随包保存。';
   var action = pending ? '联网后下载' + lang + '讲解，或关闭详情，切回' + (en ? '中文' : '英文') + '。' :
     !s.hasQual ? '听讲解需先联网核验。点关闭回地图。' :
-    chineseOnly ? '点故事卡体验中文讲解的播放、暂停和继续。' : '点故事卡听' + lang + '讲解，点关闭回地图。';
+    chineseOnly ? '点故事卡进入无声示意，可暂停、继续、重听。' : '点故事卡听' + lang + '讲解，点关闭回地图。';
   var blocked = blockingPlace(s, s.detailPoiId);
   return designMake('offline', {
-    title:name + '详情 · ' + (pending ? lang + '讲解待下载' : chineseOnly ? '中文讲解' : lang + '讲解'),
+    title:name + '详情 · ' + (pending ? lang + '讲解待下载' : chineseOnly ? '无声示意' : lang + '讲解'),
     entry:'断网时打开已保存的点位详情。',
     view:(blocked ? blocked + '，不能单独指路。' : '') + view,
     action:action,
@@ -10978,7 +11249,7 @@ function designDetail(s, pageId){
   if(poi === 'restroom') return designDetailRestroom();
   if(poi === 'jinghu') return designDetailJinghu(s);
   if(poi === 'guanjingtai') return designDetailGuanjingtai(s);
-  if(poi === 'moshiLake') return designDetailGeneric('墨石湖', '景点', '墨石湖半屏详情显示「开放中」、分类「景点」、位置与简介、「真人录音」故事卡「听这里的故事」「墨石湖的故事」与「景区介绍片」，底部「问问这里」「去这里」。', s);
+  if(poi === 'moshiLake') return designDetailGeneric('墨石湖', '景点', '墨石湖半屏详情显示「开放中」、分类「景点」、位置与简介、「示意」故事卡「听这里的故事」「墨石湖的故事」与「景区介绍片」，底部「问问这里」「去这里」。', s);
   if(poi === 'shimen') return designDetailGeneric('石门', '景点', '石门半屏详情显示「开放中」、分类「景点」、位置与简介、「AI 生成」故事卡「听这里的故事」「石门的故事」与「景区介绍片」，底部「问问这里」「去这里」。', s);
   if(poi === 'southGate' || poi === 'shuttle') return designDetailGeneric(nm, CATNAME[poi === 'southGate' ? 'gate' : 'shuttle'], nm + '半屏详情显示开放状态、简介与游览信息，底部有「问问这里」「去这里」。', s);
   return designDetailGeneric(nm, '点位', '点位半屏详情显示名称、状态标签、简介与底部「问问这里」「去这里」；上部仍能看到地图。', s);
@@ -11453,26 +11724,30 @@ function designFriend(s){
   });
 }
 function designTravel(s){
-  if(s.travelDay === 'yesterday'){
+  var dayKey = s.travelDay || '';
+  var todayKey = (s.guideClock || '').slice(0, 10);
+  var dayLabel = s.travelDayLabel || dayKey;
+  var isToday = dayKey === todayKey;
+  if(!isToday){
     return designMake('travel', {
-      title:'昨日游记（12月19日）：没有到访不虚构，作品归提交日',
-      view:'切到「12月19日」：当天没有到访记录时显示「这一天没有到访记录」，不虚构足迹；当天作品列出「昨日的光」与「夜灯」，「夜灯」标12月19日提交、12月20日完成，仍归19日。',
-      action:'可点可播作品进入全屏播放；顶部切回「12月20日」查看今日足迹与图文回顾；游记只供查看，不设删除或清空。',
+      title:'游记（' + dayLabel + '）：按实际日期分天，不虚构到访',
+      view:'当前显示「' + dayLabel + '」：这一天没有到访记录时显示「这一天没有到访记录」，不虚构足迹；当天作品按首次受理日归属，可播作品可点开播放，到期或下架只留文字说明。',
+      action:'可点可播作品进入全屏播放；可切换日期页签查看有足迹或作品的其他实际日期；游记只供查看，不设删除或清空。',
       fallback:'没有作品时显示「这一天没有作品」；到期显示「已到期，无法播放」，下架显示「作品已下架，无法播放」，不显示视频画面。'
     });
   }
   if(s.noHeroLandscape){
     return designMake('travel', {
       title:'游记没有合适大图：顶部只显示日期与地名',
-      view:'顶部没有风景大图，只显示日期「12月20日」与地名「墨石湖」；下方「今日足迹」、图文回顾与当天作品照常显示，不虚构补图。',
+      view:'顶部没有风景大图，只显示日期「' + dayLabel + '」与地名；下方「今日足迹」、图文回顾与当天作品照常显示，不虚构补图。',
       action:'可看足迹与图文回顾，点可播作品进入全屏播放；游记只供查看，不设删除或清空入口。',
       fallback:'无合适大图不占位也不拼接风景图；无到访或无作品时显示对应空文案。'
     });
   }
   return designMake('travel', {
     title:'我的游记：今日足迹、图文回顾与当天作品',
-    view:'顶部是日期「12月20日」与风景图，下方按首次到达去重列出今日足迹（时间、点名、分类）与图文回顾；当天作品单列，可播作品可点开，到期或下架只留文字说明。',
-    action:'可切「12月19日」看昨日；点可播作品进入全屏播放；游记只供查看，不设删除或清空入口。',
+    view:'顶部是日期「' + dayLabel + '」与风景图，下方按首次到达去重列出今日足迹（时间、点名、分类）与图文回顾；当天作品单列，可播作品可点开，到期或下架只留文字说明。',
+    action:'可切换日期页签查看有足迹或作品的其他日期；点可播作品进入全屏播放；游记只供查看，不设删除或清空。',
     fallback:'无记录显示「这一天没有到访记录」「这一天没有作品」；无合适大图时顶部只显示日期和地名。'
   });
 }
@@ -11621,12 +11896,35 @@ function designBoundary(s){
     fallback:'返回不自动生成作品。模板下架不影响仍可查看的原点位；点位已撤下则回地图。'
   });
 }
-function designShareSend(){
+function designShareSend(s){
+  var ctx = s && s.sheetCtx ? s.sheetCtx : {};
+  var rootEl = el('sheetRoot');
+  var nameEl = rootEl ? rootEl.querySelector('.share-preview-card .sp-name') : null;
+  var subEl = rootEl ? rootEl.querySelector('.share-preview-card .sp-sub') : null;
+  var headEl = rootEl ? rootEl.querySelector('.sheet-head .sh-main h3') : null;
+  var subLineEl = rootEl ? rootEl.querySelector('.sheet-head .sh-main .sh-sub') : null;
+  var cancelEl = rootEl ? rootEl.querySelector('[data-act="close-sheet"]') : null;
+  var sendEl = rootEl ? rootEl.querySelector('[data-act="share-send"]') : null;
+  var pointName = (nameEl && nameEl.textContent ? nameEl.textContent.trim() : '') || (ctx.poiId && NAME[ctx.poiId]) || '';
+  var pointSub = subEl && subEl.textContent ? subEl.textContent.trim() : '';
+  var subTxt = pointSub ? '（' + pointSub + '）' : '';
+  var headTxt = (headEl && headEl.textContent ? headEl.textContent.trim() : '') || '分享给好友';
+  var subLine = (subLineEl && subLineEl.textContent ? subLineEl.textContent.trim() : '') || '好友登录后可查看最新详情、开放状态与关联公告';
+  var cancelTxt = (cancelEl && cancelEl.textContent ? cancelEl.textContent.trim() : '') || '取消';
+  var sendTxt = (sendEl && sendEl.textContent ? sendEl.textContent.trim() : '') || '发送给微信好友';
+  if (!pointName) {
+    return designMake('shareSend', {
+      title: '分享给好友：当前没有可分享的点位',
+      view: '没有识别到要分享的点位，预览卡片为空；请关闭后回到点位详情重新点「分享」。',
+      action: '点「取消」或关闭回地图，不发出分享。',
+      fallback: '只支持分享可见点位，不提供收藏或路线分享。'
+    });
+  }
   return designMake('shareSend', {
-    title:'分享给好友：确认后发送只带点位标识的分享',
-    view:'显示「分享给好友」「好友登录后可查看最新详情、开放状态与关联公告」，下方是镜湖预览卡片与「取消」「发送给微信好友」；发送仅作模拟，不会真的发出。',
-    action:'点「发送给微信好友」模拟发出只带点位标识的分享并提示「已发送给好友」，面板关闭回地图；点「取消」或关闭也回地图，不发出分享。',
-    fallback:'只支持分享点位，不提供收藏或路线分享；好友登录后看最新详情，不以导览资格为前提。'
+    title: '分享给好友 · ' + pointName,
+    view: '显示「' + headTxt + '」「' + subLine + '」，下方是' + pointName + '预览卡片' + subTxt + '与「' + cancelTxt + '」「' + sendTxt + '」；发送仅作模拟，不会真的发出。',
+    action: '点「' + sendTxt + '」模拟发出' + pointName + '的分享并提示「已发送给好友」，面板关闭回地图；点「' + cancelTxt + '」或关闭也回地图，不发出分享。',
+    fallback: '只支持分享点位，不提供收藏或路线分享；好友登录后看最新详情，不以导览资格为前提。'
   });
 }
 function designVideo(s){
@@ -11687,7 +11985,7 @@ function designLive(s, pageId){
   if(s.sheet === 'search') return designSearch(s);
   if(s.sheet === 'detail') return designDetail(s, pageId);
   if(s.sheet === 'after-sale') return designAfterSale(s);
-  if(s.sheet === 'share-send') return designShareSend();
+  if(s.sheet === 'share-send') return designShareSend(s);
   if(s.sheet === 'template-boundary') return designBoundary(s);
   if(s.straightTarget) return designDistance(s);
   if(s.nav && s.nav.active) return designNavActive(s);
@@ -11708,7 +12006,7 @@ function designEnMapPage(s){
   return designMake('language', {
     title:'英文地图：界面与点位切英文，缺译留中文',
     view:'界面与点位名换成英文，缺译地名仍显示中文。' + guide.view,
-    action:guide.answer + '点「中 / EN」切回中文。只有中文录音的点位在英文模式也用中文。'
+    action:guide.answer + '点「中 / EN」切回中文。墨石湖没有音频源，英文界面回退中文文字并标示意。'
   });
 }
 function designAutoArrivalSpecific(){
@@ -12213,7 +12511,7 @@ function hintForLive(s, d){
     if(!s.hasQual) return hint + '点故事卡先核验当天入园票。' + (s.mode === 'paid' ? '另付模式要付款才开通。' : '核验通过免费开通。');
     if(story.classList.contains('is-heard')) return hint + '点故事卡「' + storyActionName(story) + '」重播，收起详情回地图。';
     if(s.detailPoiId === 'jinghu' && phoneAction('photo-zoom')) return hint + '上滑看拍照攻略，点参考图放大；也可点故事卡主动听。';
-    if(s.detailPoiId === 'moshiLake') return hint + '墨石湖暂缺真人录音，可查看文字介绍。';
+    if(s.detailPoiId === 'moshiLake') return hint + '点故事卡进入无声示意，可暂停、继续、重听；均标示意。';
     return hint + '点故事卡「' + storyActionName(story) + '」，实际开播后可用浮条暂停或继续。';
   }
   if(s.sheet || s.straightTarget || s.qaTargetPoiId || s.nav.active || s.nav.stopped) return d.action;
@@ -12239,7 +12537,7 @@ function buildOtherView(s, entry){
   var cancel = M.payOutcome === 'cancel' && onMap(s);
   return {
     baseStep:base, stepLabel:entry ? '目录跳看' : '手机当前画面',
-    screenName:cancel ? '已取消付款' : entry && !specific ? entry.title : d.title,
+    screenName:cancel ? '已取消付款' : (s.sheet === 'share-send' ? d.title : (entry && !specific ? entry.title : d.title)),
     situation:cancel ? paymentResult(s) : situation,
     hint:cancel ? (designHasNarration(s) ? narrativeHint(s) : '可以继续看地图，或重新点刚才的入口核验。') : hintForLive(s, d),
     branches:branches, design:cancel ? designMake('payCancel') : d,
@@ -12836,7 +13134,7 @@ function buildNarration(){
       '<div class="review-group"><h3>门票、资格与付款</h3>' +
         '<div class="rv-grid">' +
           sel('mode','景区收费模式', [['free','凭票免费'],['paid','凭票另付']]) +
-          sel('ticketCheck','票务查票结果', [['auto_found','自动查到当天已核销票'],['auto_miss_manual_found','自动未查到 · 手填核验'],['auto_miss_manual_miss','自动未查到 · 单卡手填未中'],['auto_miss_manual_error','自动未查到 · 单卡手填超时']]) +
+          sel('ticketCheck','仅导览 · 票务查票结果', [['auto_found','自动查到当天已核销票'],['auto_miss_manual_found','自动未查到 · 手填核验'],['auto_miss_manual_miss','自动未查到 · 单卡手填未中'],['auto_miss_manual_error','自动未查到 · 单卡手填超时']]) +
           sel('paymentResult','付款结果', [['ok','成功'],['cancel','取消'],['fail','失败']]) +
           sel('channel','付款渠道', [['nonapple','非苹果 · 微信虚拟支付'],['apple','苹果 · 苹果收款']]) +
           sel('refundReason','退款申请原因', [['personal','个人原因'],['service','服务故障']]) +
@@ -12935,7 +13233,7 @@ function buildNarration(){
         '</div>' +
         '<div class="rv-grid" style="margin-top:8px">' +
           sel('routePlan','单点算路结果', [['ok','算出路线（正常发起）'],['straight','算不出 · 只显示直距'],['error','其他算路失败']]) +
-          sel('travelDay','游记日期', [['today','12月20日'],['yesterday','12月19日']]) +
+          sel('travelDay','游记日期', []) +
         '</div>' +
         '<div class="rv-actions">' + btn('removeWork','删除《石林传说》（可播）',' data-key="w1"') + btn('removeWork','清掉已到期提示',' data-key="w3"') + btn('removeWork','下架说明满 7 天',' data-key="w4"') + btn('removeWork','清除前一天的作品',' data-key="w5"') + btn('removeWork','清除跨日完成的作品',' data-key="w6"') + '</div>' +
       '</div>' +
@@ -13013,7 +13311,14 @@ function updateReviewControls(snap){
   setSel('autoChoice', snap.autoChoice || '');
   setSel('templateRecommend', snap.templateRecommend || '');
   setSel('routePlan', snap.routePlan);
-  setSel('travelDay', snap.travelDay || 'today');
+  var tdSel = root.querySelector('[data-rv-select="travelDay"]');
+  if(tdSel){
+    var tdOpts = snap.travelDays || [];
+    var tdHtml = tdOpts.map(function(o){ return '<option value="' + esc(o.key) + '">' + esc(o.label) + '</option>'; }).join('');
+    if(tdSel.innerHTML !== tdHtml) tdSel.innerHTML = tdHtml;
+    var tdVal = snap.travelDay || (tdOpts[0] ? tdOpts[0].key : '');
+    if(tdSel.value !== tdVal) tdSel.value = tdVal;
+  }
   var hr = root.querySelector('[data-rv-range="heading"]');
   if(hr && Number(hr.value) !== Number(snap.location.heading)) hr.value = snap.location.heading;
   var ho = el('headingOut');
@@ -16767,20 +17072,12 @@ if(document.readyState === 'loading'){
     } catch (e) { return null; }
   }
   function visitedToday(poiId) {
-    var a = accState();
-    if (!a || !a.visits) return false;
-    for (var i = 0; i < a.visits.length; i++) {
-      var v = a.visits[i];
-      if (v && v.poiId === poiId && v.day === 'today') return true;
-    }
-    return false;
+    var s = snap();
+    return !!(s && Array.isArray(s.visitPoiIdsToday) && s.visitPoiIdsToday.indexOf(poiId) >= 0);
   }
   function visitIdsToday() {
-    var a = accState();
-    if (!a || !a.visits) return [];
-    var out = [];
-    a.visits.forEach(function (v) { if (v && v.day === 'today' && out.indexOf(v.poiId) < 0) out.push(v.poiId); });
-    return out;
+    var s = snap();
+    return (s && Array.isArray(s.visitPoiIdsToday)) ? s.visitPoiIdsToday.slice() : [];
   }
   function shown(el) {
     if (!el || el.hidden) return false;
@@ -17085,8 +17382,25 @@ if(document.readyState === 'loading'){
   function mGatePay(s) {
     return s.sheet === 'gate' && gateOpen() && s.mode === 'paid' && s.pendingGate && s.pendingGate.step === 'pay' && phoneHas('确认支付');
   }
+  function gateVisibleButton(act) {
+    var el = q('.gate-sheet [data-act="' + act + '"]');
+    return (el && shown(el) && !el.disabled) ? el : null;
+  }
+  function gateButtonLabel(act, fallback) {
+    var el = gateVisibleButton(act);
+    var txt = el ? String(el.textContent || '').replace(/\s+/g, ' ').trim() : '';
+    return txt || fallback;
+  }
+  function gateManualState(s) {
+    return !!(s && s.sheet === 'gate' && gateOpen() && s.mode === 'free' && !s.hasQual && s.pendingGate && s.pendingGate.step === 'manual');
+  }
+  function gateNoticeMatches(s) {
+    var res = q('.gate-sheet #gateResult');
+    return !!(s && s.pendingGate && s.pendingGate.ticketNotice && shown(res) &&
+      String(res.textContent || '').trim() === String(s.pendingGate.ticketNotice).trim());
+  }
   function mGateManualFree(s) {
-    return s.sheet === 'gate' && gateOpen() && s.mode === 'free' && s.pendingGate && s.pendingGate.step === 'manual' && phoneHas('凭当天门票使用') && phoneHas('未查到当天门票');
+    return gateManualState(s) && !s.pendingGate.ticketIssue && shown(q('.gate-sheet #gateTicketInput')) && !!gateVisibleButton('gate-query');
   }
   function g3ArriveImmediate(s) {
     return !!(s && s.sheet === null && !s.overlay && navActiveR2(s) && bannerHas('已到') && bannerHas('南门'));
@@ -17200,11 +17514,11 @@ if(document.readyState === 'loading'){
 
   addEntry('g2-verify-free', 'g2', '开始导航需要验票（凭票免费）', {
     who: '预览镜湖轻走线、账号还没有有效资格、景区是凭票免费模式，点「开始导航」时。',
-    what: '打开「凭当天门票使用」核验面板。自动查到当天有效且已核销的票就直接通过并继续；自动没查到就转为手填虚构票号，查到后同样直接继续开始导航并记住路线，不用再点一次。',
+    what: '打开「凭当天门票使用」核验面板。自动查到当天有效且已核销的票就直接通过并继续；自动没查到就显示手填输入框和「取消」「查询」，填写虚构票号（如 MOSHI-T2026-0001）点「查询」，查实后直接继续开始导航并记住路线。',
     after: '查到且其他条件仍满足时，面板关闭并直接开始导航；关闭或取消回到地图或原面板。',
-    recover: '查不到、取消或失败都不会给资格、不会选用、不会改原选、不会继续；查询出错不能当作没查到。',
+    recover: '查不到、取消或失败都不会给资格、不会选用、不会改原选、不会继续；查询出错显示查票未完成和「重试查询」，不能当作没查到。',
     
-  }, function (s) { return mGateManualFree(s) && !phoneHas('未查到符合条件的当天门票'); },
+  }, function (s) { return mGateManualFree(s); },
   function (seq, done) { prepFreeVerify(seq, done, 'auto_miss_manual_found'); });
 
   addEntry('g2-need-payment', 'g2', '开始导航需要验票或付款（另付）', {
@@ -17247,12 +17561,12 @@ if(document.readyState === 'loading'){
 
   addEntry('g2-not-found', 'g2', '查不到票 / 手填未找到', {
     who: '自动查票没查到后，在手填页填了错误或不存在的凭证并点「查询」；或两次都没查到票时。',
-    what: '手填查票面板提示「未查到符合条件的当天门票」；两次都没查到仍停在「凭当天门票使用」核验面板，不通过。',
-    after: '可以关闭或退出，稍后重试。',
-    recover: '不会给资格、不会选用、不会改原选、不会继续；换另一个手机号登录后按新账号重新判断。',
+    what: '手填查票面板提示「没有查到这张门票。请核对后再查。」；仍停在「凭当天门票使用」核验面板，并显示「取消」「换票查询」，不通过。',
+    after: '点「换票查询」重新输入，或点「取消」退出；不会继续原操作。',
+    recover: '不会给资格、不会选用、不会改原选、不会继续；换另一个手机号登录后按新账号重新判断；查询出错会显示「重试查询」，不能当作没查到。',
     
   }, function (s) {
-    return s.sheet === 'gate' && gateOpen() && s.mode === 'free' && !s.hasQual && s.pendingGate && s.pendingGate.step === 'manual' && phoneHas('未查到符合条件的当天门票');
+    return gateManualState(s) && s.pendingGate.ticketIssue === 'miss' && gateNoticeMatches(s) && !!gateVisibleButton('gate-change');
   },
   function (seq, done) {
     prepFreeVerify(seq, function () {
@@ -17982,8 +18296,8 @@ if(document.readyState === 'loading'){
 
   addEntry('g4-paused', 'g4', '暂停推荐（单独暂停一条线）', {
     who: '后台单独把一条已发布路线设为暂停推荐（没有下架）时。',
-    what: '推荐列表和拍照点的途经路线不再列出这条线，不能新选用；单独打开这条路线详情仍能看到暂停说明和原路线信息，但没有「开始导航」。',
-    after: '可以关闭详情；不能新选这条线。',
+    what: '推荐列表和拍照点的途经路线不再列出这条线，不能新选用；单独打开这条路线详情仍能看到暂停说明和原路线信息；底部「开始导航」是否出现及是否可点以手机当前画面为准。',
+    after: '按手机当前可点的关闭入口回地图；不能新选这条线。',
     recover: '暂停推荐不等于整线下架；复核并重新发布之前会一直暂停；已选和导航中会不会受影响还没定，这里不擅自处理。',
     prov: '单独暂停推荐对已选和导航中的影响还没定，这里不编造。',
     
@@ -18522,8 +18836,8 @@ if(document.readyState === 'loading'){
     'g2-straight-1': '从「看所有画面」直接打开只看结果：这里已备好「已付款开通、只给直线距离」的画面，再点一次「去这里」展示直线距离；没有替你走完先付款再点去这里的全过程，也没有替你勾选同意或付款。只有非苹果渠道、因个人原因申请退款、运营允许未用可退、同一笔没有其他使用，且付款后只点一次「去这里」、只显示直线距离时，才算未用、可申请全额退导览费；不会自动退款。',
     'g2-straight-2': '亲手在观景台点一次「去这里」，再按付款页操作，只有真实续办只见直线距离时才展示结果。',
     'g2-need-payment': '从「看所有画面」直接打开时只打开付款页供查看，不会替你勾选同意或确认支付；是否付款由你在手机上亲手点。',
-    'g2-verify-free': '从「看所有画面」直接打开时只打开验票面板，不会替你填凭证、点查询或继续导航；要核验请自己在手机上操作。',
-    'g2-not-found': '从「看所有画面」直接打开时会填入一个无效凭证并点一次「查询」来显示未找到提示；不会给资格，也不会开始导航。'
+    'g2-verify-free': '从「看所有画面」直接打开时只打开「凭当天门票使用」手填面板，不会替你填凭证、点「查询」或继续导航；可亲手输入如 MOSHI-T2026-0001 后点「查询」，查实且其他条件仍满足时会直接继续开始导航。',
+    'g2-not-found': '从「看所有画面」直接打开时会填入一个无效虚构票号并点一次「查询」，显示「没有查到这张门票。请核对后再查。」；可点「换票查询」重新输入或「取消」退出，不会给资格、不会选用、不会开始导航。'
   };
   var BRANCH_GENERAL_NOTE = '这是从「看所有画面」直接打开的画面：所需前提已备好，不会替你同意、付款、删除或发送；手机上的真实按钮仍可亲手操作。';
 
@@ -19326,8 +19640,38 @@ if(document.readyState === 'loading'){
           (failed ? '本次会显示支付失败。' : '付款成功且条件仍满足才继续原操作。') + '点「取消」返回。',
           pg.checked ? '.gate-sheet [data-act="pay-confirm"]' : '.gate-sheet .pay-agree');
       }
-      if (pg.step === 'manual') return out('核验当天门票', phoneHas('未查到符合条件的当天门票') ? '没有查到符合条件的当天门票，原选不变。' : '等待填写当天入园凭证。',
-        '请填写凭证，点「查询」；或关闭退出，不会替你查票。', '.gate-sheet [data-act="gate-query"]');
+      if (pg.step === 'manual') {
+        var issue = pg.ticketIssue || '';
+        var notice = pg.ticketNotice || '';
+        if(issue === 'error'){
+          var retryBtn = gateVisibleButton('gate-retry');
+          var changeErr = gateVisibleButton('gate-change');
+          var closeErr = gateVisibleButton('gate-close');
+          var hintErr = [];
+          if(retryBtn) hintErr.push('点「' + gateButtonLabel('gate-retry', '重试查询') + '」重试刚才的查询。');
+          if(changeErr) hintErr.push('或点「' + gateButtonLabel('gate-change', '换票查询') + '」重新输入。');
+          if(closeErr) hintErr.push('点「' + gateButtonLabel('gate-close', '取消') + '」退出，不会替你查票。');
+          return out('核验当天门票', notice || '查票未完成，请稍后重试。', hintErr.join(''),
+            retryBtn ? '.gate-sheet [data-act="gate-retry"]' : (changeErr ? '.gate-sheet [data-act="gate-change"]' : null));
+        }
+        if(issue){
+          var changeBtn = gateVisibleButton('gate-change');
+          var closeBtn = gateVisibleButton('gate-close');
+          var hintIssue = [];
+          if(changeBtn) hintIssue.push('点「' + gateButtonLabel('gate-change', '换票查询') + '」重新输入。');
+          if(closeBtn) hintIssue.push('点「' + gateButtonLabel('gate-close', '取消') + '」退出，不会给资格、不选用、不改原选。');
+          return out('核验当天门票', notice || '这张门票未通过核验，原选不变。', hintIssue.join(''),
+            changeBtn ? '.gate-sheet [data-act="gate-change"]' : '.gate-sheet [data-act="gate-close"]');
+        }
+        var queryBtn = gateVisibleButton('gate-query');
+        if(queryBtn){
+          return out('核验当天门票', '等待填写本人当天已核销门票凭证。',
+            '点「' + gateButtonLabel('gate-query', '查询') + '」核验；或点「' + gateButtonLabel('gate-close', '取消') + '」退出，不会替你查票。',
+            '.gate-sheet [data-act="gate-query"]');
+        }
+        return out('核验当天门票', notice || '等待填写当天入园凭证。',
+          '当前没有可见的查询控件，可点「' + gateButtonLabel('gate-close', '取消') + '」退出。', '.gate-sheet [data-act="gate-close"]');
+      }
       return out('核验当天门票', '正在核对当天入园凭证。', '等待核验结果，或关闭面板退出。');
     }
     if (rid && (s.sheet === 'detail' || s.sheet === 'routes')) {
@@ -19551,7 +19895,11 @@ if(document.readyState === 'loading'){
         hint = '点「' + bsBtn.replace('← ', '') + '」，回到刚才的主线；也可以从「看所有画面」再选一项。';
       } else if (entry && (hasMatch || P.currentId)) {
         var onlyResult = entry.id === 'g2-straight-1';
-        if (P.branch.entryId === 'g3-arrive' && g3ArriveRecovered(s)) {
+        if (P.branch.entryId === 'g4-paused') {
+          var board08p = board08PausedRouteInfo(s);
+          situation = board08p.what;
+          hint = board08p.after;
+        } else if (P.branch.entryId === 'g3-arrive' && g3ArriveRecovered(s)) {
           situation = '到站短提示「已到：南门」已经恢复为「下一站：镜湖」；导航条只有一条提示，已选镜湖轻走线和导航继续，南门已记到访，南门没有讲解。';
           hint = '点『' + bsBtn.replace('← ', '') + '』回到刚才的主线，或在手机上点『镜湖』看下一站的详情。';
         } else {
@@ -19772,7 +20120,38 @@ if(document.readyState === 'loading'){
     };
   }
 
+  function board08PausedRouteInfo(s) {
+    var pEl = document.querySelector('.routes-sheet .r25-paused-item[data-r25-paused-route]');
+    var rid = pEl ? pEl.getAttribute('data-r25-paused-route') : (s && s.previewRouteId) || 'r2';
+    var name = ROUTE_NAMES[rid] || '镜湖轻走线';
+    var start = document.querySelector('.routes-sheet [data-act="route-start"]');
+    var startShown = !!(start && start.getClientRects && start.getClientRects().length);
+    var startText = start && start.textContent ? String(start.textContent).trim() : '';
+    var startDisabled = !!(start && start.disabled);
+    var closeBtn = document.querySelector('.routes-sheet [data-act="close-sheet"]');
+    var closeShown = !!(closeBtn && closeBtn.getClientRects && closeBtn.getClientRects().length);
+    var closeText = closeBtn ? String(closeBtn.getAttribute('aria-label') || closeBtn.textContent || '').trim() : '';
+    var stateText;
+    if (startShown && startDisabled) stateText = '底部「' + (startText || '开始导航') + '」按钮仍在，但为灰色禁用，不能点';
+    else if (startShown) stateText = '底部「' + (startText || '开始导航') + '」按钮当前可点';
+    else stateText = '页面上没有「开始导航」按钮';
+    var what = '推荐列表和拍照点的途经路线不再列出「' + name + '」，不能新选这条线；此页只读显示「暂停推荐」与原路线信息；' + stateText + '。';
+    var after = (closeShown ? '点面板上的「' + (closeText || '关闭') + '」收起面板回地图；' : '收起面板回地图；') + '当前不能新选或开始导航。';
+    return { name: name, what: what, after: after };
+  }
   function branchSpecificDesc(s, r, entry) {
+    if (entry && P.branch && P.branch.entryId === 'g4-paused') {
+      var board08p = board08PausedRouteInfo(s);
+      return {
+        name: entry.name,
+        who: entry.desc.who,
+        what: board08p.what,
+        after: board08p.after,
+        recover: entry.desc.recover,
+        prov: entry.desc.prov,
+        
+      };
+    }
     if (entry && P.branch && P.branch.entryId === 'g3-arrive' && g3ArriveRecovered(s)) {
       return {
         name: entry.name,
@@ -22699,7 +23078,7 @@ if(document.readyState === 'loading'){
     });
     CATALOG.push({
       id: 'reconnect-refresh', group: '断网后能看什么', title: '重新联网后刷新公告和点位',
-      note: '重新联网后显示最新公告和点位状态，并通知路线页重新核对。',
+      note: '恢复联网后刷新点位状态和关联公告；地图可见镜湖标「暂停开放」，公告正文在镜湖详情里。',
       target: 'off26-mark',
       prepare: function () {
         basePrep(); setQualAll(true);
@@ -22806,8 +23185,8 @@ if(document.readyState === 'loading'){
       ready: function (s, m, u) { return !s.online && s.hasQual && s.lang === 'en' && s.download.status === 'done' && s.download.available && s.download.updatedAt === PACK_AT && !hasLang(s, 'en') && sawLangOfflineEn && u && !u.panelOpen; }
     });
     CATALOG.push({
-      id: 'lang-en-fallback-zh', group: '断网换语言', title: '英文下只有中文录音的点仍用中文',
-      note: '例如墨石湖只有中文录音，切到英文后仍播放中文讲解。',
+      id: 'lang-en-fallback-zh', group: '断网换语言', title: '英文下墨石湖：无声示意与中文文字',
+      note: '墨石湖没有音频源；切到英文后点故事卡进入无声示意，显示中文文字并标示意。',
       target: null,
       prepare: function () {
         basePrep(); setQualAll(true);
@@ -23409,48 +23788,48 @@ if(document.readyState === 'loading'){
       };
       ref = sceneBarRef(s, 'moshiLake');
       if (mode === 'playing') return {
-        title: '导览资格有效：正在播放',
-        situation: '演示：当前账号的导览资格有效，墨石湖讲解正在播放。',
-        hint: '点手机' + ref + '可暂停讲解；点右上角「收起」回地图。',
+        title: '导览资格有效：无声示意进行中',
+        situation: '演示：当前账号的导览资格有效，墨石湖正在无声示意。',
+        hint: '点手机' + ref + '可暂停示意；点右上角「收起」回地图。',
         guide: 'floating-bar',
-        ifText: '取得资格后故事卡可播放；播放中可在底部播放条暂停或继续。',
-        design: { view: '底部播放条显示墨石湖讲解正在播放。', action: '点播放条暂停；点右上角「收起」回地图。', fallback: '这里只演示已有有效资格的状态，不代付款。' }
+        ifText: '取得资格后可点故事卡开始无声示意；播放中可在底部示意浮条暂停或继续。',
+        design: { view: '底部示意浮条显示墨石湖无声示意进行中。', action: '点示意浮条暂停；点右上角「收起」回地图。', fallback: '这里只演示已有有效资格的状态，不代付款，不记讲解使用。' }
       };
       if (mode === 'paused') return {
-        title: '导览资格有效：已暂停',
-        situation: '演示：当前账号的导览资格有效，墨石湖讲解已暂停。',
-        hint: '点手机' + ref + '可接着播放；点右上角「收起」回地图。',
+        title: '导览资格有效：示意已暂停',
+        situation: '演示：当前账号的导览资格有效，墨石湖无声示意已暂停。',
+        hint: '点手机' + ref + '可继续示意；点右上角「收起」回地图。',
         guide: 'floating-bar',
-        ifText: '取得资格后故事卡可播放；暂停时可点底部播放条继续。',
-        design: { view: '底部播放条显示墨石湖讲解已暂停。', action: '点播放条继续；点右上角「收起」回地图。', fallback: '这里只演示已有有效资格的状态，不代付款。' }
+        ifText: '取得资格后可点故事卡开始无声示意；暂停时可点底部示意浮条继续。',
+        design: { view: '底部示意浮条显示墨石湖无声示意已暂停。', action: '点示意浮条继续；点右上角「收起」回地图。', fallback: '这里只演示已有有效资格的状态，不代付款，不记讲解使用。' }
       };
       return {
         title: '导览资格有效：可点故事卡',
-        situation: '演示：当前账号已有有效的导览资格，可以听墨石湖讲解。未代为开通或付款。',
-        hint: '点手机详情里的故事卡「听这里的故事」会播放已下载中文录音；点右上角「收起」回地图。',
+        situation: '演示：当前账号已有有效的导览资格，可点墨石湖故事卡开始无声示意。未代为开通或付款。',
+        hint: '点手机详情里的故事卡「听这里的故事」开始无声示意并显示中文文字；点右上角「收起」回地图。',
         guide: 'off26-play-story',
-        ifText: '取得资格后手机故事卡可播放；本原型不代付款，不产生付款记录。',
-        design: { view: '墨石湖详情已打开，故事卡可点播放已下载中文录音。', action: '点手机故事卡播放讲解；播放中可在底部播放条暂停或继续。', fallback: '资格仅作演示取得，不代付款，不产生付款记录。' }
+        ifText: '取得资格后手机故事卡可开始无声示意；本原型不代付款，不产生付款记录，不记讲解使用。',
+        design: { view: '墨石湖详情已打开，故事卡可点开始无声示意并显示中文文字。', action: '点手机故事卡开始无声示意；播放中可在底部示意浮条暂停或继续。', fallback: '资格仅作演示取得，不代付款，不产生付款记录，不记讲解使用。' }
       };
     }
     if (id === 'lang-en-fallback-zh') {
       if (mode !== 'playing' && mode !== 'paused') return null;
       var enRef = sceneBarRef(s, 'moshiLake');
       if (mode === 'playing') return {
-        title: '英文下只有中文录音的点：正在播放',
-        situation: '墨石湖只有中文录音；切到英文后点故事卡，手机仍播放中文讲解，底部播放条可暂停。',
-        hint: '点手机' + enRef + '可暂停中文讲解，再点可继续；点右上角「收起」可回地图。',
+        title: '英文下墨石湖：无声示意中（中文文字回退）',
+        situation: '墨石湖没有音频源；切到英文后点故事卡进入无声示意，显示中文文字并标示意，底部示意浮条可暂停。',
+        hint: '点手机' + enRef + '可暂停示意，再点可继续；点右上角「收起」可回地图。',
         guide: 'floating-bar',
-        ifText: '墨石湖只有中文录音，切英文后仍播放中文讲解；播放中可在底部播放条暂停或继续。',
-        design: { view: '英文界面下墨石湖详情底部播放条正在播放中文讲解。', action: '点底部播放条暂停或继续中文讲解；点右上角「收起」回地图。', fallback: '切英文不改变该点中文录音；暂停或继续都停留在底部播放条。' }
+        ifText: '墨石湖没有音频源，英文界面点故事卡为无声示意并回退中文文字；播放中可在底部示意浮条暂停或继续。',
+        design: { view: '英文界面下墨石湖详情底部示意浮条显示无声示意中，文字回退中文并标示意。', action: '点底部示意浮条暂停或继续；点右上角「收起」回地图。', fallback: '切英文不改变无音频源的示意性质；暂停或继续都停留在底部示意浮条。' }
       };
       return {
-        title: '英文下只有中文录音的点：已暂停',
-        situation: '墨石湖中文讲解已暂停在底部播放条；点播放条可继续。',
-        hint: '中文讲解已暂停；点手机' + enRef + '可接着播放中文讲解；点右上角「收起」可回地图。',
+        title: '英文下墨石湖：示意已暂停（中文文字回退）',
+        situation: '墨石湖无声示意已暂停在底部示意浮条；点浮条可继续，中文文字仍显示。',
+        hint: '点手机' + enRef + '可继续示意；点右上角「收起」可回地图。',
         guide: 'floating-bar',
-        ifText: '墨石湖只有中文录音，切英文后仍播放中文讲解；暂停时可点底部播放条继续。',
-        design: { view: '英文界面下墨石湖讲解暂停在底部播放条。', action: '点底部播放条继续或暂停中文讲解；点右上角「收起」回地图。', fallback: '切英文不改变该点中文录音；暂停或继续都停留在底部播放条。' }
+        ifText: '墨石湖没有音频源，英文界面点故事卡为无声示意并回退中文文字；暂停时可点底部示意浮条继续。',
+        design: { view: '英文界面下墨石湖无声示意暂停在底部示意浮条，中文文字保留。', action: '点底部示意浮条继续或暂停；点右上角「收起」回地图。', fallback: '切英文不改变无音频源的示意性质；暂停或继续都停留在底部示意浮条。' }
       };
     }
     if (id === 'offline-qual-listen') {
@@ -23972,10 +24351,10 @@ if(document.readyState === 'loading'){
       entry: '已下载、断网，定位不可用，自动讲解已开启。'
     },
     'reconnect-refresh': {
-      hint: '在右侧点「模拟断网」，再点「恢复联网」，会看到最新公告和点位状态并通知路线页重新核对。',
-      ifText: '这里的公告和点位刷新用演示数据，正式后台还没接入；点「重来画面」可重看刷新提示。',
+      hint: '点右侧「恢复联网」触发刷新；地图上镜湖会标「暂停开放」，打开镜湖详情可看暂停原因和更新后的关联公告；地图默认视野没有公告正文。',
+      ifText: '这里的公告和点位刷新用演示数据，正式后台还没接入；点「重来画面」可重看刷新流程。',
       tags: ['后台还没接入'],
-      provisional: '后台还没接入：重新联网后刷新公告和点位用演示数据，正式后台公告与点位刷新还没接入；已按约定通知路线页重新核对。'
+      provisional: '后台还没接入：重新联网后刷新公告和点位用演示数据；只说明手机中实际可见的变化。'
     },
     'account-switch': {
       hint: '在手机里点顶部离线标记会打开面板；页面只显示新号自己的资格和内容，不沿用旧号。',
@@ -23997,9 +24376,9 @@ if(document.readyState === 'loading'){
       entry: '已下载且断网，从中文切到英文，英文讲解尚未下载。'
     },
     'lang-en-fallback-zh': {
-      hint: '在手机详情里点「听这里的故事」，墨石湖只有中文录音，仍会播放中文讲解；点左上角返回回地图。',
-      ifText: '墨石湖只有中文录音，切英文后仍播中文；其他点若英文讲解未下载，点听会提示联网后下载。',
-      entry: '已下载中英讲解、断网并切到英文，打开只有中文录音的墨石湖详情。'
+      hint: '在手机详情里点「听这里的故事」，墨石湖进入无声示意并回退显示中文文字，浮条和卡片均标示意；点左上角返回回地图。',
+      ifText: '墨石湖没有音频源，英文界面点故事卡为无声示意并显示中文文字；其他点若英文讲解未下载，点听会提示联网后下载。',
+      entry: '已下载资料、断网并切到英文，打开墨石湖详情。'
     },
     'lang-en-not-downloaded': {
       hint: '在手机详情里点「听这里的故事」会提示联网后下载，不会误播未下的英文讲解；在右侧点「恢复联网」后自动补下。',
@@ -24064,7 +24443,7 @@ if(document.readyState === 'loading'){
       provisional: '暂定演示：整包完整下载后才切新时间与新版本；样例时间/版本为演示数据。'
     },
     'entry-not-entered': {
-      hint: '在手机里点「返回导览」，会进入导览并自动开始下载；也可以点顶部离线标记查看范围。',
+      hint: '在手机里点「返回导览」，会进入导览并触发首次下载检查；覆盖页当前没有可点的顶部离线标记。',
       ifText: '如果还没登录或主系统未开通：即使返回导览也不会下载；先满足条件再进入。'
     },
     'entry-not-logged-in': {
@@ -24646,8 +25025,8 @@ if(document.readyState === 'loading'){
     'noqual-audio-missing': { hint: '点「演示资格恢复后复联」对比自动补音。点「回到原流程」回主线。', sideKey: 'goto:audio-resume-reconnect' },
     'reconnect-refresh': function (s) {
       return s.online
-        ? { hint: '在右侧点「模拟断网」，再点「恢复联网」，会看到最新公告和点位状态。', sideKey: 'reconnect-offline' }
-        : { hint: '现在已断网；在右侧点「恢复联网」，会刷新最新公告和点位状态。', sideKey: 'reconnect-online' };
+        ? { hint: '点手机地图上的「镜湖」查看暂停原因和关联公告；想再看一次刷新过程，可点右侧「模拟断网」再点「恢复联网」。', sideKey: 'reconnect-offline' }
+        : { hint: '点右侧「恢复联网」触发刷新；之后地图上镜湖会标「暂停开放」，打开镜湖详情可看关联公告。', sideKey: 'reconnect-online' };
     },
     'account-switch': function (s, m, u) {
       if (u && u.panelOpen) return { hint: '手机已打开新号的离线资料面板；点右上角「收起面板」回到新号地图。', guide: 'off26-collapse' };
@@ -24661,7 +25040,7 @@ if(document.readyState === 'loading'){
     'lang-offline-toast': { hint: '保持英文并留在导览，点「恢复联网」看补音。点手机顶部「中 / EN」可切回中文。', sideKey: 'go-online-audio' },
     'lang-en-fallback-zh': function (s) {
       var en = s.lang === 'en';
-      return { hint: en ? '在手机详情里点「Listen to the story here」（听这里的故事），墨石湖只有中文录音，仍会播放中文讲解；点右上角「Collapse」（收起）回地图。' : '在手机详情里点「听这里的故事」，墨石湖只有中文录音，仍会播放中文讲解；点右上角「收起」回地图。', guide: 'off26-play-story' };
+      return { hint: en ? '在手机详情里点「Listen to the story here」（听这里的故事），墨石湖进入无声示意并显示中文文字，卡片和浮条均标示意；点右上角「Collapse」（收起）回地图。' : '在手机详情里点「听这里的故事」，墨石湖进入无声示意并显示中文文字，卡片和浮条均标示意；点右上角「收起」回地图。', guide: 'off26-play-story' };
     },
     'lang-en-not-downloaded': function (s) {
       var en = s.lang === 'en';
@@ -24679,7 +25058,7 @@ if(document.readyState === 'loading'){
     'update-done-panel': function (s) {
       return { hint: '点手机顶部' + readyMark(s) + '打开资料面板，查看新的资料时间。', guide: 'off26-mark' };
     },
-    'entry-not-entered': { hint: '在手机里点「返回导览」，会进入导览并自动开始下载；也可以点顶部离线标记查看范围。', guide: 'off26-back-guide' },
+    'entry-not-entered': { hint: '在手机里点「返回导览」，会进入导览并触发首次下载检查；覆盖页当前没有可点的顶部离线标记。', guide: 'off26-back-guide' },
     'entry-not-logged-in': { hint: '在手机登录页点「手机号登录」，登录后才开始下载；点右侧「以原号登录」也会登录并开始。', guide: 'off26-login' },
     'entry-park-closed': { hint: '主系统未开通时手机不会下载；在右侧点「开通主系统并重新进入」后才会开始。', sideKey: 'restore-park-online' },
     'reset-reopen': { hint: '在右侧点「进入导览」，进入后会自动开始下载全园资料。', sideKey: 'enter-guide' }
@@ -24786,6 +25165,70 @@ if(document.readyState === 'loading'){
     return v;
   }
 
+  function board08Adjust26View(id, s, m, v) {
+    if (id === 'entry-not-entered') {
+      var backBtn = document.querySelector('#phoneScreen .other-page .back-btn');
+      var backTxt = backBtn && backBtn.textContent ? backBtn.textContent.trim() : '返回导览';
+      var situation = '手机显示「正在浏览其他页面」「回到导览后可继续查看地图与故事。」和「' + backTxt + '」按钮；尚未进入导览，离线资料还没有开始下载。';
+      var hint = '点手机上的「' + backTxt + '」进入导览，之后才会触发首次下载检查。';
+      var design = {
+        purpose: '确认未进入导览时不会自动下载离线资料。',
+        entry: '停留在导览之外的其他页面，或由目录打开本画面。',
+        trigger: '手机显示覆盖页「正在浏览其他页面」与「' + backTxt + '」。',
+        view: situation,
+        action: '点手机「' + backTxt + '」回到地图并进入导览，之后才开始首次下载检查。',
+        fallback: '如果还没登录或主系统未开通，即使返回导览也不会下载；先满足条件再进入。'
+      };
+      return Object.assign({}, v, {
+        title: '未进入导览：不下载',
+        situation: situation,
+        hint: hint,
+        ifText: '如果还没登录或主系统未开通：即使返回导览也不会下载；先满足条件再进入。',
+        design: design,
+        guide: 'off26-back-guide'
+      });
+    }
+    if (id === 'reconnect-refresh') {
+      var online = !!s.online;
+      var closed = !!(s.pointFlags && s.pointFlags.jinghuClosed);
+      var situation2, hint2, ifText2, sideKey2;
+      if (!online) {
+        situation2 = '当前已断网，手机顶部显示离线。地图上镜湖尚未显示「暂停开放」。断网期间沿用本机已存的公告。';
+        hint2 = '点右侧「恢复联网」，恢复后核对点位状态，点镜湖详情查看关联公告；不保证公告一定变化（地图默认视野没有公告正文）。';
+        ifText2 = '这里的公告和点位显示用演示数据，正式后台还没接入；点「重来画面」可重看断网与恢复流程。';
+        sideKey2 = 'reconnect-online';
+      } else if (closed) {
+        situation2 = '当前已恢复联网并刷新点位状态，地图上镜湖标记显示「暂停开放」；打开镜湖详情可见暂停原因和关联公告（公告正文只在镜湖详情里，地图默认视野没有公告正文；不保证公告一定变化）。';
+        hint2 = '点手机地图上的「镜湖」查看详情与关联公告；也可点右侧「模拟断网」再点「恢复联网」重看断网与恢复过程。';
+        ifText2 = '公告正文只在镜湖详情内显示；路线页会收到核对通知，但本页看不到路线页的具体变化。';
+        sideKey2 = 'reconnect-offline';
+      } else {
+        situation2 = '当前已联网，但地图上镜湖还没有显示「暂停开放」；可点右侧「模拟断网」后再点「恢复联网」，恢复后核对点位状态，点镜湖详情查看关联公告；不保证公告一定变化。';
+        hint2 = '点右侧「模拟断网」后再点「恢复联网」，恢复后核对点位状态，点镜湖详情查看关联公告；不保证公告一定变化（地图默认视野没有公告正文）。';
+        ifText2 = '公告正文只在镜湖详情内显示；地图默认视野没有公告正文。';
+        sideKey2 = 'reconnect-offline';
+      }
+      var design2 = {
+        purpose: '确认恢复联网后地图点位状态与关联公告的实际显示。',
+        entry: '从「断网后能看什么」目录打开本画面，或从断网状态恢复联网。',
+        trigger: '点右侧「恢复联网」触发本次刷新。',
+        view: situation2,
+        action: hint2,
+        fallback: ifText2,
+        basis: '这里的公告和点位显示用演示数据，正式后台还没接入；只说明地图和镜湖详情中实际可见的状态与公告内容。'
+      };
+      return Object.assign({}, v, {
+        title: '重新联网后刷新公告和点位',
+        situation: situation2,
+        hint: hint2,
+        ifText: ifText2,
+        provisional: '这里的公告和点位显示用演示数据，正式后台还没接入；只说明手机中实际可见的状态与公告内容。',
+        design: design2,
+        sideKey: sideKey2
+      });
+    }
+    return v;
+  }
   function resolveBoardView(s, m) {
     var layer = operableLayer(s);
     var covered = layer === 'confirm' || layer === 'gate' || layer === 'overlay' || layer === 'sheet';
@@ -24826,6 +25269,7 @@ if(document.readyState === 'loading'){
         else { v.hint = screenVal(def, 'hint', s, m); v.guide = def.focus; }
       }
     }
+    if (id === 'entry-not-entered' || id === 'reconnect-refresh') v = board08Adjust26View(id, s, m, v);
     v.layer = layer;
     v.covered = covered;
     v.id = id;
@@ -25148,7 +25592,7 @@ if(document.readyState === 'loading'){
     h += '<p><b>游客默认会看到什么：</b>主系统已开通导览，游客用手机号登录并进入导览就会自动开始首次下载，不需要先有导览资格。演示停在 45%，点顶部标记看范围、大小和资料时间；收起面板后下载继续。下载不授予资格，听讲解和导航等受限服务看当前手机号的有效导览资格。</p>';
     h += '<p><b>整包范围和示例数据：</b>' + esc(SCOPE.zh) + '大小和资料时间仅为示例。清理前先确认，取消不删除；清理后本例需联网才能手动重新下载。</p>';
     h += '<p><b>下载、更新和补英文：</b>手机只有一条下载进度。首次下载、更新、重新下载、补英文讲解各自保留中断时的进度，整包未完成不替换旧资料。首次下载没完成时断网只能重试；有旧包时可以继续用，断网点重新下载会提示联网。更新先提醒，点「稍后」保留提示，点「更新离线资料」才开始。只补英文不更改资料时间，中文录音保留。</p>';
-    h += '<p><b>断网换语言：</b>点「中 / EN」切换界面、点位名和简介。有英文录音但未下载时当场提示，不能误播。只有中文录音的点满足播放条件时仍播中文。恢复联网时仍在导览、仍选英文且当前账号的导览资格有效，才自动补缺少的英文。原有中文录音保留至清理，补音不改资料时间。</p>';
+    h += '<p><b>断网换语言：</b>点「中 / EN」切换界面、点位名和简介。有英文录音但未下载时当场提示，不能误播。墨石湖没有音频源，只作无声示意并回退中文文字。恢复联网时仍在导览、仍选英文且当前账号的导览资格有效，才自动补缺少的英文。原有中文录音保留至清理，补音不改资料时间。</p>';
     h += '<p><b>断网能看什么：</b>没有有效资格也能看已存底图、点位位置和图文简介。已存路线列表、详情和资料时间在路线页查看，公告和开放状态可能过时。主动听需要当前资格有效、录音已下载、两级讲解开关开启。自动讲还须当前账号当天进过导览、已开启自动讲解、定位可用并符合到点条件。临时关闭只停到点讲；收到停讲通知后已下载的也不能听。</p>';
     h += '<p><b>跨日与到期：</b>免费和付费导览都以开通时的期限为准。按自然日或从开通起算时长只是两种演示情境，跨日仍有效就直接使用导览，不重复验票或收费；按时长也可能当天到期。后台改配只影响新开通。本页不接后台计时或改配，不模拟首次核销和入园验票。</p>';
     h += '<p><b>换号、登录和路线页：</b>换号不沿用原号的资格、进入记录或路线。是否清理本机资料待定，这里暂留展示。同号重登回原页面，不重算资格期限。复联、整包更新完成或清理后通知路线页重核已存路线。从路线页进来可点「返回路线」回原处。</p>';
@@ -27368,10 +27812,9 @@ const sound27={t1:'data:audio/mpeg;base64,SUQzBAAAAAAAIlRTU0UAAAAOAAADTGF2ZjYzLj
   function timeLabel(ms) { var d = new Date(ms); return pad2(d.getHours()) + ':' + pad2(d.getMinutes()); }
   function fmtSec(sec) { var s = Math.max(0, Math.min(9, Math.floor(sec))); return '0:0' + s; }
   function dayKeyFor(ms) {
-    var d = new Date(ms), y = d.getFullYear(), m = d.getMonth() + 1, dd = d.getDate();
-    if (y === 2026 && m === 12 && dd === 20) return 'today';
-    if (y === 2026 && m === 12 && dd === 19) return 'yesterday';
-    return null;
+    var d = new Date(ms);
+    var p = function (n) { return (n < 10 ? '0' : '') + n; };
+    return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate());
   }
 
    
@@ -27442,12 +27885,10 @@ const sound27={t1:'data:audio/mpeg;base64,SUQzBAAAAAAAIlRTU0UAAAAOAAADTGF2ZjYzLj
     return line27(id, seg * 3 + 1.5);
   }
   function validImages(inst) {
-    var now = nowMs(inst);
+    var now = nowMs(inst), acc = accountOf(inst);
     return imagesOf(inst).filter(function (img) {
       if (!img) return false;
-      if (img.status && img.status !== 'valid') return false;
-      if (typeof img.expiresAt === 'number' && img.expiresAt <= now) return false;
-      return true;
+      return window.Moshi28Actions.lookState(acc, img, now) === 'ok';
     });
   }
   function findImage(inst, id) {
@@ -29297,7 +29738,18 @@ const sound27={t1:'data:audio/mpeg;base64,SUQzBAAAAAAAIlRTU0UAAAAOAAADTGF2ZjYzLj
   }
   function startUseImage(inst, id) {
     var c = inst.state.create;
-    if (!canSelectImage(inst, c) || !findImage(inst, id)) { render(inst); return; }
+    if (!canSelectImage(inst, c) || !findImage(inst, id)) {
+      if (c && !findImage(inst, id)) {
+        var suLook = window.Moshi28Actions.lookState(accountOf(inst), id, nowMs(inst));
+        c.draft = null;
+        if (c.previewImageId === id) c.previewImageId = null;
+        c.invalidImagePrompt = true;
+        inst.state.flash = suLook === 'violation'
+          ? T(inst, '原形象因违规已失效，请换一个合规有效形象或新建形象。', 'The previous look was disabled for a content violation. Choose a compliant look or create a new one.')
+          : T(inst, '原来选的形象已失效，请换一个有效形象或新建形象。', 'The previous look is no longer valid. Choose another valid look or create a new one.');
+      }
+      render(inst); return;
+    }
     if (c.draft && c.draft.imageId === id) return;
     if (!consentValid(inst)) {
       var pending = imageRequest(c, 'consent');
@@ -29490,23 +29942,19 @@ const sound27={t1:'data:audio/mpeg;base64,SUQzBAAAAAAAIlRTU0UAAAAOAAADTGF2ZjYzLj
     if (c.retry) {
       var w = findWork(inst, c.workId);
       if (!w || !retryWorkEligible(w, inst)) { c.blocked = retryBlockReason(w); render(inst); return; }
-      if (w.stopReason === 'imageViolation' && d.imageId === w.imageId) {
-        c.draft = null;
-        if (c.previewImageId === d.imageId) c.previewImageId = null;
-        c.invalidImagePrompt = true;
-        inst.state.flash = T(inst, '原来选的形象不能再用，请换一个有效形象。', 'The previous look cannot be used; please choose another valid one.');
-        render(inst); return;
-      }
     } else if (onlineOf(inst) && reviewChange(c, tpl)) {
       d.state = 'editing';
       
       render(inst); return;
     }
-    var img = findImage(inst, d.imageId);
-    if (!img) {
+    var draftLook = window.Moshi28Actions.lookState(accountOf(inst), d.imageId, nowMs(inst));
+    if (draftLook !== 'ok') {
       c.draft = null;
       if (c.previewImageId === d.imageId) c.previewImageId = null;
       c.invalidImagePrompt = true;
+      inst.state.flash = draftLook === 'violation'
+        ? T(inst, '原形象因违规已失效，请换一个合规有效形象或新建形象。', 'The previous look was disabled for a content violation. Choose a compliant look or create a new one.')
+        : T(inst, '原来选的形象已失效，请换一个有效形象或新建形象。', 'The previous look is no longer valid. Choose another valid look or create a new one.');
       render(inst); return;
     }
     var cr = creditsOf(inst);
@@ -29596,8 +30044,7 @@ const sound27={t1:'data:audio/mpeg;base64,SUQzBAAAAAAAIlRTU0UAAAAOAAADTGF2ZjYzLj
     if (!onlineOf(inst)) return abortSubmit(inst, page, 'offline');
     var mismatch = !d.isRetry && submitChange(tpl, d.templateVersion, d.cost);
     if (mismatch) return abortSubmit(inst, page, mismatch, tpl);
-    var img = findImage(inst, d.imageId);
-    if (!img) return abortSubmit(inst, page, 'image');
+    if (window.Moshi28Actions.lookState(capturedAccount, d.imageId, nowMs(inst)) !== 'ok') return abortSubmit(inst, page, 'image');
     var cr = creditsOf(inst);
     if (!cr || (Number(cr.available) || 0) < d.cost) return abortSubmit(inst, page, 'credits');
     if (!actionsUsable()) return abortSubmit(inst, page, 'no28');
@@ -29833,10 +30280,23 @@ const sound27={t1:'data:audio/mpeg;base64,SUQzBAAAAAAAIlRTU0UAAAAOAAADTGF2ZjYzLj
     if (p.kind === 'ageForUse' || p.kind === 'newImage') {
       if (!ret.imageId || ret.cancelled || !sameImageRequest(inst, p)) return;
       var img = findImage(inst, ret.imageId);
-      if (!img) return;
-      var child = !!(img.child || img.isChild);
+      var lookBack = window.Moshi28Actions.lookState(accountOf(inst), ret.imageId, nowMs(inst));
+      var child = !!(img && (img.child || img.isChild));
       var work = p.workId && findWork(inst, p.workId);
-      if (work && work.stopReason === 'imageViolation' && img.id === work.imageId) return;
+      if (!img || lookBack !== 'ok' || (work && work.stopReason === 'imageViolation' && img.id === work.imageId)) {
+        if (p.kind === 'ageForUse' && inst.state.view === 'create' && inst.state.create) {
+          var fc = inst.state.create;
+          fc.draft = null;
+          if (fc.previewImageId === ret.imageId) fc.previewImageId = null;
+          fc.invalidImagePrompt = true;
+          var isViol = lookBack === 'violation' || !!(work && work.stopReason === 'imageViolation' && ret.imageId === work.imageId);
+          inst.state.flash = isViol
+            ? T(inst, '原形象因违规已失效，请换一个合规有效形象或新建形象。', 'The previous look was disabled for a content violation. Choose a compliant look or create a new one.')
+            : T(inst, '原来选的形象已失效，请换一个有效形象或新建形象。', 'The previous look is no longer valid. Choose another valid look or create a new one.');
+          render(inst);
+        }
+        return;
+      }
       if (p.kind === 'ageForUse') {
         if (img.id !== p.imageId || ret.ageConfirmed !== true || ret.child !== child || (child && ret.guardianConfirmed !== true)) return;
         var at = nowMs(inst);
@@ -30379,8 +30839,22 @@ const sound27={t1:'data:audio/mpeg;base64,SUQzBAAAAAAAIlRTU0UAAAAOAAADTGF2ZjYzLj
     inst.pickImageId = pickId;
     var selImg = c.draft ? findImage(inst, c.draft.imageId) : null;
     var combined = insufficient && c.invalidImagePrompt;
-    var invalidNotice = c.invalidImagePrompt ? '<div class="m27-o-notice" role="alert"><b>' +
-      esc(filled && !imgs.length ? T(inst, '原来选的形象已失效', 'The selected look is no longer valid.') : T(inst, '原来选的形象已失效，请重新选择', 'The selected look is no longer valid. Please choose again.')) + '</b></div>' : '';
+    var retryInfoObj = null;
+    if (c.invalidImagePrompt && c.retry && window.Moshi28Actions && typeof window.Moshi28Actions.retryInfo === 'function') {
+      var rwInfo = findWork(inst, c.workId);
+      if (rwInfo) retryInfoObj = window.Moshi28Actions.retryInfo(accountOf(inst), rwInfo, nowMs(inst), pausedOf(inst));
+    }
+    var invalidLines = retryInfoObj && retryInfoObj.hints && retryInfoObj.hints.length ? retryInfoObj.hints : null;
+    var invalidNotice = '';
+    if (c.invalidImagePrompt) {
+      if (invalidLines) {
+        invalidNotice = '<div class="m27-o-notice" role="alert"><b>' + esc(invalidLines[0]) + '</b>' +
+          invalidLines.slice(1).map(function (ln) { return '<div>' + esc(ln) + '</div>'; }).join('') + '</div>';
+      } else {
+        invalidNotice = '<div class="m27-o-notice" role="alert"><b>' +
+          esc(filled && !imgs.length ? T(inst, '原来选的形象已失效', 'The selected look is no longer valid.') : T(inst, '原来选的形象已失效，请重新选择', 'The selected look is no longer valid. Please choose again.')) + '</b></div>';
+      }
+    }
     html += ticketNotice23(inst);
     html += '<div class="m27-o-summary">' +
       '<div class="m27-o-art"><div class="m27-film">' + film27(snap.id, 0, 'th' + snap.id) + '</div></div>' +
@@ -30424,14 +30898,13 @@ const sound27={t1:'data:audio/mpeg;base64,SUQzBAAAAAAAIlRTU0UAAAAOAAADTGF2ZjYzLj
         esc(T(inst, '连上网络后再试。', 'Try again once you are back online.')) + '</div>';
     }
     if (pausedOf(inst)) {
-      html += '<div class="m27-o-notice"><b>' + esc(T(inst, '景区暂时暂停生成，请稍后再来。', 'Generation is paused right now. Please try again later.')) + '</b> ' +
-        esc(T(inst, '请稍后再来。', 'Please try again later.')) + '</div>';
+      html += '<div class="m27-o-notice"><b>' + esc(T(inst, '景区暂时暂停生成，请稍后再来。', 'Generation is paused right now. Please try again later.')) + '</b></div>';
     }
     if (c.retry) {
       html += '<div class="m27-o-notice">' + esc(T(inst, '按上次设定重新生成：仍用第一次的内容、角色和 ' + snap.cost + ' 次；结果会更新到这部作品。', 'Regenerate with the previous settings: same content, role and first cost (' + snap.cost + ' credits). The result updates this work.')) + '</div>';
     }
     if (!combined) html += invalidNotice;
-    if (canChoose && !filled && key === 'create-retry-invalid' && c.retry) {
+    if (canChoose && !filled && key === 'create-retry-invalid' && c.retry && !invalidLines) {
       html += '<div class="m27-o-notice">' + esc(T(inst, '原来选的形象不能再用；可以换选另一个有效形象，或按需新建形象。', 'The previous look cannot be used; choose another valid look or create a new one.')) + '</div>';
     }
     if (canChoose) {
@@ -30623,7 +31096,8 @@ const sound27={t1:'data:audio/mpeg;base64,SUQzBAAAAAAAIlRTU0UAAAAOAAADTGF2ZjYzLj
     }
     html += '<div class="m27-o-line"><span>' + esc(T(inst, '制作设定', 'Settings')) + '</span><b>' + esc(T(inst, '按第一次提交时的内容与角色', 'Same content and role as first submitted')) + '</b></div>' +
       '<div class="m27-o-line"><span>' + esc(T(inst, '当前可用', 'Available')) + '</span><b>' + (cr ? Math.max(0, Number(cr.available) || 0) : '—') + esc(T(inst, ' 次', ' credits')) + (cr ? ' · ' + esc(T(inst, '累计获赠 ', 'total granted ')) + (Number(cr.totalGranted) || 0) + esc(T(inst, ' 次', ' credits')) : '') + '</b></div>' +
-      ((w.firstAcceptedAt || w.acceptedAt) ? '<div class="m27-o-line"><span>' + esc(T(inst, '提交时间', 'Submitted')) + '</span><b>' + esc(dateLabel(inst, w.firstAcceptedAt || w.acceptedAt) + ' ' + timeLabel(w.firstAcceptedAt || w.acceptedAt)) + '</b></div>' : '') +
+      ((w.acceptedAt || w.firstAcceptedAt) ? '<div class="m27-o-line"><span>' + esc(T(inst, '本次受理', 'Accepted')) + '</span><b>' + esc(dateLabel(inst, w.acceptedAt || w.firstAcceptedAt) + ' ' + timeLabel(w.acceptedAt || w.firstAcceptedAt)) + '</b></div>' : '') +
+      ((Number(w.attemptNo) > 1 && typeof w.firstAcceptedAt === 'number' && w.firstAcceptedAt !== w.acceptedAt) ? '<div class="m27-o-line"><span>' + esc(T(inst, '首次受理', 'First accepted')) + '</span><b>' + esc(dateLabel(inst, w.firstAcceptedAt) + ' ' + timeLabel(w.firstAcceptedAt)) + '</b></div>' : '') +
     '</div>';
     html += '</div>';
     html += '<div class="m27-o-dock">' +
@@ -30678,6 +31152,108 @@ const sound27={t1:'data:audio/mpeg;base64,SUQzBAAAAAAAIlRTU0UAAAAOAAADTGF2ZjYzLj
     var sm = inst.state.sample;
     var tpl = sm ? TPL[sm.templateId] : TPL[ORDER.find(function (id) { return TPL[id].onShelf; })];
     return '「' + makeLabel(inst, tpl) + '」';
+  }
+  function board08SampleKindLabel(inst, tpl, key) {
+    if (tpl && tpl.excerpt) return '样片节选';
+    if (tpl && tpl.kind === 'generated') return tpl.path === 'photo' ? '照片配素材样片' : '原片换人样片';
+    return '故事样片';
+  }
+  function board08SampleGuide(inst, key, meta) {
+    var s = inst.state, sm = s.sample || {};
+    var tpl = sampleTplOf(inst, sm);
+    var liveTpl = tplOf(inst, sm.templateId);
+    var title = tpl && tpl.title ? String(tpl.title) : '当前样片';
+    var kind = board08SampleKindLabel(inst, tpl, key);
+    var avail = creditNum(inst), totalGranted = totalGrantedNum(inst);
+    var cost = liveTpl ? liveTpl.cost : (tpl ? tpl.cost : 0);
+    var canMake = !!(liveTpl && liveTpl.onShelf);
+    var enough = avail != null && avail >= cost;
+    var isStory = !!(tpl && tpl.kind !== 'generated');
+    var from = sm.from === '24' ? '24' : (sm.from === 'create' ? 'create' : 'templates');
+    var fromLabel = from === '24' ? '导览推荐' : (from === 'create' ? '本次拍同款页' : '模板列表');
+    var returnTarget = from === '24' ? '原导览页面' : (from === 'create' ? '本次拍同款页' : '模板列表');
+    var backTxt = T(inst, '返回', 'Back');
+    var backPreviewsTxt = T(inst, '返回看样片', 'Back to previews');
+    var getCreditsTxt = T(inst, '去领取', 'Get credits');
+    var notEnoughTxt = T(inst, '次数不够', 'Not enough credits');
+    var availTxt = avail == null ? '暂时无法确认' : (avail + ' 次');
+    var grantedTxt = isStory ? '，累计获赠 ' + (totalGranted == null ? '暂时无法确认' : (totalGranted + ' 次')) : '';
+    var situation, hint, focus, act, see, to;
+    if (!canMake) {
+      situation = '正在全屏看「' + title + '」' + kind + '；所需 ' + cost + ' 次，当前可用 ' + availTxt + grantedTxt + '。底部只提供「' + backTxt + '」，不能拍同款。';
+      hint = '点「' + backTxt + '」回' + returnTarget + '；本次不能拍同款，不扣次。';
+      focus = '[data-m27="sample-back"]';
+      act = '可播放或暂停、展开详情；点「' + backTxt + '」离开本页。';
+      see = '全屏显示「' + title + '」' + kind + '、标题、AI 生成标识、次数与当前可用；底部只有「' + backTxt + '」。';
+      to = '点「' + backTxt + '」回到' + returnTarget + '，不建单、不扣次。';
+    } else if (enough) {
+      var makeTxt = makeLabel(inst, liveTpl);
+      situation = '正在全屏看「' + title + '」' + kind + '；所需 ' + cost + ' 次，当前可用 ' + availTxt + grantedTxt + '，次数够用。';
+      hint = '点底部「' + makeTxt + '」先核人脸授权与次数再继续；点「' + backTxt + '」回' + returnTarget + '。';
+      focus = '[data-m27="sample-make"]';
+      act = '可播放或暂停、展开详情；点底部「' + makeTxt + '」，点「' + backTxt + '」。';
+      see = '全屏显示「' + title + '」' + kind + '、标题、AI 生成标识、次数与当前可用；底部有「' + makeTxt + '」。';
+      to = '点「' + makeTxt + '」先核人脸授权与次数，再继续拍同款；返回回' + returnTarget + '。';
+    } else {
+      var shortTxt = avail == null ? '暂时无法确认可用次数' : ('当前可用 ' + avail + ' 次，还差 ' + (cost - avail) + ' 次');
+      situation = '正在全屏看「' + title + '」' + kind + '；所需 ' + cost + ' 次，' + shortTxt + grantedTxt + '，' + notEnoughTxt + '。';
+      hint = '点「' + backPreviewsTxt + '」回' + returnTarget + '；点「' + getCreditsTxt + '」打开门票核验与领次弹窗（也可点次数行「当前可用」）；本次不建单、不扣次。';
+      focus = '[data-m27="open-credits"]';
+      act = '可播放或暂停、展开详情；点「' + backPreviewsTxt + '」或「' + getCreditsTxt + '」。';
+      see = '全屏显示「' + title + '」' + kind + '、标题、AI 生成标识、次数与当前可用；底部显示「' + notEnoughTxt + '」和「' + backPreviewsTxt + '」「' + getCreditsTxt + '」。';
+      to = '点「' + getCreditsTxt + '」打开门票核验与领次弹窗；点「' + backPreviewsTxt + '」回到' + returnTarget + '；不建单、不扣次。';
+    }
+    return Object.assign({}, meta, {
+      name: '看样片 · 「' + title + '」',
+      situation: situation,
+      hint: hint,
+      focus: focus,
+      design: D('从' + fromLabel + '进入全屏看「' + title + '」样片的游客。', act, see, to, '播放中下架立即停止并只显示下架与返回；已下架样片不能播放或拍同款；看样片不会提交或扣次。')
+    });
+  }
+  function board08EmptyGuide(inst, meta) {
+    var label = Visit23.isHomeEntry() ? T(inst, '首页', 'Home') : T(inst, '返回', 'Back');
+    var inScene = !!inst.sceneKey;
+    var dest = inScene ? '跳看前的页面（原流程）' : '进入本页前的页面';
+    var situation = '当前没有任何已发布在架模板，手机显示空态插画与「暂时没有可拍摄的模板」「稍后再来看看。」，没有可点模板。';
+    var hint = '点左上角「' + label + '」' + (inScene ? '回到跳看前的页面（原流程）' : '离开本页，回到进入前的页面') + '；等模板重新上架后再进来看样片和拍同款。';
+    return Object.assign({}, meta, {
+      situation: situation,
+      hint: hint,
+      focus: '[data-m27="back-root"]',
+      design: D('所有模板都已下架或不满足在架条件时。', '点左上角「' + label + '」' + (inScene ? '回到跳看前页面' : '离开本页') + '。', '空态插画和「暂时没有可拍摄的模板」「稍后再来看看。」说明，没有可点模板。', '目录跳看或分支预览时回到跳看前的页面；真实入口离开本页回到进入前的页面，不一定是导览；模板重新上架后列表恢复显示。', '已提交的作品仍按原规则在「我的作品」查看，不受列表为空影响。')
+    });
+  }
+  function board08TaskResultGuide(inst, meta) {
+    var tk = inst.state.task || {};
+    var w = findWork(inst, tk.workId);
+    var backLabel = T(inst, '返回', 'Back');
+    var openTxt = T(inst, '查看这条作品', 'Open this work');
+    var worksTxt = T(inst, '去我的作品', 'Go to My Works');
+    var browseTxt = T(inst, '再看别的模板', 'Browse more templates');
+    var inScene = !!inst.sceneKey;
+    if (!w) {
+      var situation = '手机显示「这条作品已更新」「去「我的作品」查看最新状态。」和「' + openTxt + '」；本页没有本次状态概况，作品记录已不在当前账号，不恢复旧详情。';
+      var hint = '点「' + openTxt + '」会打开共用作品页并显示「作品不存在或无法查看」；点左上角「' + backLabel + '」' + (inScene ? '回到跳看前的页面（原流程）' : '离开本页，回到进入前的页面') + '。';
+      return Object.assign({}, meta, {
+        name: '作品已更新 · 记录不在当前账号',
+        situation: situation,
+        hint: hint,
+        focus: '[data-m27="to-work"]',
+        design: D('作品记录已不在当前账号或被移除时。', '点「' + openTxt + '」，或点左上角「' + backLabel + '」。', '手机只显示「这条作品已更新」「去「我的作品」查看最新状态。」和「' + openTxt + '」；没有本次状态概况。', '点「' + openTxt + '」进入共用作品页并显示「作品不存在或无法查看」；点「返回」' + (inScene ? '回到跳看前的页面' : '离开本页') + '。', '记录被删除或到期移除后不恢复旧详情；不重复占次。')
+      });
+    }
+    var title = w.title ? (typeof w.title === 'object' ? (langOf(inst) === 'en' ? (w.title.en || w.title.zh) : (w.title.zh || w.title.en)) : String(w.title)) : '';
+    var stTxt = statusTextOf(inst, w.status);
+    var situation2 = (title ? '当前作品《' + title + '》：' : '') + '手机显示作品状态「' + stTxt + '」、提交时间与当前可用次数；点下方按钮查看详情或在「我的作品」管理。';
+    var hint2 = '点「' + openTxt + '」查看本次状态与详情；点「' + worksTxt + '」去列表；点「' + browseTxt + '」回模板列表。';
+    return Object.assign({}, meta, {
+      name: (title ? title + ' · ' : '') + '作品已更新',
+      situation: situation2,
+      hint: hint2,
+      focus: '[data-m27="to-work"]',
+      design: D('作品已有结果或记录在另一处更新时。', '点「' + openTxt + '」「' + worksTxt + '」或「' + browseTxt + '」。', situation2, '管理动作与完整详情都在「我的作品」；记录被删除或到期移除后不恢复旧详情。', '不重复占次；记录不存在时不显示旧详情。')
+    });
   }
   function SCENE_DEFS() {
     var g1 = '挑模板和看样片', g2 = '选形象和确认生成', g3 = '提交以后与撤回', g4 = '登录失效与重登';
@@ -30738,29 +31314,29 @@ const sound27={t1:'data:audio/mpeg;base64,SUQzBAAAAAAAIlRTU0UAAAAOAAADTGF2ZjYzLj
         design: D('断网时进入或停留人工智能创作的游客。', '可看样片、进拍同款页看详情；点列表语言按钮仍可切换。', '列表照常显示，顶部提示当前网络不可用。', '提交生成需要联网；没网时停在原页，恢复网络可再试。', '没网不建单、不占次；重连先查原提交，已受理不重复占次。') },
       { key: 'templates-empty', group: g1, label: '暂时没有在架模板', name: '暂无模板', step: 1, base: 'templates',
         focus: '[data-m27="back-root"]',
-        situation: '当前没有任何已发布在架模板，列表只显示空态说明。',
-        hint: function (inst) { return '点左上角「' + (Visit23.isHomeEntry() ? T(inst, '首页', 'Home') : T(inst, '返回', 'Back')) + '」可回导览；等模板重新上架后再进来看样片和拍同款。'; },
-        design: D('所有模板都已下架或不满足在架条件时。', '点左上角「首页」（从导览进入时为「返回」）。', '空态插画和「暂时没有可拍摄的模板」说明，没有可点模板。', '不影响其他入口；模板重新上架后列表恢复显示。', '已提交的作品仍按原规则在「我的作品」查看，不受列表为空影响。') },
+        situation: '当前没有任何已发布在架模板，列表只显示空态「暂时没有可拍摄的模板」和返回入口。',
+        hint: function (inst) { return '点左上角「首页/返回」按实际来路离开本页；目录跳看或分支预览时回到跳看前的页面，真实入口回到进入前的页面。等模板重新上架后再进来看样片和拍同款。'; },
+        design: D('所有模板都已下架或不满足在架条件时。', '点左上角实际显示的返回按钮。', '空态插画和「暂时没有可拍摄的模板」「稍后再来看看。」说明，没有可点模板。', '目录跳看或分支预览时回到跳看前的页面；真实入口回到进入前的页面，不一定是导览；模板重新上架后列表恢复。', '已提交的作品仍按原规则在「我的作品」查看，不受列表为空影响。') },
       { key: 'sample-story', group: g1, label: '看样片（故事样片全屏）', name: '看样片', step: 2, mainline: true,
         focus: '[data-m27="sample-make"]',
-        situation: '正在全屏看「镜湖倒影」样片；可播放、暂停，查看故事、画风、固定角色、时长画幅与所需次数。',
-        hint: function (inst) { return '点底部' + btnMake(inst) + '，会先核对人脸授权与次数，再进拍同款选形象页；点「返回」回上一页。'; },
-        design: D('在模板列表点模板整行看全屏样片的游客。', '点播放键暂停/继续；点底部「拍同款」；点返回或左上角返回。', '全屏播放样片，显示标题、AI 生成标识、对白字幕、时长画幅、角色、故事与画风、所需次数和拍同款按钮。', '点拍同款先核授权与次数，再进拍同款页；返回回原列表或原页。', '播放中下架立即停止并只显示下架与返回；已下架样片不能播放或拍同款。') },
+        situation: '全屏播放当前模板的样片；可播放、暂停并展开详情，查看标题、AI 生成标识、时长画幅、角色与所需次数。',
+        hint: function (inst) { return '点底部「拍同款 · N 次」时先核对人脸授权与次数；次数不够时底部只显示「返回看样片」「去领取」。'; },
+        design: D('从模板列表、导览推荐或本次拍同款进入全屏看样片的游客。', '点播放键暂停/继续；按当前余额点底部「拍同款 · N 次」，或点「返回看样片」「去领取」；点左上角返回。', '全屏播放当前模板样片，显示标题、AI 生成标识、对白字幕、时长画幅、角色与所需次数；底部按钮由当前模板状态和可用次数决定。', '次数够用时点「拍同款 · N 次」先核授权与次数再继续；次数不够时点「去领取」打开门票核验与领次弹窗；返回按实际来路回到模板列表、原导览页面或本次拍同款页。', '播放中下架立即停止并只显示下架与返回；已下架样片不能播放或拍同款；看样片不会提交或扣次。') },
       { key: 'sample-excerpt', group: g1, label: '故事样片·样片节选', name: '看样片节选', step: 2, base: 'sample-story',
         focus: '[data-m27="sample-make"]',
-        situation: '这是「镜湖晨雾」的当版样片节选，信息区标「样片节选」并保留 AI 生成标识，角色固定为阿黑哥。',
-        hint: function (inst) { return '点底部' + btnMake(inst) + '进拍同款页；点「返回」回上一页，节选说明一直保留。'; },
-        design: D('点带「样片节选」标注的故事样片时。', '播放或暂停；点「拍同款」；点返回。', '信息区显示「样片节选」并注明当版节选与固定出演角色，顶部保留 AI 生成标识。', '与完整样片相同，整部固定一画风和一角色。', '离开或下架时停止播放；节选不等于完整成片，正式时长待定。') },
+        situation: '全屏播放当前模板的样片节选；信息区标「样片节选」并保留 AI 生成标识，固定为当前模板角色。',
+        hint: function (inst) { return '点底部「拍同款 · N 次」时先核对人脸授权与次数；次数不够时底部只显示「返回看样片」「去领取」；点「返回」按实际来路返回。'; },
+        design: D('点带「样片节选」标注的故事样片时。', '播放或暂停；按当前余额点底部「拍同款 · N 次」，或点「返回看样片」「去领取」；点返回。', '信息区显示「样片节选」并注明当版节选与固定出演角色，顶部保留 AI 生成标识；底部按钮由当前模板状态和可用次数决定。', '与完整样片相同，整部固定一画风和一角色；次数够用才出现拍同款，不足时去领次。', '离开或下架时停止播放；节选不等于完整成片，正式时长待定；看样片不会提交或扣次。') },
       { key: 'sample-generated-replace', group: g1, label: '原片换人样片（石林群舞）', name: '原片换人样片', step: 2, base: 'sample-story',
         focus: '[data-m27="sample-make"]',
-        situation: '正在看「石林群舞」原片换人样片，展示节奏、配乐、字幕、转场和生成提示；只替换领舞主角。',
-        hint: function (inst) { return '点' + btnMake(inst) + '进入选形象页，只需一份有效形象，不选角色或素材；点「返回」回上一页。'; },
-        design: D('点生成式爆款原片换人样片时。', '播放或暂停；点「拍同款」；点返回。', '显示模板名称、简介、素材要求、成片规格、预设出演角色和生成提示，不套用故事画风或节选。', '进拍同款页后只选一份有效形象，不选角色、制作办法或素材。', '群舞只替主角，不要求第二份形象；下架立即停止播放。') },
+        situation: '全屏播放当前原片换人样片，展示节奏、配乐、字幕、转场和生成提示；只替换领舞主角。',
+        hint: function (inst) { return '点底部「拍同款 · N 次」时先核对人脸授权与次数；次数不够时底部只显示「返回看样片」「去领取」；点「返回」按实际来路返回。'; },
+        design: D('点生成式爆款原片换人样片时。', '播放或暂停；按当前余额点底部「拍同款 · N 次」，或点「返回看样片」「去领取」；点返回。', '显示模板名称、简介、素材要求、成片规格、预设出演角色和生成提示，不套用故事画风或节选；底部按钮由当前模板状态和可用次数决定。', '进拍同款页后只选一份有效形象，不选角色、制作办法或素材；次数够用才出现拍同款，不足时去领次。', '群舞只替主角，不要求第二份形象；下架立即停止播放；看样片不会提交或扣次。') },
       { key: 'sample-generated-photo', group: g1, label: '照片配素材样片（云上变装）', name: '照片配素材样片', step: 2, base: 'sample-story',
         focus: '[data-m27="sample-make"]',
-        situation: '正在看「云上变装」照片配素材样片；展示换装节奏、字幕、转场，以及素材要求与成片规格。',
-        hint: function (inst) { return '点' + btnMake(inst) + '进入选形象页，只用一份有效形象，不选角色、素材或制作办法；点返回回上一页。'; },
-        design: D('点生成式爆款照片配素材样片时。', '播放或暂停；点拍同款；点返回。', '显示模板名称、简介、素材要求、成片规格、预设角色与生成提示，不显示故事节选标签。', '进拍同款页后选一份有效形象，服务器按发布版代入。', '下架立即停止播放；游客不进入素材编辑器。') },
+        situation: '全屏播放当前照片配素材样片；展示换装节奏、字幕、转场，以及素材要求与成片规格。',
+        hint: function (inst) { return '点底部「拍同款 · N 次」时先核对人脸授权与次数；次数不够时底部只显示「返回看样片」「去领取」；点返回按实际来路返回。'; },
+        design: D('点生成式爆款照片配素材样片时。', '播放或暂停；按当前余额点底部「拍同款 · N 次」，或点「返回看样片」「去领取」；点返回。', '显示模板名称、简介、素材要求、成片规格、预设角色与生成提示，不显示故事节选标签；底部按钮由当前模板状态和可用次数决定。', '进拍同款页后选一份有效形象，服务器按发布版代入；次数够用才出现拍同款，不足时去领次。', '下架立即停止播放；游客不进入素材编辑器；看样片不会提交或扣次。') },
       { key: 'sample-offline', group: g1, label: '从旧列表点进已下架样片', name: '样片已下架', step: 2, base: 'sample-story',
         focus: '[data-m27="sample-back"]',
         situation: '这条内容已下架，样片不能播放，也不能拍同款；页面只显示下架提示和返回。',
@@ -30854,7 +31430,11 @@ const sound27={t1:'data:audio/mpeg;base64,SUQzBAAAAAAAIlRTU0UAAAAOAAADTGF2ZjYzLj
       { key: 'create-retry-invalid', group: g2, label: '重试时原形象失效，重选', name: '重试形象失效', step: 3, base: 'create',
         focus: '[data-m27="resume-image"], [data-m27="pick-image"], [data-m27="new-image"]',
         situation: '原作品所用的形象已失效或被删，重试页清空选择并持续提示「原来选的形象已失效，请重新选择」。',
-        hint: '先点一行其他有效形象选中，再点底部「使用这个形象」并完成年龄确认；也可点「新建形象」；仍按第一次提交的内容与用量重新生成。',
+        hint: function (inst) {
+          if (validImages(inst).length) return '先点一行其他有效形象选中，再点底部「使用这个形象」并完成年龄确认；也可点「新建形象」；仍按第一次提交的内容与用量重新生成。';
+          if (lookFull(inst)) return '当前没有可选有效形象且形象图额度已满；请先返回「我的形象」确认已通过检测的图，或点返回离开。';
+          return '当前没有可选有效形象；点底部「新建形象」并按提示重新同意、建好有效形象后重试；仍按第一次提交的内容与用量重新生成。';
+        },
         design: D('重新生成时原形象已失效或被删。', '先点一行其他有效形象选中，再点底部「使用这个形象」并完成年龄确认；也可点「新建形象」；点返回取消。', '清空选择并持续提示重选；仍显示首次提交内容与用量。', '成功选用有效形象并完成年龄确认后才可进入确认区，提交后写回原作品。', '不改原作品状态、不自动占次；退出即取消本次重新生成；违规形象必须换合规形象。') },
       { key: 'create-retry-blocked', group: g2, label: '这笔现在不能重新生成', name: '不能重新生成', step: 3, base: 'create',
         focus: '[data-m27="create-back"]',
@@ -30864,13 +31444,17 @@ const sound27={t1:'data:audio/mpeg;base64,SUQzBAAAAAAAIlRTU0UAAAAOAAADTGF2ZjYzLj
       { key: 'create-retry-violation', group: g2, label: '形象违规后重新生成（须换有效形象）', name: '违规后重试', step: 3, base: 'create',
         focus: '[data-m27="resume-image"], [data-m27="pick-image"], [data-m27="new-image"]',
         situation: '原形象因违规被停用，重试页清空原形象并提示只能换一个合规有效形象或新建，仍按第一次提交的内容与用量。',
-        hint: '先点一行合规有效形象选中，再点底部「使用这个形象」并确认年龄，才能提交；不能继续使用违规的原形象。',
+        hint: function (inst) {
+          if (validImages(inst).length) return '先点一行合规有效形象选中，再点底部「使用这个形象」并确认年龄，才能提交；不能继续使用违规的原形象。';
+          if (lookFull(inst)) return '当前没有可选合规形象且形象图额度已满；请先返回「我的形象」确认已通过检测的图，再按原设定重新生成。';
+          return '当前没有可选合规形象；点底部「新建形象」重新上传并建好有效形象，再按原设定重新生成；不能继续使用违规的原形象。';
+        },
         design: D('所用形象违规被停用后，从原作品点重新生成时。', '先点一行合规有效形象选中，再点底部「使用这个形象」并完成年龄核验后提交；也可点「新建形象」；点返回取消。', '原形象不可选并持续提示重选，仍显示首次提交的内容与用量。', '提交成功写回原作品，受理后继续制作；7 天期限自违规停做起算。', '不能继续用违规形象；不自动扣次；儿童形象仍需监护人确认。') },
       { key: 'task-queued', group: g3, label: '排队中', name: '排队', step: 5, mainline: true,
         focus: '[data-m27="to-work"]',
-        situation: '已提交成功，作品正在排队中；页面显示模板、固定角色、首次用量、提交时间和当前可用次数。',
+        situation: '已提交成功，作品正在排队中；页面显示模板、固定角色、首次用量、本次受理时间和当前可用次数。',
         hint: progressHint,
-        design: D('提交受理后正在等待制作的游客。', '点「查看这条作品」或「去我的作品」；点「再看别的模板」；停留查看。', '显示状态排队中、模板、角色、首次用量、提交时间、当前可用与累计获赠，并提示可离开继续制作。', '详情、撤回、失败与重新生成在「我的作品」；本页只做本次进度概况。', '可离开页面、关闭小程序或离园，制作会继续；不重复建单占次。演示预置冻结，不自动推进。') },
+        design: D('提交受理后正在等待制作的游客。', '点「查看这条作品」或「去我的作品」；点「再看别的模板」；停留查看。', '显示状态排队中、模板、角色、首次用量、本次受理、当前可用与累计获赠，并提示可离开继续制作。', '详情、撤回、失败与重新生成在「我的作品」；本页只做本次进度概况。', '可离开页面、关闭小程序或离园，制作会继续；不重复建单占次。演示预置冻结，不自动推进。') },
       { key: 'task-making', group: g3, label: '制作中（含内容检测）', name: '制作', step: 6, mainline: true,
         focus: '[data-m27="to-work"]',
         situation: '作品已进入制作中（含内容检测）；时间不可靠时不显示具体完成时间。',
@@ -30948,9 +31532,9 @@ const sound27={t1:'data:audio/mpeg;base64,SUQzBAAAAAAAIlRTU0UAAAAOAAADTGF2ZjYzLj
         design: D('对已撤回的作品再次进入撤回时。', '点返回作品详情。', '显示已撤回过、不再重复退次、不延长 7 天保留期。', '原作品不变；期满由作品页移除。', '同故事再拍的是另一笔新作品，各自独立。') },
       { key: 'task-result', group: g3, label: '作品已有结果或记录已更新', name: '作品已更新', step: 5, base: 'task-queued',
         focus: '[data-m27="to-work"]',
-        situation: '这部作品已有结果或记录已更新，本页只显示本次状态概况并提示去「我的作品」查看。',
-        hint: '点「查看这条作品」查看最新详情；管理动作都在「我的作品」里。',
-        design: D('作品已有其他结果或记录在别处更新时。', '点「查看这条作品」。', '显示本次状态概况并提示去我的作品；记录不存在时提示已更新。', '管理动作与完整详情都在我的作品。', '记录被删除或到期移除后不恢复旧详情；不重复占次。') },
+        situation: '作品记录可能已有结果、已更新或不在当前账号；手机只显示「这条作品已更新」与查看入口，不显示状态概况。',
+        hint: '点「查看这条作品」查看共用作品页；记录不存在时会提示「作品不存在或无法查看」；点左上角返回回到进入前页面。',
+        design: D('作品记录已有结果、已更新或不在当前账号时。', '点「查看这条作品」，或点左上角返回。', '记录不在当前账号时只显示「这条作品已更新」「去「我的作品」查看最新状态。」与「查看这条作品」，没有状态概况。', '点「查看这条作品」进入共用作品页；记录不存在时显示「作品不存在或无法查看」；返回回到进入前页面。', '记录被删除或到期移除后不恢复旧详情；不重复占次。') },
       { key: 'login-relogin', group: g4, label: '登录失效·用原手机号重登回原页', name: '同号重登', step: 0,
         focus: null,
         situation: '登录已失效，手机显示共用的手机号登录页；用原手机号重新登录后会回到刚才操作的页面，原内容仍有效就继续。',
@@ -31071,6 +31655,11 @@ const sound27={t1:'data:audio/mpeg;base64,SUQzBAAAAAAAIlRTU0UAAAAOAAADTGF2ZjYzLj
     if (!meta) {
       return { name: '拍同款', label: '拍同款', stepLabel: '', situation: '', hint: '', focus: null, nextLabel: '下一步', group: '', design: null };
     }
+    if (inst.state.view === 'sample' && inst.state.sample && (key === 'sample-story' || key === 'sample-excerpt' || key === 'sample-generated-replace' || key === 'sample-generated-photo')) {
+      meta = board08SampleGuide(inst, key, meta);
+    }
+    if (key === 'templates-empty') meta = board08EmptyGuide(inst, meta);
+    if (key === 'task-result') meta = board08TaskResultGuide(inst, meta);
     var c = inst.state.view === 'create' && inst.state.create;
     if (key === 'create-insufficient' && !canSwitchTemplate(inst, creditNum(inst))) {
       var reason = shortfallText(inst, creditNum(inst), c.snap.cost);
@@ -31224,6 +31813,10 @@ const sound27={t1:'data:audio/mpeg;base64,SUQzBAAAAAAAIlRTU0UAAAAOAAADTGF2ZjYzLj
     });
     var msg;
     if (r && r.ok) {
+      if (act === 'violation-started' || act === 'violation-unstarted') {
+        var vw = findWork(inst, workId);
+        if (vw && window.Moshi28Actions && typeof window.Moshi28Actions.markImageViolation === 'function') window.Moshi28Actions.markImageViolation(acc, vw.imageId);
+      }
       if (act === 'start') msg = '已开始制作，页面状态已更新。';
       else if (act === 'check') msg = '已标记检测中，仍显示制作中。';
       else if (act === 'deliver') msg = '已生成成功，可以在「我的作品」里看了。';
@@ -31508,6 +32101,7 @@ const sound27={t1:'data:audio/mpeg;base64,SUQzBAAAAAAAIlRTU0UAAAAOAAADTGF2ZjYzLj
       '<button type="button" class="m27-sb-self-btn" data-m27s="in-copy-draft">保存文案草稿</button>' +
       '<button type="button" class="m27-sb-self-btn" data-m27s="in-copy">同版正式发布' + (mirror.copyDraft ? '草稿' : '新文案') + '</button></div>';
     html += '<div class="m27-sb-section-label">模拟条件</div>';
+    html += '<p style="margin:6px 0 0;color:#555">创作查票：点首页「可用次数」或页内弹窗打开门票核验；自动查票使用当前账号的演示票，手填票在同一弹窗提交；导览自查托盘里的票务开关不影响创作到账。</p>';
     html += '<div class="m27-sb-self-row">' +
       '<button type="button" class="m27-sb-self-btn' + (mode === 'auto' ? ' is-on' : '') + '" data-m27s="in-auto"' + (mode === 'frozen' ? ' disabled' : '') + '>自动推进：' + (mode === 'frozen' ? '冻结，仅手动' : (mode === 'auto' ? '开' : '关')) + '</button>' +
       '<button type="button" class="m27-sb-self-btn" data-m27s="in-online">' + (onlineOf(inst) ? '切到断网' : '恢复联网') + '</button>' +
@@ -32182,13 +32776,15 @@ const sound27={t1:'data:audio/mpeg;base64,SUQzBAAAAAAAIlRTU0UAAAAOAAADTGF2ZjYzLj
           stoppedAt: now - 3600000, stoppedRemoveAt: now - 3600000 + WEEK, retryDeadline: now - 3600000 + WEEK,
           imageId: 'i1', failKind: null, refund: null
         });
+        w.acceptedAt = w.firstAcceptedAt = w.stoppedAt - 3600000;
         var hvs = { key: w.id + '#1', workId: w.id, attemptId: w.attemptId, cost: w.cost, status: 'settled', at: now - 3600000 };
         acc.credits.available -= w.cost;
         acc.credits.holds.push(hvs);
         acc.credits.ledger.push({ op: 'hold', workId: w.id, attemptId: w.attemptId, cost: w.cost, at: now - 3600000 });
         acc.credits.ledger.push({ op: 'settle', workId: w.id, attemptId: w.attemptId, at: now - 3600000 });
-        acc.images = [mkImage('i2', false, 7, DAY)];
+        acc.images = [mkImage('i1', false, 7, 7200000), mkImage('i2', false, 7, DAY)];
         acc.imageUsed = 1;
+        window.Moshi28Actions.markImageViolation(acc, 'i1');
       } else {
         w = mkWork('w27-demo1', 'failed', {
           failKind: 'generate', failReason: null,
@@ -32196,7 +32792,8 @@ const sound27={t1:'data:audio/mpeg;base64,SUQzBAAAAAAAIlRTU0UAAAAOAAADTGF2ZjYzLj
           failAt: now - 3600000, retryDeadline: now - 3600000 + WEEK, refund: { amount: 2, at: now - 3600000 },
           imageId: key === 'create-retry-invalid' ? 'i-gone' : 'i1'
         });
-        if (key === 'create-retry-blocked') { w.failAt = now - 8 * DAY; w.retryDeadline = now - DAY; }
+        if (key === 'create-retry-blocked') { w.failAt = now - 8 * DAY; w.retryDeadline = now - DAY; w.refund.at = w.failAt; }
+        w.acceptedAt = w.firstAcceptedAt = w.failAt - 3600000;
         addHold(acc, w, 'refunded', 'generate');
       }
       acc.works = [w];
@@ -32245,16 +32842,21 @@ const sound27={t1:'data:audio/mpeg;base64,SUQzBAAAAAAAIlRTU0UAAAAOAAADTGF2ZjYzLj
         wk.failKind = key === 'task-failed' ? 'generate' : 'content';
         wk.failReason = null;
         wk.failAt = now - 3600000; wk.retryDeadline = wk.failAt + WEEK; wk.refund = { amount: 2, at: wk.failAt };
+        wk.acceptedAt = wk.firstAcceptedAt = wk.failAt - 3600000;
         addHold(acc, wk, 'refunded', wk.failKind);
       } else if (key === 'task-stopped-violation') {
         wk.status = 'stopped'; wk.stopReason = 'imageViolation'; wk.backendStarted = true; wk.started = true; wk.shownMaking = true; wk.displayedMaking = true;
         wk.stoppedAt = now - 3600000; wk.stoppedRemoveAt = now - 3600000 + WEEK; wk.retryDeadline = now - 3600000 + WEEK;
+        wk.acceptedAt = wk.firstAcceptedAt = wk.stoppedAt - 3600000;
         addHold(acc, wk, 'settled');
+        window.Moshi28Actions.markImageViolation(acc, wk.imageId);
       } else if (key === 'task-stopped-violation-unstarted') {
         wk.status = 'stopped'; wk.stopReason = 'imageViolation'; wk.backendStarted = false; wk.started = false;
         wk.stoppedAt = now - 3600000; wk.stoppedRemoveAt = now - 3600000 + WEEK; wk.retryDeadline = now - 3600000 + WEEK;
         wk.refund = { amount: 2, at: now - 3600000 };
+        wk.acceptedAt = wk.firstAcceptedAt = wk.stoppedAt - 3600000;
         addHold(acc, wk, 'refunded', 'imageViolation');
+        window.Moshi28Actions.markImageViolation(acc, wk.imageId);
       } else if (key === 'task-reconnected') {
         reconnected = true; addHold(acc, wk, 'held');
       } else if (key === 'task-withdraw-confirm') {
@@ -32280,6 +32882,7 @@ const sound27={t1:'data:audio/mpeg;base64,SUQzBAAAAAAAIlRTU0UAAAAOAAADTGF2ZjYzLj
         withdrawResult = { refused: true, actualStarted: true, refunds: 0, status: 'making' };
       } else if (key === 'task-withdraw-repeat') {
         withdrawMode = true; wk.status = 'withdrawn'; wk.withdrawnAt = now - DAY; wk.withdrawnRemoveAt = now + 6 * DAY; wk.refund = { amount: 2, at: now - DAY };
+        wk.acceptedAt = wk.firstAcceptedAt = wk.withdrawnAt - 3600000;
         addHold(acc, wk, 'refunded', 'withdraw');
       }
       acc.works = [wk];
@@ -32540,7 +33143,15 @@ const sound27={t1:'data:audio/mpeg;base64,SUQzBAAAAAAAIlRTU0UAAAAOAAADTGF2ZjYzLj
       var lockedp = !!(cp.draft && cp.draft.submitting);
       if (lockedp || !canSelectImage(inst, cp)) return;
       var okp = validImages(inst).some(function (im) { return im.id === pidp; });
-      if (!okp) return;
+      if (!okp) {
+        var pkLook = window.Moshi28Actions.lookState(accountOf(inst), pidp, nowMs(inst));
+        cp.invalidImagePrompt = true;
+        inst.state.flash = pkLook === 'violation'
+          ? T(inst, '原形象因违规已失效，请换一个合规有效形象或新建形象。', 'The previous look was disabled for a content violation. Choose a compliant look or create a new one.')
+          : T(inst, '原来选的形象已失效，请换一个有效形象或新建形象。', 'The previous look is no longer valid. Choose another valid look or create a new one.');
+        render(inst);
+        return;
+      }
       inst.pickImageId = pidp;
       render(inst);
       return;
@@ -32812,6 +33423,7 @@ function images28(E) {
     if (typeof img.lastUsedAt !== 'number' || acceptedAt > img.lastUsedAt) {
       img.lastUsedAt = acceptedAt;
       img.expiresAt = acceptedAt + (img.days || 7) * DAY;
+      img.termReset = false;
     }
     return true;
   }
@@ -32826,7 +33438,7 @@ function images28(E) {
   }
   function keyAge(i, a) {
     var ag = i.age || {}, im = findImage(a, ag.imageId);
-    if (!im) return 'iAgeInvalid';
+    if (!im || m28LookState(a, im, now()) !== 'ok') return 'iAgeInvalid';
     if (!hasConsent(a)) return 'iAgeConsent';
     switch (ag.stage) {
       case 'childReask': return 'iAgeExistingChildNoGuardian';
@@ -32902,7 +33514,8 @@ function images28(E) {
     var sub = i.sub || 'list';
     if (i.select) {
       if (sub === 'selectInvalid' || i.invalidNotice) return 'iSelectInvalid';
-      if (!(a.images && a.images.length)) return 'iSelectEmpty';
+      var selImgs = (a.images || []).filter(function (im) { return m28LookState(a, im, now()) !== 'violation'; });
+      if (!selImgs.length) return 'iSelectEmpty';
       return 'iSelectImages';
     }
     if (sub === 'detail') {
@@ -32910,7 +33523,12 @@ function images28(E) {
       if (!im) return (a.images && a.images.length) ? 'iImages' : 'iImagesEmpty';
       return im.days === 180 ? 'iImageDetail180' : 'iImageDetail';
     }
-    if (sub === 'termResult') return i.hint === 'term-7-reset' ? 'iImage7Beyond7' : (i.hint === 'term-7-recent' ? 'iImage7Under7' : 'iImage180');
+    if (sub === 'termResult') {
+      var imT = findImage(a, i.selectedId);
+      if (imT && imT.termReset === true) return 'iImage7Beyond7';
+      if (i.hint === 'term-7-reset' || i.hint === 'term-7-recent') return 'iImage7Under7';
+      return 'iImage180';
+    }
     if (sub === 'deleteConfirm') return 'iImageDeleteConfirm';
     if (sub === 'created') return i.hint === 'created-child' ? 'iImagesAfterConfirmChild' : 'iImagesAfterConfirm';
     if (sub === 'deleted') return 'iImageDeleted';
@@ -33143,11 +33761,8 @@ function images28(E) {
     i.draft = emptyDraft();
   }
   function revokeConsent() {
-    var a = E.a(), i = st(), n = now();
+    var a = E.a(), i = st();
     if (i.sub !== 'revokeConfirm' || !a.consent || !a.consent.agreed) return;
-    a.consent.agreed = false; a.consent.agreedAt = null; a.consent.revokedAt = n;
-    a.images = [];
-    a.photoTasks = [];
     clearTimers();
     var result = E.works.revoke();
     i.deletePending = result.failedDeletes.length > 0;
@@ -33171,7 +33786,7 @@ function images28(E) {
     if (action === 'i28-consent-explain') { i.explainOpen = !i.explainOpen; return; }
     if (action === 'i28-consent-check' || action === 'i28-consent-agree') {
       if (i.view === 'newImage' && (blockedNew(i, a) || !i.pending)) return;
-      if (i.view === 'age' && !findImage(a, i.age.imageId)) return;
+      if (i.view === 'age' && (!findImage(a, i.age.imageId) || m28LookState(a, i.age.imageId, now()) !== 'ok')) { if (i.age) i.age.stage = 'invalid'; return; }
       if (hasConsent(a)) { if (i.view === 'consent') consentBack(); return; }
       if (action === 'i28-consent-check') {
         i.checked = !isChecked(i); i.checkedVersion = faceVer(); return;
@@ -33207,12 +33822,12 @@ function images28(E) {
       var parts = action.split(':'); id = parts[1]; var days = parseInt(parts[2], 10);
       var im = findImage(a, id); if (!im || now() >= im.expiresAt) { if (i.sub) { i.sub = 'list'; } return; }
       var n = now(), base = (typeof im.lastUsedAt === 'number' && im.lastUsedAt) ? im.lastUsedAt : im.createdAt;
-      if (days === 180) { im.days = 180; im.expiresAt = base + 180 * DAY; i.hint = 'term-180'; }
+      if (days === 180) { im.days = 180; im.expiresAt = base + 180 * DAY; im.termReset = false; i.hint = 'term-180'; }
       else if (days === 7) {
         var was180 = im.days === 180;
         im.days = 7;
-        if (was180 && (n - base) >= 7 * DAY) { im.expiresAt = n + 7 * DAY; i.hint = 'term-7-reset'; }
-        else { im.expiresAt = base + 7 * DAY; i.hint = 'term-7-recent'; }
+        if (was180 && (n - base) >= 7 * DAY) { im.expiresAt = n + 7 * DAY; im.termReset = true; i.hint = 'term-7-reset'; }
+        else { im.expiresAt = base + 7 * DAY; im.termReset = false; i.hint = 'term-7-recent'; }
       } else return;
       i.sub = 'termResult'; i.selectedId = id; return;
     }
@@ -33239,11 +33854,12 @@ function images28(E) {
     if (action.indexOf('i28-select-pick:') === 0) {
       id = action.slice('i28-select-pick:'.length);
       var sel = findImage(a, id);
-      if (!sel || now() >= sel.expiresAt) {
-        if (Array.isArray(a.images)) for (var k = a.images.length - 1; k >= 0; k--) if (a.images[k] && a.images[k].id === id) a.images.splice(k, 1);
-        i.invalidNotice = true; i.selectedId = null; return;
+      var selState = sel ? m28LookState(a, sel, now()) : 'missing';
+      if (!sel || selState !== 'ok') {
+        if (selState === 'expired' && Array.isArray(a.images)) for (var k = a.images.length - 1; k >= 0; k--) if (a.images[k] && a.images[k].id === id) a.images.splice(k, 1);
+        i.invalidNotice = true; i.invalidReason = selState === 'violation' ? 'violation' : (selState === 'expired' ? 'expired' : 'missing'); i.selectedId = null; return;
       }
-      i.invalidNotice = false;
+      i.invalidNotice = false; i.invalidReason = null;
       if (hasParent()) { E.back({ imageId: id }); return; }
       i.selectedId = id; notice('创作页暂不可用，留在本页；已选中该形象'); return;
     }
@@ -33309,15 +33925,16 @@ function images28(E) {
      
     if (i.view === 'age') {
       var ag = i.age || (i.age = {}), aim = findImage(a, ag.imageId);
+      var ageOk = !!(aim && hasConsent(a) && m28LookState(a, aim, now()) === 'ok');
       if (action === 'i28-age-no') {
-        if (!aim || !hasConsent(a)) return;
+        if (!ageOk) { if (aim || ag.imageId) ag.stage = 'invalid'; return; }
         if (aim.child || aim.isChild) { ag.stage = 'childReask'; }
         else if (hasParent()) { E.back({ imageId: ag.imageId, ageConfirmed: true, guardianConfirmed: false, child: false }); return; }
         else { ag.stage = 'passedAdult'; }
         return;
       }
       if (action === 'i28-age-yes') {
-        if (!aim || !hasConsent(a)) return;
+        if (!ageOk) { if (aim || ag.imageId) ag.stage = 'invalid'; return; }
         if (aim.child || aim.isChild) { ag.stage = 'guardian'; ag.guardianChecked = false; }
         else { ag.stage = 'adultMismatch'; }
         return;
@@ -33329,7 +33946,7 @@ function images28(E) {
         return;
       }
       if (action === 'i28-age-guardian-continue') {
-        if (!ag.guardianChecked || !aim || !hasConsent(a)) return;
+        if (!ag.guardianChecked || !ageOk) { if (!ageOk && (aim || ag.imageId)) ag.stage = 'invalid'; return; }
         if (hasParent()) { E.back({ imageId: ag.imageId, ageConfirmed: true, guardianConfirmed: true, child: true }); return; }
         ag.stage = 'passedChild'; return;
       }
@@ -33450,7 +34067,7 @@ function images28(E) {
       case 'iImageDetail180': seedA(a, n); a.images = [img('i1', false, 180, 10 * DAY, 3 * DAY)]; i.sub = 'detail'; i.selectedId = 'i1'; break;
       case 'iImage180': seedA(a, n); a.images = [img('i1', false, 180, 10 * DAY, 3 * DAY)]; i.sub = 'termResult'; i.selectedId = 'i1'; i.hint = 'term-180'; break;
       case 'iImage7Under7': seedA(a, n); a.images = [img('i1', false, 7, 10 * DAY, 3 * DAY)]; i.sub = 'termResult'; i.selectedId = 'i1'; i.hint = 'term-7-recent'; break;
-      case 'iImage7Beyond7': seedA(a, n); (function(){ var b = img('i1', false, 7, 11 * DAY, 10 * DAY); b.expiresAt = n + 7 * DAY; a.images = [b]; })(); i.sub = 'termResult'; i.selectedId = 'i1'; i.hint = 'term-7-reset'; break;
+      case 'iImage7Beyond7': seedA(a, n); (function(){ var b = img('i1', false, 7, 11 * DAY, 10 * DAY); b.expiresAt = n + 7 * DAY; b.termReset = true; a.images = [b]; })(); i.sub = 'termResult'; i.selectedId = 'i1'; i.hint = 'term-7-reset'; break;
       case 'iImageDeleteConfirm': seedA(a, n); i.sub = 'deleteConfirm'; i.selectedId = 'i1'; break;
       case 'iImageDeleted': seedA(a, n); a.images = [img('i2', false, 7, 3600000)]; a.imageUsed = 2; i.sub = 'deleted'; i.hint = 'deleted'; break;
       case 'iImagesQuotaZero': seedA(a, n); a.images = [img('i1', false, 7, 2 * DAY), img('i2', false, 180, 2 * DAY)]; a.imageUsed = 2; a.imageLimit = 2; i.sub = 'list'; break;
@@ -33714,7 +34331,9 @@ function images28(E) {
   function renderImagesList(a, i, key, dialog) {
     var select = !!i.select;
     var title = select ? T('选形象', 'Choose a look') : T('我的形象', 'My looks');
-    var images = a.images || [];
+    var allImages = a.images || [];
+    var nowList = now();
+    var images = select ? allImages.filter(function (im) { return m28LookState(a, im, nowList) !== 'violation'; }) : allImages;
     var tasks = select ? [] : tasksFor(a, i);
     var body = quotaLine(a);
     var dock = '';
@@ -33728,7 +34347,7 @@ function images28(E) {
     if (key === 'iImageViolationRemoved') body += banner(T('有形象因内容抽查被删除，其他形象不受影响。', 'One look was removed after a content review. Other looks are unaffected.'));
     if (key === 'iWithdrawDone') body += banner(T('已撤回人脸信息授权。', 'Face information authorization withdrawn.'));
     if (i.deletePending) body += banner(T('部分成片尚未删完，已停止播放、下载和分享。请到「我的作品」查看。', 'Some videos are awaiting deletion. Playback, downloads and sharing are blocked. See My works.'));
-    if (key === 'iSelectInvalid' && (!full(a) || images.length)) body += banner(T('原来选的形象已失效，请重新选择。', 'The selected look is no longer valid. Please choose again.'));
+    if (key === 'iSelectInvalid' && (!full(a) || images.length)) body += banner(i.invalidReason === 'violation' ? T('原形象因违规已失效，请重新选择。', 'The selected look was disabled for a content violation. Please choose again.') : T('原来选的形象已失效，请重新选择。', 'The selected look is no longer valid. Please choose again.'));
     if (full(a) && !images.length && !tasks.length) {
       body += banner(fullAdvice(a, false, tasks));
       if (select) dock = btn('i28-select-cancel', T('取消', 'Cancel'));
@@ -33742,6 +34361,10 @@ function images28(E) {
       body += taskRows(tasks);
       images.forEach(function (im) {
         var isSel = i.selectedId === im.id;
+        if (m28LookState(a, im, nowList) === 'violation') {
+          body += '<button type="button" class="i28-row" disabled aria-disabled="true">' + thumb(im.assetVariant || (im.child ? 'child' : 'single')) + '<span class="i28-row-main"><b>' + esc(imgName(im)) + '</b><span class="i28-meta">' + esc(typeLabel(im)) + ' · ' + esc(T('因违规已停用，不能用于生成作品', 'Disabled for a content violation; cannot be used to create works')) + '</span></span></button>';
+          return;
+        }
         body += '<button type="button" class="i28-row' + (isSel ? ' i28-selected' : '') + '" data-m28="' + esc((select ? 'i28-select-pick:' : 'i28-image-open:') + im.id) + '">' + thumb(im.assetVariant || (im.child ? 'child' : 'single')) + '<span class="i28-row-main"><b>' + esc(imgName(im)) + '</b><span class="i28-meta">' + esc(typeLabel(im)) + ' · ' + esc(T('保存 ' + (im.days || 7) + ' 天', im.days === 180 ? '180-day save' : '7-day save')) + ' · ' + esc(T('到期日 ', 'Expires ')) + esc(fmtDate(im.expiresAt)) + '</span></span><span class="i28-arrow">›</span></button>';
       });
       if (!select && !full(a)) {
@@ -33769,7 +34392,7 @@ function images28(E) {
     if (key === 'iImage7Beyond7') body += banner(T('保存期限已改为 7 天，从今天起重新计算，到期日：' + fmtDate(im.expiresAt), 'Saved for 7 days from today. Expires ' + fmtDate(im.expiresAt)));
     body += '<div class="i28-card">' + imageCard(im) +
       '<div class="i28-meta">' + esc(T('当前保存期限：', 'Current retention: ')) + esc(im.days === 180 ? T('180 天', '180 days') : T('7 天', '7 days')) + '</div>' +
-      '<p class="i28-muted">' + esc(T('保存期限从最近一次使用起算；没用过则从建立时起算。修改期限不算使用。', 'Retention runs from the last use, or from creation if never used. Changing it is not a use.')) + '</p>' +
+      '<p class="i28-muted">' + esc(im.termReset === true ? T('保存期限已改为 7 天，从修改成功时重新计算；改期不算使用。', 'Retention is 7 days, recalculated from when the change succeeded. Changing it is not a use.') : T('保存期限从最近一次使用起算；没用过则从建立时起算。修改期限不算使用。', 'Retention runs from the last use, or from creation if never used. Changing it is not a use.')) + '</p>' +
       '<div class="i28-actions">' + btn('i28-image-days:' + im.id + ':' + (im.days === 180 ? '7' : '180'), im.days === 180 ? T('改为 7 天保存', 'Save for 7 days') : T('改为 180 天保存', 'Save for 180 days'), 'i28-primary') + btn('i28-image-delete-open:' + im.id, T('删除形象', 'Delete look'), 'i28-danger') + '</div></div>' +
       '<p class="i28-muted i28-center">' + esc(T('景区客服电话：', 'Service phone: ')) + PHONE + '</p>' +
       '<div class="i28-actions i28-space">' + btn('i28-image-back', T('返回我的形象', 'Back to My looks'), '') + '</div>';
@@ -33805,7 +34428,12 @@ function images28(E) {
       return page(ageBaseTitle(), body);
     }
     if (key === 'iAgeInvalid') {
-      body = '<div class="i28-card"><h2>' + esc(full(a) && !a.images.length ? T('原来选的形象已失效，形象图额度已用完。', 'The selected look has expired. Image quota full.') : T('原来选的形象已失效，请重新选择', 'The selected look is no longer valid. Please choose again.')) + '</h2><div class="i28-actions">' + btn('i28-age-invalid-back', T('返回', 'Back'), 'i28-primary') + '</div></div>';
+      var aimInv = findImage(a, i.age && i.age.imageId);
+      var invSt = aimInv ? m28LookState(a, aimInv, now()) : 'missing';
+      var invMsg = invSt === 'violation'
+        ? T('原形象因违规已失效，请重新选择合规有效形象', 'The selected look was disabled for a content violation. Please choose a compliant valid look.')
+        : (full(a) && !a.images.length ? T('原来选的形象已失效，形象图额度已用完。', 'The selected look has expired. Image quota full.') : T('原来选的形象已失效，请重新选择', 'The selected look is no longer valid. Please choose again.'));
+      body = '<div class="i28-card"><h2>' + esc(invMsg) + '</h2><div class="i28-actions">' + btn('i28-age-invalid-back', T('返回', 'Back'), 'i28-primary') + '</div></div>';
       return page(ageBaseTitle(), body);
     }
     if (key === 'iAgeExistingAdultMismatch') {
@@ -33900,9 +34528,10 @@ function images28(E) {
       body += '<div class="i28-cand-grid">' + passed.map(function (c) { return candidateCard(t, c); }).join('') + '</div>';
     }
     var last = latest || cands[cands.length - 1];
-    if (latest || !passed.length) {
+    if (last && (latest || !passed.length)) {
       var status = last.status === 'checking' ? T('检测中', 'Checking') : last.status === 'failed' ? T('未通过内容检测', 'Did not pass the check') :
-        last.status === 'timeout' ? T('再次检测仍超时', 'Timed out again') : last.status === 'sendFail' ? T('检测暂不可用，请稍后重试', 'Check unavailable. Try again later.') : T('无待处理', 'Nothing pending');
+        last.status === 'timeout' ? T('再次检测仍超时', 'Timed out again') : last.status === 'sendFail' ? T('检测暂不可用，请稍后重试', 'Check unavailable. Try again later.') :
+        last.status === 'passed' ? T('已通过检测，待确认', 'Passed the check, awaiting confirmation') : T('无待处理', 'Nothing pending');
       body += '<div class="i28-note">' + esc((latest ? T('最近一次重做：', 'Latest redo: ') : T('初次生成：', 'First image: ')) + status) + '</div>';
     }
     if (paused()) body += banner(T('景区暂停生成新形象图。已通过检测的形象仍可确认。', 'New looks are paused. You can still select a checked look.'));
@@ -33969,7 +34598,7 @@ function images28(E) {
     iImageDetail180: { s: '点「改为 7 天保存」', e: '到期日回到最近使用起 7 天（未满 7 天）', w: '180 天档的形象详情，可改回 7 天或删除。', h: '谁何时：点开 180 天档形象。显示：180 天档与到期日。可操作：改回 7 天或删除。结果：未满 7 天从最近使用/确认起算 7 天；已满或超过 7 天从修改成功时重算。失败取消：失效回列表。说明：改档不算使用。' },
     iImage180: { s: '点「返回我的形象」', e: '列表显示 180 天档与新到期日', w: '已把保存期限改为 180 天，到期日按最近使用或确认时间起算。', h: '谁何时：在详情改 180 天后。显示：成功提示与具体到期日。可操作：返回、再改回或删除。结果：列表同步；已使用从最近使用起算 180 天，从未使用从确认时起算。失败取消：无。说明：不是从改档当天起算。' },
     iImage7Under7: { s: '点返回我的形象', e: '列表显示 7 天档与更新后的到期日', w: '180 天档未满 7 天未用时改回 7 天，仍从原起算点算。', h: '谁何时：180 天档未满 7 天未用改回 7 天。显示：新到期日与成功提示。可操作：返回或继续管理。结果：到期日为最近使用/确认 + 7 天，不重新计时。失败取消：无。说明：改档不算使用。' },
-    iImage7Beyond7: { s: '点返回我的形象', e: '列表显示从今天起 7 天的新到期日', w: '180 天档已连续超过或恰满 7 天未用时改回 7 天，从修改成功时重新算 7 天。', h: '谁何时：180 天档已满或超过 7 天未用改回 7 天。显示：从今天起 7 天与到期日。可操作：返回。结果：继续未用满新 7 天按期自动删除。失败取消：无。说明：恰满 7 天也从改档成功时重算。' },
+    iImage7Beyond7: { s: '点返回我的形象', e: '列表显示从修改成功时重新计算 7 天的新到期日', w: '180 天档已连续超过或恰满 7 天未用时改回 7 天，从修改成功时重新算 7 天。', h: '谁何时：180 天档已满或超过 7 天未用改回 7 天。显示：从修改成功时重新计算 7 天与到期日。可操作：返回。结果：继续未用满新 7 天按期自动删除。失败取消：无。说明：恰满 7 天也从改档成功时重算。' },
     iImageDeleteConfirm: { s: '点「删除形象」', e: '立即删除该形象，已用张数不变', w: '删除前再确认，说明不会恢复、不补回额度、在途作品继续。', h: '谁何时：在形象详情点删除。显示：二次确认与影响说明。可操作：取消或删除。结果：确认后只删该形象，不补回形象图张数；已受理作品继续到本次结束。失败取消：取消原样保留。说明：不触发退次或撤单。' },
     iImageDeleted: { s: '点剩下的形象', e: '仍可查看或删除，已用张数仍为 2/2', w: '删除成功回到列表，额度不补回。', h: '谁何时：删除一个形象后。显示：剩余形象与已用张数不变提示。可操作：继续管理或新建。结果：额度用完仍可手删，不能再新建。失败取消：无。说明：手删不恢复张数；新票或重签也不恢复。' },
     iImagesQuotaZero: { s: '点任一形象', e: '额度用完仍可查看或手删', w: '账号已用满两张形象图，列表仍可查看和删除，删除也不会补回额度。', h: '谁何时：已生成两张形象图后回到列表。显示：两个形象与额度已用完提示。可操作：点开管理、改档、手删；新建不能选照。结果：删除后剩余额度仍为 0。失败取消：返回列表。说明：没有有效形象且额度为 0 时也不能新建；作品次数不受影响。' },
@@ -33996,16 +34625,16 @@ function images28(E) {
     iCandidateChecking: { s: '点「先离开」', e: '回列表看到检测中，可再点回来继续', w: '第一张形象图正在检测，先预占 1 张额度；这一行没有按钮，也不能点重新生成。', h: '谁何时：原照过检后自动出第一张形象图。显示：检测中，无操作按钮。可操作：先离开或等待。结果：过检即正式计 1 张并展示确认；未通过、超时或不可用释放预占。失败取消：离开保留任务，满 24 小时清理。说明：自动再查一次仍显示检测中；后台推进不弹窗。' },
     iCandidateRedoChecking: { target: confirmLook, s: '点第一张的', e: '确认第一张，删除原照与重做候选', w: '第一张已过检，重做的第二张正在检测；检测期间不能再点重新生成。', h: '谁何时：首张过检后点重新生成。显示：第一张可确认，重做行只显示检测中。可操作：确认第一张或先离开。结果：重做过检后两张都可选；未过、超时或不可用释放预占并回退第一张。失败取消：离开保留，满 24 小时清理。说明：检测中不能重做；后台推进不弹窗。' },
     iCandidateReady: { s: '点「像，使用这张」', e: '只留这张形象，删除原照与未选候选，默认保存 7 天', w: '第一张形象图通过检测，立即请游客确认像不像。', h: '谁何时：形象图过检。显示：通过图、确认与重新生成、当前额度。可操作：确认或重做；也可先离开。结果：确认后创建有效形象并删除原照与未选候选；重做先核同意、原照有效和额度并预占 1 张。失败取消：先离开保留；满 24 小时全删。说明：过检已计 1 张，未确认退出也计。' },
-    iCandidateReadyRedo: { s: '点「像，使用这张」', e: '确认重做后的形象并删除其他候选', w: '重做后的形象图已过检，可选这张确认。', h: '谁何时：重做形象图过检。显示：通过的可选图与重做行无待处理。可操作：确认或继续重做。结果：确认后生成形象并删原照与其他候选。失败取消：先离开保留，满 24 小时清理。说明：重做过检也计 1 张。' },
+    iCandidateReadyRedo: { s: '点「像，使用这张」', e: '确认重做后的形象并删除其他候选', w: '重做后的形象图已过检，可选这张确认。', h: '谁何时：重做形象图过检、待确认。显示：通过的可选图与重做行「最近一次重做：已通过检测，待确认」。可操作：确认或继续重做。结果：确认后生成形象并删原照与其他候选。失败取消：先离开保留，满 24 小时清理。说明：重做过检也计 1 张。' },
     iCandidateTwoReady: { s: '点其中一张的「像，使用这张」', e: '确认所选那张，立即删除另一张和原照', w: '同一张原照的两张形象图都通过检测，任选一张使用。', h: '谁何时：两张候选都过检。显示：两张可选图、各自确认按钮与满额提示。可操作：任选一张确认；满额不能再重做。结果：只留选中形象，原照与另一张立即删除，已计 2 张不补回。失败取消：先离开保留，满 24 小时全删。说明：两张过检都计张。' },
-    iCandidateFail: { s: '点「重新生成」', e: '用同一张原照开始重做，先预占 1 张，显示检测中', w: '第一张形象图未通过内容检测，不占形象图张数。', h: '谁何时：首张形象图未过检（有风险和建议复核都提示未通过）。显示：未通过、重新生成与初次保留的重新上传。可操作：同照重做或重新上传。结果：重做先预占 1 张，未过释放；不扣作品次数。失败取消：可离开，满 24 小时清理。说明：额度用完时不能重做。' },
+    iCandidateFail: { s: '点「重新生成」', e: '用同一张原照开始重做，先预占 1 张，过检后显示「已通过检测，待确认」', w: '第一张形象图未通过内容检测，不占形象图张数。', h: '谁何时：首张形象图未过检（有风险和建议复核都提示未通过）。显示：未通过、重新生成与初次保留的重新上传。可操作：同照重做或重新上传。结果：重做先预占 1 张，未过释放；不扣作品次数。失败取消：可离开，满 24 小时清理。说明：额度用完时不能重做。' },
     iCandidateFailRedo: { s: '点第一张的「像，使用这张」', e: '选回第一张确认，删除原照与重做失败图', w: '首张已过检，重做的第二张未通过；第一张仍可选回。', h: '谁何时：首张过检后重做未过。显示：第一张可确认，重做行未通过。可操作：确认第一张或同照重新生成。结果：选回第一张确认时删原照与其他候选；失败候选不占张。失败取消：限原照未满 24 小时、有效、未确认。说明：第一张可回选；不占张。' },
     iCandidateTimeout: { s: '点「重新上传」', e: '重新确认年龄并选照片上传', w: '首张形象图连续两次检测超时，释放预占、不计张。', h: '谁何时：首张候选连续两次检测无结果。显示：检测未完成与重新上传。可操作：重新上传。结果：释放预占、不计形象图张数、不扣作品次数；新任务重问年龄。失败取消：可离开。说明：自动再查一次期间仍显示检测中。' },
     iCandidateSecondFailBackFirst: { s: '点第一张的「像，使用这张」', e: '选回第一张确认，删除原照与重做候选', w: '首张已过检，重做第二张连续两次超时；仍可选回第一张。', h: '谁何时：首张已过检、重做候选连续两次无结果。显示：第一张可确认、重做行重新上传。可操作：确认第一张或重新上传。结果：确认第一张删原照与其他候选；超时释放预占、不计张。失败取消：限原照未满 24 小时、有效、未确认。说明：重做超时或送检失败都可回选第一张。' },
     iCandidateServiceError: { s: '点「稍后重试」', e: '只重检这张形象图并重新预占 1 张，不重新出图', w: '首张形象图因检测服务连不上下发，释放预占。', h: '谁何时：首张候选送检失败。显示：检测暂时不可用与稍后重试。可操作：稍后重试或先离开。结果：重试先核同意、重新预占 1 张并只重检本图，不重新出图。失败取消：可离开，满 24 小时清理。说明：不接真实检测服务。' },
-    iCandidateServiceErrorRedo: { s: '点「稍后重试」', e: '只重检这张重做图并重新预占，第一张仍可选回', w: '首张已过检，重做的第二张送检失败。', h: '谁何时：首张过检、重做送检失败。显示：第一张可确认，重做行稍后重试。可操作：重试重做图或选回第一张。结果：重试只重检本图并重新预占，不重新出图。失败取消：可离开，满 24 小时清理。说明：重试前核当前同意。' },
+    iCandidateServiceErrorRedo: { s: '点「稍后重试」', e: '只重检这张重做图并重新预占，第一张仍可选回；过检后显示「已通过检测，待确认」', w: '首张已过检，重做的第二张送检失败。', h: '谁何时：首张过检、重做送检失败。显示：第一张可确认，重做行稍后重试。可操作：重试重做图或选回第一张。结果：重试只重检本图并重新预占，不重新出图。失败取消：可离开，满 24 小时清理。说明：重试前核当前同意。' },
     iCandidateQuotaFull: { s: '点「像，使用这张」', e: '确认当前形象成功，另一任务检测不受影响', w: '账号里另一项检测占着额度，使当前已出+预占达到上限。', h: '谁何时：已出与跨任务预占合计达 2 张。显示：满额提示、重做禁用，已通过候选仍可确认。可操作：确认或先离开。结果：额度按账号全局计算，释放后撤掉满额提示并恢复出图按钮。失败取消：可离开；任务各自独立。说明：不排队等额度。' },
-    iCandidateQuotaRestored: { s: '点「不像，重新生成」', e: '重新预占 1 张并显示检测中', w: '另一候选失败、超时或送检失败释放额度后，满额提示撤掉，原本禁用的按钮恢复可点。', h: '谁何时：之前额度满额，其他候选释放预占后回到可用额度。显示：满额提示已撤销，重新生成与确认可点。可操作：重新生成或确认。结果：重新预占据按实时额度计算，已计张数不补回。失败取消：可离开，满 24 小时清理。说明：额度恢复时撤销提示。' },
+    iCandidateQuotaRestored: { s: '点「不像，重新生成」', e: '重新预占 1 张，过检后显示「已通过检测，待确认」', w: '另一候选失败、超时或送检失败释放额度后，满额提示撤掉，原本禁用的按钮恢复可点。', h: '谁何时：之前额度满额，其他候选释放预占后回到可用额度。显示：满额提示已撤销，重新生成与确认可点。可操作：重新生成或确认。结果：重新预占据按实时额度计算，已计张数不补回。失败取消：可离开，满 24 小时清理。说明：额度恢复时撤销提示。' },
     iNewQuotaZero: { s: '点「返回」', e: '回来源，已有形象仍可使用', w: '形象图额度已用完，不能新建。', h: '不触发重签、不收照、不占作品次数。已有形象可用；通过检测的候选仍可确认。删除和重新同意不补回额度。' },
     iPhoto24hExpired: { s: '点「重新上传」', e: '重新确认年龄并选照片上传', w: '上传原照满 24 小时仍未确认，原照和全部候选已清除。', h: '谁何时：上传后满 24 小时未确认。显示：已清除原照和候选、须重新上传。可操作：重新上传或返回。结果：新任务重问年龄；已过检实计的张数不回退，旧候选不能再确认。失败取消：返回列表。说明：重做或过检都不延长原 24 小时。' },
     iNewImagePaused: { s: '点「返回」', e: '回来源，已有形象仍可查看和管理', w: '景区暂停新增生成时不能新建形象。', h: '谁何时：暂停新增期间点新建形象。显示：暂停提示，没有选照入口。可操作：返回。结果：不新建、不新增预占；已受理的检测继续。失败取消：返回。说明：暂停时不能新建或重做形象，已有作品照常看、存、分享。' },
@@ -34029,7 +34658,7 @@ function images28(E) {
     iWithdrawReconsent: { s: '勾选并点「同意」', e: '按原剩余额度继续新建', w: '重新同意不是恢复已删内容。', h: '可用额度和开放状态通过后才显示。暂不同意停在原页，不收照、不检测、不撤回。重新同意不恢复已删、过期或终止的内容，不补形象图额度，不延长失败重试期限。' },
     iSelectImages: { s: '点一个有效形象', e: '选中并把该形象带回拍同款', w: '拍同款选已有形象时，只显示本账号的有效形象和到期日。', h: '谁何时：拍同款选形象时打开。显示：仅有效形象卡片、新建与取消。可操作：选一个、按需新建或取消。结果：选中有效形象后，回到创作页做年龄与监护核验；取消不改原选择。失败取消：选中瞬间失效则留在本页提示重选。说明：待办任务不可选；选择页不代替年龄核验；创作页不可用时留在原页。' },
     iSelectEmpty: { s: '点「新建形象」', e: '开始新建形象，完成后带回拍同款', w: '拍同款选形象时账号没有有效形象，显示空态，可新建或取消。', h: '谁何时：选形象时没有有效形象。显示：空态插图居中完整、新建与取消。可操作：新建或取消。结果：新建确认后把新形象带回拍同款；取消回拍同款不建单。失败取消：空态插图不裁切。说明：不能用未建好的形象；未上传不占额度。' },
-    iSelectInvalid: { s: '点另一个有效形象', e: '提示消失并选中新形象', w: '原来选中的形象到期或被删后回到选择页，提示重新选择有效形象。', h: '谁何时：拍同款选形象时原选形象失效。显示：失效提示与有效形象列表。可操作：重选或取消。结果：重选后清提示并带回新形象；退出这次拍同款才彻底清提示。失败取消：取消回拍同款。说明：创作页提交或重试页也持续提示直到重选或退出；失效形象不能带入重试。' }
+    iSelectInvalid: { s: '点另一个有效形象', e: '提示消失并选中新形象', w: '原来选中的形象到期、被删或因违规停用后回到选择页，提示重新选择有效形象。', h: '谁何时：拍同款选形象时原选形象失效。显示：失效提示与有效形象列表。可操作：重选或取消。结果：重选后清提示并带回新形象；退出这次拍同款才彻底清提示。失败取消：取消回拍同款。说明：创作页提交或重试页也持续提示直到重选或退出；失效或违规形象不能带入重试。' }
   };
 
   function focusFor(key, a, i) {
@@ -34334,12 +34963,12 @@ function works28(E) {
   };
 
   var PRESET_WORKS = [
-    { id: 'w1', day: 'today', title: { zh: '石林传说', en: 'Legend of the Stone Forest' }, scene: 'ridge', status: 'playable', category: '经典短剧' },
-    { id: 'w2', day: 'today', title: { zh: '镜湖奇遇', en: 'Adventure at Mirror Lake' }, scene: 'mirror', status: 'playable', category: '亲子奇遇' },
-    { id: 'w3', day: 'today', title: { zh: '墨石旧梦', en: 'Old Dreams of Moshi' }, scene: 'lake', status: 'expired' },
-    { id: 'w4', day: 'today', title: { zh: '山风来信', en: 'Letter on the Mountain Wind' }, scene: 'ridge', status: 'removed' },
-    { id: 'w5', day: 'yesterday', title: { zh: '昨日的光', en: 'Yesterday’s Light' }, scene: 'view', status: 'playable', category: '亲子奇遇' },
-    { id: 'w6', day: 'yesterday', title: { zh: '夜灯', en: 'Night Lantern' }, scene: 'mirror', status: 'playable', category: '亲子奇遇', acceptedNote: { zh: '12月19日提交 · 12月20日完成', en: 'Submitted Dec 19 · Completed Dec 20' } }
+    { id: 'w1', title: { zh: '石林传说', en: 'Legend of the Stone Forest' }, scene: 'ridge', status: 'playable', category: '经典短剧' },
+    { id: 'w2', title: { zh: '镜湖奇遇', en: 'Adventure at Mirror Lake' }, scene: 'mirror', status: 'playable', category: '亲子奇遇' },
+    { id: 'w3', title: { zh: '墨石旧梦', en: 'Old Dreams of Moshi' }, scene: 'lake', status: 'expired' },
+    { id: 'w4', title: { zh: '山风来信', en: 'Letter on the Mountain Wind' }, scene: 'ridge', status: 'removed' },
+    { id: 'w5', title: { zh: '昨日的光', en: 'Yesterday’s Light' }, scene: 'view', status: 'playable', category: '亲子奇遇' },
+    { id: 'w6', title: { zh: '夜灯', en: 'Night Lantern' }, scene: 'mirror', status: 'playable', category: '亲子奇遇' }
   ];
 
   var COPY_TABLE = {
@@ -34591,14 +35220,12 @@ function works28(E) {
     return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate());
   }
   function fillDay(w, now) {
-    if (!w || w.day) return false;
+    if (!w) return false;
     if (!(w.status === 'playable' || w.status === 'expired' || w.status === 'removed')) return false;
     var at = typeof w.firstAcceptedAt === 'number' ? w.firstAcceptedAt : (typeof w.acceptedAt === 'number' ? w.acceptedAt : null);
     if (at == null) return false;
-    var base = typeof now === 'number' ? now : nowMs();
     var k = dateKey(at);
-    if (k === dateKey(base)) { w.day = 'today'; return true; }
-    if (k === dateKey(base - DAY)) { w.day = 'yesterday'; return true; }
+    if (w.day !== k) { w.day = k; return true; }
     return false;
   }
   
@@ -34664,6 +35291,13 @@ function works28(E) {
       if (setMissing(w, 'expiresAt', expiresAt)) changed = true;
       if (setMissing(w, 'removedAt', removedAt != null ? removedAt : now)) changed = true;
       if (setMissing(w, 'clearDeadline', clearDeadline != null ? clearDeadline : (w.removedAt || now) + 7 * DAY)) changed = true;
+    }
+    if (w.id === 'w6' && typeof w.firstAcceptedAt === 'number' && typeof w.playableAt === 'number') {
+      var dz = function (ms) { var d = new Date(ms); return (d.getMonth() + 1) + '月' + d.getDate() + '日'; };
+      var mons = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+      var de = function (ms) { var d = new Date(ms); return mons[d.getMonth()] + ' ' + d.getDate(); };
+      w.acceptedNote = { zh: dz(w.firstAcceptedAt) + '提交 · ' + dz(w.playableAt) + '完成', en: 'Submitted ' + de(w.firstAcceptedAt) + ' · Completed ' + de(w.playableAt) };
+      changed = true;
     }
     return changed;
   }
@@ -34773,16 +35407,11 @@ function works28(E) {
     return rec;
   }
   function validLook(im, now) {
-    return im && im.status === 'valid' && typeof im.expiresAt === 'number' && im.expiresAt > now;
+    return m28LookStateRecord(im, now) === 'ok';
   }
   function imageValid(a, work) {
     if (!work || !work.imageId) return null;
-    if (!a || !Array.isArray(a.images)) return false;
-    for (var i = 0; i < a.images.length; i++) {
-      var im = a.images[i];
-      if (im && im.id === work.imageId && validLook(im, nowMs())) return true;
-    }
-    return false;
+    return m28LookState(a, work.imageId, nowMs()) === 'ok';
   }
   function imageInvalid(a, work) {
     if (!work || !work.imageId) return true;
@@ -34922,34 +35551,10 @@ function works28(E) {
     return until != null && now >= until;
   }
   function retryState(a, work, now) {
-    var out = { eligible: false, blocked: [], hints: [] };
-    if (!work) return out;
-    var isFailed = work.status === 'failed';
-    var isViolation = work.status === 'stopped' && work.stopReason === 'imageViolation';
-    if (!isFailed && !isViolation) return out;
-    if (retryOver(work, now)) {
-      out.blocked.push('deadline');
-      out.hints.push(T('已超过重试期限，不能再重试', 'The retry window has ended.'));
-    }
-    if (isFailed && work.offShelf) {
-      out.blocked.push('offshelf');
-      out.hints.push(work.kind === 'story' ? T('故事已下架，无法重试', 'The story is off shelf. Retry is unavailable.') : T('模板已下架，暂时无法重试', 'The template is off shelf. Retry is unavailable.'));
-    }
     var d = dev();
-    if (d && d.generationPaused === true) {
-      out.blocked.push('paused');
-      out.hints.push(T('暂停新增生成期间不能重试', 'Retry is unavailable while new generation is paused.'));
-    }
-    var cr = creditsOf(a);
-    if (cr && typeof work.cost === 'number' && typeof cr.available === 'number' && cr.available < work.cost) {
-      out.blocked.push('balance');
-      out.hints.push(T('本次需 ' + work.cost + ' 次，当前可用 ' + cr.available + ' 次，次数不足', 'This retry needs ' + work.cost + ' and only ' + cr.available + ' are available.'));
-    }
-    if (isViolation) {
-      out.hints.push(T('需要换一个有效形象后重试', 'Choose a valid image to retry.'));
-    }
-    out.eligible = out.blocked.length === 0;
-    return out;
+    var fullQ = E.images && typeof E.images.full === 'function' ? !!E.images.full(a) : false;
+    var pending = E.images && typeof E.images.pendingLook === 'function' ? !!E.images.pendingLook(a) : false;
+    return m28RetryDecision(a, work, now, !!(d && d.generationPaused === true), fullQ, pending, T);
   }
   function retryPayload(a, work) {
     var payload = { view: 'create', mode: 'retry', workId: work.id, templateId: work.templateId };
@@ -35053,7 +35658,7 @@ function works28(E) {
     '点「石林传说」查看作品详情',
     '进入石林传说详情，可播放、保存、分享或删除',
     '当前账号的「我的作品」一起展示 6 部作品，不按类型筛选。只有本人可见。',
-    '从创作进入我的作品；列表混排、不分区，点任一行看详情。保存、分享、删除都在详情里。六部作品均为示例。《墨石旧梦》列在游记「今天」但已到期；《山风来信》未到原到期日但已下架。所有作品都按同一套到期、下架和清理规则处理。演示数据离开后还原，创作页未接通时不会伪造受理或进度。');
+    '从创作进入我的作品；列表混排、不分区，点任一行看详情。保存、分享、删除都在详情里。六部作品均为示例，作品按首次受理日进入对应游记日期页签；《墨石旧梦》按首次受理日归入其日期并显示「已到期，无法播放」；《山风来信》尚未到原到期日但已下架；《夜灯》按首次提交日归属，并显示实际提交与完成日期。所有作品都按同一套到期、下架和清理规则处理。演示数据离开后还原，创作页未接通时不会伪造受理或进度。');
   D('wWorksEmpty', G_LIST, '我的作品空态',
     '点左上角返回',
     '离开我的作品，回到来路',
@@ -35161,12 +35766,12 @@ function works28(E) {
     '页面已显示制作中即按已开工处理（与普通撤回相反）；不显示照片或素材，不交付；重新同意不恢复、不延长；这次占用直接结算结束，不退次数。');
   D('wWorkStoppedViolationQueued', G_FAIL, '形象违规停做：排队未开工全退',
     '点「重试」换一个有效形象后重试',
-    '若创作页已接入则打开重试；未接入时只在手机外提示',
+    '打开重新生成页；原违规形象不再列为可选，须新建合规有效形象后重试',
     '作品所用形象违规且仍在排队未开工：立即停做、不出片，全额退本次占用，7 天内可换合规有效形象重试。',
     '停做后迟到结果不改结算；须换有效形象按首次用量从原记录重试，不恢复旧任务，不连带其他作品。这是后台处置后的状态，游客端只展示状态和重试入口。');
   D('wWorkStoppedViolationStarted', G_FAIL, '形象违规停做：已开工不退',
     '点「重试」换一个有效形象后重试',
-    '若创作页已接入则打开重试；未接入时只在手机外提示',
+    '打开重新生成页；原违规形象不再列为可选，须新建合规有效形象后重试',
     '作品所用形象违规且已开工：立即停做、不交付，本次占用不退；7 天内可换合规有效形象按首次用量重试。',
     '停做后迟到结果不改结算；其他使用正常形象的作品不受影响。这是后台处置后的状态说明。');
   D('wWorkStoppedViolationExpired', G_FAIL, '形象违规停做满 7 天（保留行）',
@@ -35178,12 +35783,12 @@ function works28(E) {
     '点「清除记录」',
     '打开确认弹窗，确认后移除这条到期记录',
     '成片到期后显示「已到期，无法播放」，不能播放、保存或分享；到期说明自成片到期起再留 7 天。',
-    '到期说明可提前清除，满 7 天后自动移除；晚打开不顺延，不延长可播期，清除后不恢复。我的游记同步显示同一文字，并在清除或满 7 天后移除此项、不留空位；清除不退次。新增示例的首次提交日超出游记「今天/昨天」两日范围，不写游记日期；预置《墨石旧梦》原有日期分组是今天但已到期，这个日期冲突不改原日期，只在这里简注。');
+    '到期说明可提前清除，满 7 天后自动移除；晚打开不顺延，不延长可播期，清除后不恢复。我的游记同步显示同一文字，并在清除或满 7 天后移除此项、不留空位；清除不退次。作品按首次受理日进入对应游记日期页签；《墨石旧梦》按首次受理日归入其日期并显示「已到期，无法播放」。');
   D('wWorkRemoved', G_DEL, '抽查下架说明',
     '点「清除记录」',
     '打开确认弹窗，确认后移除这条下架记录',
     '已交付成片被抽查下架后显示「作品已下架，无法播放」，不能播放、保存或分享，次数不退。',
-    '下架说明从下架时起显示 7 天，可提前清除，满 7 天后自动移除；跨过原到期仍显示下架原因，不改提示、不重算、不延长。说明清除后仍禁播禁存禁分享、不退次，留行不等于保留文件；我的游记同步。预置《山风来信》尚未到原到期日但已下架，仍保留在游记「今天」；新增示例的首次提交日超出两日范围，不写游记日期。');
+    '下架说明从下架时起显示 7 天，可提前清除，满 7 天后自动移除；跨过原到期仍显示下架原因，不改提示、不重算、不延长。说明清除后仍禁播禁存禁分享、不退次，留行不等于保留文件；我的游记同步。《山风来信》尚未到原到期日但已下架，按首次受理日进入对应游记日期页签；其他作品也按各自首次受理日进入对应日期页签。');
   D('wWorkRemovedAfterExpiry', G_DEL, '下架跨过原到期日',
     '点「清除记录」',
     '打开确认弹窗，确认后移除这条下架记录',
@@ -35211,7 +35816,7 @@ function works28(E) {
     '暂停期间不能新建或重做形象、生成新作品或重试失败作品，也不新增占用；已受理任务继续，已有作品按原规则查看、保存、分享。离开这个演示后恢复。');
   D('wWorkRetryImageInvalid', G_FAIL, '重试提示：原形象失效',
     '点「重试」由创作页重新选择有效形象',
-    '若创作页已接入则打开重试页并提示重新选择；未接入时只在手机外提示',
+    '打开重试页；失效原形象不再列为可选，可换选其他有效形象或新建形象',
     '原形象已到期、被删除或失效时提示重新选择，不把失效形象带入重试页。',
     '形象按推进后的演示时间判断是否到期；到期或失效形象不能带入重试页或用于提交重试，须提示游客重新选择。重试页的形象提示、次数不足提示与领取结果分行由创作页承接，本页只给当前作品提示。');
   D('wWorkWithdrawRefused', G_EDGE, '撤单被拒，继续制作',
@@ -35336,8 +35941,8 @@ function works28(E) {
     '撤回同意后删除未到期成片失败时，不提前移行，保留原行并提示重试；同时立即停止播放、保存和分享。',
     '未删除成功不提前移行，也不新增退次；保留原行但已不可播、不可存、不可分享，游记里也不能播放；重试删除成功后移除并同步我的游记。不动相册与已外发副本。');
   D('wWorkFailedAfterConsent', G_REVOKE, '撤回同意：旧失败记录保留可重试',
-    '点「重试」由创作页重新选择形象',
-    '若创作页已接入则打开重试页；未接入时只在手机外提示',
+    '点「重试」后重新同意并新建形象',
+    '打开重新生成页；未重新同意并建好新形象前不可提交，仍在原 7 天期限内按首次版本和用量重试',
     '已退次的失败记录在撤回同意后保留、不重复退；重新同意并建好新形象后，仍在原 7 天期限内可按原记录重试。',
     '重签不延长原期限、不恢复已删除形象或因撤回同意终止的作品；重试仍按首次版本和首次用量，由创作页唯一裁定受理。旧失败信息不显示时间线，只显示本次状态。');
   D('wRevokeMixed', G_REVOKE, '撤回同意后的混合结果',
@@ -35348,6 +35953,13 @@ function works28(E) {
 
   var META = {};
   for (var di = 0; di < SCENE_DEFS.length; di++) META[SCENE_DEFS[di].key] = SCENE_DEFS[di];
+  META.wClearConfirm = {
+    key: 'wClearConfirm',
+    step: '点「确认清除」',
+    expect: '该说明记录从「我的作品」列表与当前详情移除，其他作品与游记足迹不变',
+    why: '当前是已到期或已下架作品的说明记录，清除说明不等于删除手机相册或已外发的视频，也不恢复播放或重退次数。',
+    help: '取消或关闭弹窗回到该作品详情且不改记录；清除后不再显示也不恢复，下架记录仍不能播放、保存或分享，本次次数不退，不重新计算到期时间。'
+  };
 
    
   function statusBrief(w, now) {
@@ -35462,7 +36074,8 @@ function works28(E) {
     }
     if (st === 'queued' || st === 'making') {
       if (typeof w.cost === 'number') add(T('首次用量', 'First cost'), T(w.cost + ' 次', String(w.cost)));
-      if (typeof w.firstAcceptedAt === 'number') add(T('受理时间', 'Accepted'), fmtTime(w.firstAcceptedAt));
+      if (typeof w.acceptedAt === 'number' || typeof w.firstAcceptedAt === 'number') add(T('本次受理', 'Accepted'), fmtTime(w.acceptedAt || w.firstAcceptedAt));
+      if ((Number(w.attemptNo) || 1) > 1 && typeof w.firstAcceptedAt === 'number' && w.firstAcceptedAt !== (w.acceptedAt || w.firstAcceptedAt)) add(T('首次受理', 'First accepted'), fmtTime(w.firstAcceptedAt));
       return { rows: rows, remind: '' };
     }
     if (st === 'failed') {
@@ -35553,28 +36166,7 @@ function works28(E) {
     };
     rs.reason = Visit23.workFailure(w, T);
     rs.full = E.images.full(a);
-    var review = rs.eligible && rs.failKind === 'content' ? T('新成片仍须检测。', ' The new video will be reviewed again.') : '';
-    if (imageInvalid(a, w)) {
-      if (rs.full && !a.images.some(function (im) { return validLook(im, now); })) {
-        var pending = E.images.pendingLook(a);
-        rs.needsLook = T('原形象已失效，重试需要有效形象。', 'The original look is invalid. A valid look is required to retry.');
-        rs.next = pending
-          ? T('形象图额度已满。请先返回创作首页，在「我的形象」确认已过检的图。', 'Look quota full. Go back to My Images and confirm the checked image first.')
-          : T('形象图额度已满，暂无可用形象，暂不能重新生成。', 'Look quota full. No look available. You cannot regenerate now.');
-        rs.hints.push(rs.needsLook, rs.next + (rs.eligible && !pending ? T('可点左上角返回。', ' Tap Back to leave.') : '') + review);
-        return rs;
-      }
-      rs.hints.push(T('原来选的形象已失效，请重新选择', 'The selected image is no longer valid. Please choose again.'));
-    }
-    if (rs.eligible) {
-      if (rs.full) {
-        rs.hints.push(T('形象图额度已满。点「重试」可选择有效形象。', 'Look quota full. Tap Retry to choose a valid look.') + review);
-      } else if (rs.failKind === 'photo') {
-        rs.hints.push(T('点「重试」可改选其他有效形象。用新照片须先建好形象。', 'Tap Retry to choose another valid look. To use a new photo, create a look first.'));
-      } else {
-        rs.hints.push(T('点「重试」重新生成，原形象有效就能继续用。', 'Tap Retry to try again. You can reuse a valid look.') + review);
-      }
-    }
+    rs.needsLook = !!(rs.full && rs.eligible && rs.look !== 'ok' && !(a.images && a.images.some(function (im) { return m28LookStateRecord(im, now) === 'ok'; })));
     return rs;
   }
   function detailStatusHtml(w, a, sw, now, rs) {
@@ -35892,6 +36484,7 @@ function works28(E) {
     var w = sw.view === 'work' ? findWork(a, sw.workId) : null;
     if (sw.sceneKey && META[sw.sceneKey] && (!w || (sw.sceneStatus === w.status && sw.sceneAttempt === attemptIdOf(w) && sw.sceneStarted === backendStarted(w)))) return sw.sceneKey;
     if (sw.modal && modalAllowed(w, sw.modal, now)) {
+      if (sw.modal === 'deleteConfirm' && w && w.status !== 'playable') return 'wClearConfirm';
       var mk = modalKey(sw.modal, sw.shareTarget);
       if (mk) return mk;
     }
@@ -35901,7 +36494,7 @@ function works28(E) {
   }
   function focusFor(key, a, sw, w, now) {
     if (key === 'wWorkRetryExpired') return '.m28 [data-m28="w28-expired-list"]';
-    if (key === 'wDeleteConfirm') return '.m28 [data-m28="w28-confirm-delete"]';
+    if (key === 'wDeleteConfirm' || key === 'wClearConfirm') return '.m28 [data-m28="w28-confirm-delete"]';
     if (key === 'wDeleteFail' || key === 'wWithdrawDeleteFail') return '.m28 [data-m28="w28-retry-delete"]';
     if (key === 'wSaveSheet') return '.m28 [data-m28="w28-save-version"][data-w28-value="watermark"]';
     if (key === 'wShareSheet') return '.m28 [data-m28="w28-share-version"][data-w28-value="watermark"]';
@@ -36054,6 +36647,14 @@ function works28(E) {
     sw.sceneAttempt = attemptIdOf(row);
     sw.sceneStarted = backendStarted(row);
   }
+  function prepareWithdrawalFixtures(a) {
+    if (!a) return;
+    var fv = (dev() && dev().faceVersion) || 1;
+    if (!a.consent || typeof a.consent !== 'object') a.consent = { version: fv, agreed: true, agreedAt: null };
+    else { a.consent.version = fv; a.consent.agreed = true; }
+    if (!Array.isArray(a.images) || !a.images.length) a.images = [{ id: 'i-pre', name: '我的形象', child: false, isChild: false, status: 'valid', days: 7 }];
+    if (!Array.isArray(a.photoTasks) || !a.photoTasks.length) a.photoTasks = [{ id: 'pt-pre', accountId: a.id, status: 'checking', candidates: [] }];
+  }
   function prepareScene(key) {
     stopPlayback();
     var a = acct();
@@ -36129,21 +36730,24 @@ function works28(E) {
         startListScene(a, listClr, key, T('记录已清除', 'Cleared')); return;
       }
       case 'wWorksAfterConsentDelete': {
-        
-        var listCd = base.filter(function (x) { return x.id === 'w3'; });
-        startListScene(a, listCd, key, T('已删除未到期成片', 'Deleted')); return;
+        prepareWithdrawalFixtures(a);
+        setWorks(a, base);
+        revoke();
+        startListScene(a, a.works.slice(), key, T('已删除未到期成片', 'Deleted')); return;
       }
       case 'wRevokeMixed': {
-        var mixed = base.filter(function (x) { return x.id === 'w3'; });
-        var mw1 = demoWithdrawn({ id: 'w28-rev-withdrawn', terminationReason: 'consent', withdrawReason: 'consent', title: { zh: '镜湖倒影', en: 'Mirror Reflection' } });
-        var mw2 = demoStopped({ id: 'w28-rev-stopped', stopReason: 'consent', stopReasonText: 'consent', title: { zh: '昨日的光', en: 'Yesterday’s Light' } });
-        var mw3 = demoFailed({ id: 'w28-rev-failed', storyId: 'w6', storyVersion: 1, imageId: 'gone-image', title: { zh: '夜灯', en: 'Night Lantern' } });
+        prepareWithdrawalFixtures(a);
+        var mixed = base.slice();
+        var mw1 = demoActive('w28-rev-withdrawn', 'queued', { title: { zh: '镜湖倒影', en: 'Mirror Reflection' }, cost: 1, imageId: 'i1' });
+        var mw2 = demoActive('w28-rev-stopped', 'making', { title: { zh: '昨日的光', en: 'Yesterday’s Light' }, cost: 1, imageId: 'i1', backendStarted: true, started: true, shownMaking: true });
+        var mw3 = demoFailed({ id: 'w28-rev-failed', storyId: 'w6', storyVersion: 1, imageId: 'i1', title: { zh: '夜灯', en: 'Night Lantern' } });
         mixed.push(mw1, mw2, mw3);
         setWorks(a, mixed);
-        fixtureHold(a, mw1, 'refunded');
-        fixtureHold(a, mw2, 'settled');
+        fixtureHold(a, mw1, 'held');
+        fixtureHold(a, mw2, 'held');
         fixtureHold(a, mw3, 'refunded');
-        var swm = W(); swm.view = 'works'; swm.workId = null; swm.fromList = false; swm.modal = null; swm.playState = 'idle'; swm.progress = 0; swm.toast = T('已撤回人脸信息授权', 'Consent withdrawn'); swm.sceneKey = key; return;
+        revoke();
+        startListScene(a, a.works.slice(), key, T('已撤回人脸信息授权', 'Consent withdrawn')); return;
       }
       case 'wWorkPlayable': {
         var swp = W(); setWorks(a, base); swp.view = 'work'; swp.workId = 'w1'; swp.fromList = true; swp.sceneKey = key; swp.modal = null; swp.playState = 'idle'; swp.progress = 0; return;
@@ -36199,8 +36803,7 @@ function works28(E) {
       case 'wRetryUnlinked':
       case 'wWorkRetryBlockedPaused':
       case 'wWorkRetryBlockedBalance':
-      case 'wWorkRetryImageInvalid':
-      case 'wWorkFailedAfterConsent': {
+      case 'wWorkRetryImageInvalid': {
         var fw = demoFailed({});
         fixtureHold(a, fw, 'refunded');
         if (key === 'wWorkFailedPhoto') { fw.failKind = 'photo'; fw.failReason = {zh: '示例照片中的人脸不够清晰。', en: 'The face in the sample photo is too blurry.'}; }
@@ -36210,9 +36813,16 @@ function works28(E) {
         if (key === 'wWorkRetryBlockedPaused') { if (d) d.generationPaused = true; }
         if (key === 'wWorkRetryBlockedBalance') ensureCreditsForFixture(a).available = fw.cost - 1;
         if (key === 'wWorkRetryImageInvalid') { fw.imageId = 'gone-image'; }
-        if (key === 'wWorkFailedAfterConsent') { fw.imageId = 'gone-image'; }
         setWorks(a, base.concat([fw]));
         var swf = W(); swf.view = 'work'; swf.workId = fw.id; swf.fromList = true; swf.sceneKey = key; swf.modal = null; swf.playState = 'idle'; swf.progress = 0; return;
+      }
+      case 'wWorkFailedAfterConsent': {
+        prepareWithdrawalFixtures(a);
+        var cwFail = demoFailed({ id: 'w28-failed-consent', cost: 2, imageId: 'i1' });
+        setWorks(a, base.concat([cwFail]));
+        fixtureHold(a, cwFail, 'refunded');
+        revoke();
+        var swf2 = W(); swf2.view = 'work'; swf2.workId = cwFail.id; swf2.fromList = true; swf2.sceneKey = key; swf2.modal = null; swf2.playState = 'idle'; swf2.progress = 0; return;
       }
       case 'wWorkWithdrawn': {
         var wdw = demoWithdrawn({});
@@ -36221,15 +36831,19 @@ function works28(E) {
         var sww = W(); sww.view = 'work'; sww.workId = wdw.id; sww.fromList = true; sww.sceneKey = key; sww.modal = null; sww.playState = 'idle'; sww.progress = 0; return;
       }
       case 'wWorkWithdrawnConsentQueued': {
-        var wcw = demoWithdrawn({ id: 'w28-consent-queued', terminationReason: 'consent', withdrawReason: 'consent' });
+        prepareWithdrawalFixtures(a);
+        var wcw = demoActive('w28-consent-queued', 'queued', { cost: 1, imageId: 'i1' });
         setWorks(a, base.concat([wcw]));
-        fixtureHold(a, wcw, 'refunded');
+        fixtureHold(a, wcw, 'held');
+        revoke();
         var swc = W(); swc.view = 'work'; swc.workId = wcw.id; swc.fromList = true; swc.sceneKey = key; swc.modal = null; swc.playState = 'idle'; swc.progress = 0; return;
       }
       case 'wWorkStoppedConsent': {
-        var scw = demoStopped({ id: 'w28-stopped-consent', stopReason: 'consent' });
+        prepareWithdrawalFixtures(a);
+        var scw = demoActive('w28-stopped-consent', 'making', { cost: 1, imageId: 'i1', backendStarted: true, started: true, shownMaking: true });
         setWorks(a, base.concat([scw]));
-        fixtureHold(a, scw, 'settled');
+        fixtureHold(a, scw, 'held');
+        revoke();
         var sws = W(); sws.view = 'work'; sws.workId = scw.id; sws.fromList = true; sws.sceneKey = key; sws.modal = null; sws.playState = 'idle'; sws.progress = 0; return;
       }
       case 'wWorkStoppedViolationStarted':
@@ -36240,6 +36854,7 @@ function works28(E) {
           stoppedAt: nowMs() - (key === 'wWorkStoppedViolationExpired' ? 8 * DAY : HOUR)
         });
         setWorks(a, base.concat([svw]));
+        m28MarkImageViolation(a, svw.imageId);
         fixtureHold(a, svw, key === 'wWorkStoppedViolationQueued' ? 'refunded' : 'settled');
         var swv = W(); swv.view = 'work'; swv.workId = svw.id; swv.fromList = true; swv.sceneKey = key; swv.modal = null; swv.playState = 'idle'; swv.progress = 0; return;
       }
@@ -36794,6 +37409,18 @@ function works28(E) {
     var key = computeKey(a, sw, now);
     var meta = META[key] || META['wWorks'];
     var w = (sw.view === 'work') ? findWork(a, sw.workId) : null;
+    if (key === 'wClearConfirm' && w) {
+      var clearKind = w.status === 'expired' ? '到期' : '下架';
+      var clearBtn = w.status === 'playable' ? '确认删除' : '确认清除';
+      meta = Object.assign({}, meta, {
+        key: 'wClearConfirm',
+        screenName: '清除' + clearKind + '记录确认',
+        step: '点「' + clearBtn + '」',
+        expect: w.status === 'expired' ? '该到期说明记录从「我的作品」列表与当前详情移除；其他作品和游记足迹不变，清除后不恢复' : '该下架说明记录从「我的作品」列表与当前详情移除；该作品仍不能播放、保存或分享，不退次，也不重算到期',
+        why: w.status === 'expired' ? '当前是已到期成片的到期说明记录，清除说明不等于删除已保存到手机或已外发的视频，也不退次。' : '当前是已下架成片的说明记录，清除说明不等于删除手机相册或已外发的视频，也不恢复播放或重新计算到期。',
+        help: '取消或关闭弹窗回到该作品详情且不改记录；清除后不再显示也不恢复。' + (w.status === 'expired' ? '到期说明清除后不提供恢复入口。' : '下架说明清除后仍不能播放、保存或分享，本次次数不退。')
+      });
+    }
     clearTimeout(expiryTimer);
     if (nextFailureExpiry != null && (sw.view === 'works' || (w && w.status === 'failed'))) {
       expiryTimer = setTimeout(function () {
@@ -36850,6 +37477,7 @@ function works28(E) {
       retryAdvice: advice,
       html: html,
       key: key,
+      screenName: meta.screenName || '',
       focus: focus,
       step: meta.step || '',
       expect: meta.expect || '',
@@ -36861,11 +37489,18 @@ function works28(E) {
     stopPlayback();
     var a = acct();
     var result = { withdrawn: [], stopped: [], deleted: [], failedDeletes: [], refunded: 0 };
-    if (!a || !Array.isArray(a.works)) return result;
+    if (!a) return result;
     var sw = W();
     var ax = aux();
     tick();
     var now = nowMs();
+    if (a.consent) {
+      if (a.consent.agreed) { a.consent.agreed = false; a.consent.agreedAt = null; a.consent.revokedAt = now; }
+      else if (a.consent.agreedAt != null) { a.consent.agreedAt = null; }
+    }
+    if (Array.isArray(a.images)) a.images = [];
+    if (Array.isArray(a.photoTasks)) a.photoTasks = [];
+    if (!Array.isArray(a.works)) { safeRefresh(); return result; }
     var actions = (typeof window !== 'undefined' && window && window.Moshi28Actions) ? window.Moshi28Actions : null;
     var ids = [];
     for (var i = 0; i < a.works.length; i++) if (a.works[i]) ids.push(a.works[i].id);
@@ -37907,6 +38542,7 @@ function m28OnImageUsed(imageId, workId, acceptedAt) {
   if (!img.lastUsedAt || acceptedAt > img.lastUsedAt) {
     img.lastUsedAt = acceptedAt;
     img.expiresAt = img.lastUsedAt + img.days * M28_DAY;
+    img.termReset = false;
   }
   m28BumpRealEpoch();
   return true;
@@ -37934,6 +38570,109 @@ function m28ControllerE(ctx) {
 }
 
  
+  function m28LookStateRecord(im, now) {
+    if (!im || im.status !== 'valid') return 'missing';
+    if (typeof im.expiresAt !== 'number' || !isFinite(im.expiresAt)) return 'missing';
+    if (typeof now !== 'number' || !isFinite(now)) return 'missing';
+    if (im.violation === true) return 'violation';
+    if (now >= im.expiresAt) return 'expired';
+    return 'ok';
+  }
+  function m28LookState(a, ref, now) {
+    var id = typeof ref === 'string' ? ref : (ref && ref.id);
+    if (!id) return 'missing';
+    var arr = (a && Array.isArray(a.images)) ? a.images : [];
+    for (var j = 0; j < arr.length; j++) if (arr[j] && arr[j].id === id) return m28LookStateRecord(arr[j], now);
+    return 'missing';
+  }
+  function m28MarkImageViolation(a, imageId) {
+    if (!a || typeof imageId !== 'string') return false;
+    var arr = Array.isArray(a.images) ? a.images : [];
+    for (var j = 0; j < arr.length; j++) if (arr[j] && arr[j].id === imageId) { arr[j].violation = true; return true; }
+    return false;
+  }
+  function m28RetryUntilOf(work) {
+    if (typeof work.retryDeadline === 'number') return work.retryDeadline;
+    var at = work.status === 'failed' ? work.failAt : (work.status === 'stopped' && work.stopReason === 'imageViolation' ? work.stoppedAt : null);
+    return typeof at === 'number' ? at + 7 * 86400000 : null;
+  }
+  function m28RetryDecision(a, work, now, paused, full, pending, tr) {
+    var T = typeof tr === 'function' ? tr : function (zh, en) { return zh; };
+    var out = { eligible: false, blocked: [], look: 'ok', hints: [] };
+    if (!work) return out;
+    var isFailed = work.status === 'failed';
+    var isViolation = work.status === 'stopped' && work.stopReason === 'imageViolation';
+    if (!isFailed && !isViolation) return out;
+    var look = m28LookState(a, work.imageId, now);
+    if (isViolation) look = 'violation';
+    out.look = look;
+    var until = m28RetryUntilOf(work);
+    if (until != null && now >= until) {
+      out.blocked.push('deadline');
+      out.hints.push(T('已超过重试期限，不能再重试', 'The retry window has ended.'));
+      return out;
+    }
+    if (paused) {
+      out.blocked.push('paused');
+      out.hints.push(T('暂停新增生成期间不能重试', 'Retry is unavailable while new generation is paused.'));
+    }
+    if (isFailed && work.offShelf) {
+      out.blocked.push('offshelf');
+      out.hints.push(work.kind === 'story' ? T('故事已下架，无法重试', 'The story is off shelf. Retry is unavailable.') : T('模板已下架，暂时无法重试', 'The template is off shelf. Retry is unavailable.'));
+    }
+    if (out.blocked.length) return out;
+    var cr = (a && a.credits && typeof a.credits === 'object') ? a.credits : null;
+    if (cr && typeof work.cost === 'number' && typeof cr.available === 'number' && cr.available < work.cost) {
+      out.blocked.push('balance');
+      out.hints.push(T('本次需 ' + work.cost + ' 次，当前可用 ' + cr.available + ' 次，次数不足', 'This retry needs ' + work.cost + ' and only ' + cr.available + ' are available.'));
+      return out;
+    }
+    var consentOk = !!(a && a.consent && a.consent.agreed === true);
+    var imgs = (a && Array.isArray(a.images)) ? a.images : [];
+    var hasOther = false;
+    for (var i = 0; i < imgs.length; i++) if (imgs[i] && m28LookStateRecord(imgs[i], now) === 'ok') { hasOther = true; break; }
+    var canNew = !paused && !full;
+    var review = (isFailed && work.failKind === 'content') ? T('新成片仍须检测。', ' The new video will be reviewed again.') : '';
+    if (!consentOk) {
+      if (full && !pending) out.hints.push(T('已撤回人脸信息同意；形象图额度已满，暂无可用形象，暂不能重新生成。', 'Consent withdrawn; look quota is full and no look is available, so you cannot regenerate now.'));
+      else if (full && pending) out.hints.push(T('已撤回人脸信息同意，请先返回「我的形象」确认已通过检测的图。', 'Consent withdrawn. Go back to My Images and confirm the checked image first.'));
+      else out.hints.push(T('已撤回人脸信息同意，请重新同意并新建形象后重试；原 7 天期限不延长。', 'Consent was withdrawn. Agree again and create a new look to retry; the original 7-day period is not extended.'));
+      out.eligible = true;
+      return out;
+    }
+    if (look === 'violation') {
+      out.hints.push(T('原形象因违规已失效，请重新选择合规有效形象', 'The previous look was disabled for a content violation. Choose a compliant valid look again.'));
+      if (hasOther && canNew) out.hints.push(T('请换选其他合规有效形象或新建形象', 'Choose another compliant valid look or create a new one.'));
+      else if (hasOther) out.hints.push(T('请换选其他合规有效形象后重试', 'Choose another compliant valid look to retry.'));
+      else if (canNew) out.hints.push(T('请新建形象后重试', 'Create a new look before retrying.'));
+      else if (pending) out.hints.push(T('形象图额度已满，请先返回「我的形象」确认已通过检测的图。', 'Look quota is full. Go back to My Images and confirm the checked image first.'));
+      else out.hints.push(T('形象图额度已满，暂无可用形象，暂不能重新生成。', 'Look quota is full. No look is available. You cannot regenerate now.'));
+      out.eligible = true;
+      return out;
+    }
+    if (look !== 'ok') {
+      out.hints.push(T('原来选的形象已失效，请重新选择', 'The selected look is no longer valid. Please choose again.'));
+      if (hasOther && canNew) out.hints.push(T('请换选其他有效形象或新建形象', 'Choose another valid look or create a new one.'));
+      else if (hasOther) out.hints.push(T('请换选其他有效形象后重试', 'Choose another valid look to retry.'));
+      else if (canNew) out.hints.push(T('请新建形象后重试', 'Create a new look before retrying.'));
+      else if (pending) out.hints.push(T('形象图额度已满，请先返回「我的形象」确认已通过检测的图。', 'Look quota is full. Go back to My Images and confirm the checked image first.'));
+      else out.hints.push(T('形象图额度已满，暂无可用形象，暂不能重新生成。', 'Look quota is full. No look is available. You cannot regenerate now.'));
+      out.eligible = true;
+      return out;
+    }
+    if (isFailed && full) {
+      out.hints.push(T('形象图额度已满。点「重试」可选择有效形象。', 'Look quota full. Tap Retry to choose a valid look.') + review);
+      out.eligible = true;
+      return out;
+    }
+    if (isFailed && work.failKind === 'photo') {
+      out.hints.push(T('点「重试」可改选其他有效形象。用新照片须先建好形象。', 'Tap Retry to choose another valid look. To use a new photo, create a look first.'));
+    } else {
+      out.hints.push(T('点「重试」重新生成，原形象有效就能继续用。', 'Tap Retry to try again. You can reuse a valid look.') + review);
+    }
+    out.eligible = true;
+    return out;
+  }
 var M28_ACCOUNT_KEYS = ['consent', 'images', 'works', 'credits', 'photoTasks', 'guardianRecords', 'imageUsed', 'imageLimit', 'imageUseLog', 'workAux', 'sharedTicketQuery'];
 
 function m28TakeSnapshot(inst) {
@@ -38959,6 +39698,7 @@ var M28_BRANCH_NEXT = {
   wShareCopyDraft: 'wShareDouyinFailed'
 };
 function m28DisplayName(inst, key) {
+  if (key === 'wClearConfirm') return '清除记录确认';
   if (M28_MAINLINE_NAMES[key]) return M28_MAINLINE_NAMES[key];
   var label = m28SceneLabelByKey(inst, key);
   return m28PlainText(label || key || '当前画面', inst);
@@ -40529,7 +41269,15 @@ function m28Install(ctx) {
       onImageUsed: m28OnImageUsed,
       holdCredits: m28HoldCredits,
       refundCredits: m28RefundCredits,
-      settleHold: m28SettleHold
+      settleHold: m28SettleHold,
+      lookState: m28LookState,
+      markImageViolation: m28MarkImageViolation,
+      retryInfo: function (acc, work, now, paused) {
+        var imgsApi = M28_CONTROLLER && M28_CONTROLLER.images ? M28_CONTROLLER.images : null;
+        var fullQ = imgsApi && typeof imgsApi.full === 'function' ? !!imgsApi.full(acc) : false;
+        var pending = imgsApi && typeof imgsApi.pendingLook === 'function' ? !!imgsApi.pendingLook(acc) : false;
+        return m28RetryDecision(acc, work, now, !!paused, fullQ, pending, m28T);
+      }
     };
     window.addEventListener('m27:works-changed', m28WorksChanged);
     window.addEventListener('moshi:arrival-context', m28ArrivalContext);
@@ -40655,11 +41403,12 @@ Moshi.register('28', {
     <button data-test23="shelf">切换首个模板上下架</button><button data-test23="mirror">撤下镜湖倒影</button>
     <button data-test23="day">跨到次日</button><button data-test23="online">切换网络</button>
     <button data-test23="go">走到观景台</button><button data-test23="lake">走到镜湖</button>
-    <button data-test23="ticket">模拟自动查不到票</button><button data-test23="valid">模拟自动查到票</button>
+    <button data-test23="ticket">仅导览 · 模拟自动查不到票</button><button data-test23="valid">仅导览 · 模拟自动查到票</button>
     <button data-test23="paid">改为凭票另付</button><button data-test23="two">新开通按两个自然日</button>
     <button data-test23="qa">开启问答</button><button data-test23="open">走到空地</button>
   </div>
   <p id="feedback23" role="status"></p>
+  <p id="ticketScopeNote">票务查票两项仅影响导览验票；创作页查票请点首页「可用次数」或按页内弹窗核验，到账以创作页余额为准。</p>
 </aside>
 <div id="dock23" role="group" aria-label="画面预览"><button id="prev23">上一步</button><button id="next23">下一步</button></div>
 <script>Visit23.boot();</script>
